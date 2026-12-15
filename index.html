@@ -174,7 +174,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="hud">
       <div class="pill" id="wallet"><i class="coin" id="cIco"></i><span id="coins">0</span><span class="sep"></span><i class="gem"></i><span id="gems">0</span></div>
       <div class="pill city"><small id="cityTag">Garden town</small><span id="cityName">Ashford</span></div>
-      <div class="pill inc"><small>Income / min</small><b><i class="coin"></i><span id="inc">0</span></b></div>
+      <div class="pill inc"><small>Profit / min</small><b><i class="coin"></i><span id="inc">0</span></b></div>
     </div>
     <div id="toast" role="status"></div>
     <div id="ann" role="status" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z" fill="#ffb703"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 6a8 8 0 0 1 0 12" fill="none" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/></svg><b id="annH">Announcement</b><p id="annT"></p></div>
@@ -268,7 +268,7 @@ function buildGrid(){grid=new Uint8Array(GW*GH);const blk=(x,y,w,h,p)=>{const c0
 function applyLayout(i){if(LI===i)return;LI=i;LAY=LAYOUTS[i];for(const o of ROOMS){const r=LAY.r[o.k];o.x=r[0];o.y=r[1];o.w=r[2];o.h=r[3];o.side=r[4];const cx=o.x+o.w/2,cy=o.y+o.h/2;
   if(o.side==='b'){o.door=[cx,o.y+o.h];o.out=[cx,o.y+o.h+13]}else if(o.side==='t'){o.door=[cx,o.y];o.out=[cx,o.y-13]}else if(o.side==='l'){o.door=[o.x,cy];o.out=[o.x-13,cy]}else{o.door=[o.x+o.w,cy];o.out=[o.x+o.w+13,cy]}}
 {const xs=KX.filter(x=>x+58<LAY.ent-36||x>LAY.ent+36).slice(0,4);KIOSKS.forEach((o,j)=>{o.x=xs[j];o.y=734;o.w=58;o.h=46;o.front=[o.x+29,802]});KIOSKS[3].name=KSIG[i];KIOSKS[3].col=THEMES[i].wall;KIOSKS[3].floor=THEMES[i].floor}
- buildGrid();PC.clear();if(typeof resetSim==='function'&&TA)resetSim()}
+ buildGrid();seedLitter();PC.clear();if(typeof resetSim==='function'&&TA)resetSim()}
 function nearestFree(c,r){if(!grid[r*GW+c])return [c,r];for(let k=1;k<10;k++)for(let dr=-k;dr<=k;dr++)for(let dc=-k;dc<=k;dc++){if(Math.max(Math.abs(dc),Math.abs(dr))!==k)continue;const nc=c+dc,nr=r+dr;if(nc>=0&&nr>=0&&nc<GW&&nr<GH&&!grid[nr*GW+nc])return [nc,nr]}return [c,r]}
 function lineFree(x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(d/3)),[sc,sr]=cellOf(x1,y1),[ec,er]=cellOf(x2,y2);for(let k=1;k<n;k++){const x=x1+(x2-x1)*k/n,y=y1+(y2-y1)*k/n;if(y<212||y>690||x<5||x>395)return false;const [c,r]=cellOf(x,y);if((c===sc&&r===sr)||(c===ec&&r===er))continue;if(grid[r*GW+c])return false}return true}
 const ncars=ty=>ty&&ty.cars||3,tlen=ty=>ncars(ty)*127-4,stopX=T=>T.dir<0?10:10-(ncars(T.ty)-3)*127;
@@ -363,7 +363,7 @@ const boostOn=()=>Date.now()<S.boostEnd;
 let E=null;const ev=k=>E&&E.k===k&&simT<E.end;
 const tempM=()=>(rushOn()?2:1)*(boostOn()?2:1);
 const spawnI=l=>F.flow(l)/stf('greet',.1);
-const ticket=()=>F.fare(S.lv.fare)*cityM()*stf('cond',.25)*tempM()*(ev('fare')?2:1)*evm('fare')*(S.warrant?1.25:1);
+const ticket=()=>F.fare(S.lv.fare)*cityM()*stf('cond',.25)*tempM()*(ev('fare')?2:1)*evm('fare')*(S.warrant?1.25:1)*priceM()*RTM();
 const roomV=(r,l)=>r.base*1.15**(l-1)*ms(l)*cityM()*stf('shop',.25);
 const roomCost=(r,l)=>r.unlock*.35*1.19**(l-1);
 const windows=()=>1+(S.lv.desk>=10)+(S.lv.desk>=25);
@@ -399,8 +399,8 @@ let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.ad
 
 const toDoor=(x,ex)=>[[x,814],[ex,814],[ex,696],[ex,684]];
 let quick=3;
-function mkQueued(){const i=deskQ.length,[qx,qy]=qpos(i);const r={x:qx+Math.random()*4-2,y:qy,st:'q',ex:LAY.ent,path:[],t:0,c:pick(SHIRTS),s:pick(SKIN),bag:Math.random()<.3,ph:Math.random()*6,mv:0,age:1,vip:false};riders.push(r);deskQ.push(r)}
-function mk(vip){const ex=LAY.ent+Math.random()*28-14,near=quick>0||S.served<25;if(quick>0)quick--;const sx=near?cl(ex+Math.random()*80-40,20,380):20+Math.random()*360,open=KIOSKS.filter(o=>S.rooms[o.k]),ko=!near&&open.length&&Math.random()<.45?pick(open):null;const r={x:sx,y:near?716:842,st:'pre',ex,kio:ko,path:near?[[ex,696],[ex,684]]:ko?[[sx,814],[ko.front[0]+Math.random()*10-5,ko.front[1]]]:toDoor(sx,ex),t:0,c:vip?'#ffd23f':pick(SHIRTS),s:pick(SKIN),bag:!vip&&Math.random()<.3,ph:Math.random()*6,mv:0,age:0,vip:!!vip};riders.push(r)}
+function mkQueued(){const i=deskQ.length,[qx,qy]=qpos(i);const r={x:qx+Math.random()*4-2,y:qy,st:'q',ex:LAY.ent,path:[],t:0,c:pick(SHIRTS),s:pick(SKIN),bag:Math.random()<.3,ph:Math.random()*6,mv:0,age:1,vip:false,type:'commuter'};riders.push(r);deskQ.push(r)}
+function mk(vip){const ex=LAY.ent+Math.random()*28-14,near=quick>0||S.served<25;if(quick>0)quick--;const sx=near?cl(ex+Math.random()*80-40,20,380):20+Math.random()*360,open=KIOSKS.filter(o=>S.rooms[o.k]),ko=!near&&open.length&&Math.random()<.45?pick(open):null;const r={x:sx,y:near?716:842,st:'pre',ex,kio:ko,path:near?[[ex,696],[ex,684]]:ko?[[sx,814],[ko.front[0]+Math.random()*10-5,ko.front[1]]]:toDoor(sx,ex),t:0,c:vip?'#ffd23f':pick(SHIRTS),s:pick(SKIN),bag:!vip&&Math.random()<.3,ph:Math.random()*6,mv:0,age:0,vip:!!vip};if(!vip)dressRider(r,riderType());else r.type='business';riders.push(r)}
 function move(r,tx,ty,dt){const dx=tx-r.x,dy=ty-r.y,d=Math.hypot(dx,dy),st=46*F.walk(S.lv.walk)*dt;if(d<=st){r.x=tx;r.y=ty;return true}r.x+=dx/d*st;r.y+=dy/d*st;r.mv=1;return false}
 function follow(r,dt){while(r.path.length){const p=r.path[0];if(move(r,p[0],p[1],dt))r.path.shift();else return false}return true}
 const qpos=i=>[LAY.q.x+LAY.q.dx*i,LAY.q.y+LAY.q.dy*i];
@@ -490,25 +490,93 @@ function storyItem(){const st=S.story;if(!st)return null;if(st.done)return {id:'
  const c=STORY[st.ch],[a,t]=c.p(),ok=a>=t,d=st.ch===4?(st.arrived?'The Royal Express arrived! Claim your royal reward.':'The Royal Express is due at platform 1 at '+clk(st.at||NOW())+' on '+fmtDate(st.at||NOW())+'. Keep platform 1 running to welcome it.'):c.d;
  return {id:'story',wide:1,n:'Royal visit · Chapter '+st.ch+' of 4: '+c.n,lv:'+'+c.g+' gems'+(st.ch===4?' + Royal warrant':''),eff:d,prog:Math.min(1,Math.max(0,a)/t),label:ok?'Claim':'In progress',claim:1,ready:ok,can:ok,act:()=>{if(!ok)return;S.gems+=c.g;sfx('claim');burst(200,cam.y+150);
   if(st.ch===4){st.done=true;S.warrant=1;const b=Math.max(500,incMin()*10);bonus(b);showModal('Royal warrant granted','The royal guests loved your station. Every fare is now 25% higher in every city.',null,'Wonderful')}else{st.ch++;if(st.ch===3)st.b=S.ontime||0;toast('Chapter '+st.ch+': '+STORY[st.ch].n)}}}}
+// ---------- realism: riders, rating, money, operations ----------
+const RTYPES={commuter:{n:'Commuter',pay:1,shop:.55},tourist:{n:'Tourist',pay:1.6,shop:.9},business:{n:'Business',pay:2.5,shop:.45},season:{n:'Season ticket',pay:0,shop:.45}};
+function seasonOf(m){const d=dateOf(m),mo=d.getMonth(),dd=d.getDate(),h=((m/60)%24+24)%24;
+ if((mo===11&&dd===31&&h>=20)||(mo===0&&dd===1&&h<3))return {n:'New Year’s Eve',riders:1.8,shop:1.3,tour:.5,xmas:1,ny:1};
+ if(mo===11)return {n:'Christmas season',riders:1.1,shop:1.4,tour:.35,xmas:1};
+ if(mo<=1)return {n:'Winter',riders:.9,shop:1,tour:.2};
+ if(mo<=4)return {n:'Spring',riders:1,shop:1,tour:.25};
+ if(mo<=7)return {n:'Summer holidays',riders:1.1,shop:1.15,tour:.5};
+ return {n:'Autumn',riders:1,shop:1,tour:.2}}
+let SEA=null;
+function riderType(){const p=period(NOW()).n,tour=(SEA?SEA.tour:.25)*(/rush/.test(p)?.3:1)*(weekend(NOW())?1.6:1);if(Math.random()<tour)return 'tourist';const q=Math.random();
+ if(/rush/.test(p))return q<.5?'commuter':q<.82?'season':'business';if(p==='Night service')return q<.75?'commuter':'season';return q<.6?'commuter':q<.75?'season':'business'}
+function dressRider(r,type){r.type=type;if(type==='business'){r.c=pick(['#2c3e50','#34495e','#4a4a4a']);r.bag='b'}else if(type==='tourist'){r.c=pick(['#ff8a00','#e84393','#00b894','#fdcb6e']);r.bag='p'}
+ if(S.lifts&&Math.random()<.12)r.acc=pick(['wheel','pram'])}
+// destinations and booking
+let DESTS=new Set(),BOOK=[];
+function refreshDests(){BOOK=timetable(10).filter(e=>e.s!=='d'&&e.s!=='c'&&!e.cancel);DESTS=new Set(BOOK.map(e=>e.dest))}
+function book(r){const now=NOW(),pool=BOOK.filter(e=>e.dep-now>12),src=(pool.length?pool:BOOK).slice(0,4);if(!src.length){r.dest=null;r.tcol=null;return}const e=src[Math.min(src.length-1,Math.floor(Math.random()**1.7*src.length))];r.dest=e.dest;r.tcol=e.ty.col}
+function destIsl(dest){if(!dest)return 0;for(const T of TR){if(!opened(T)||T.dest!==dest)continue;if(T.st==='away'?T.nx:T.st==='in'||T.st==='stop')return T.isl}return 0}
+// rating
+const RTM=()=>.8+.4*(S.rating??70)/100;
+const EVL={miss:[],canc:[],del:[],brd:[]};let RB={};
+function rateTick(){const now=NOW();for(const k in EVL)EVL[k]=EVL[k].filter(t=>now-t[0]<120);
+ const isl=S.plat3?2:1,q=Math.max(0,(deskQ.length/QN()-.6)/.4)*15,cr=Math.max(0,(platN/(PLATMAX*isl)-.55)/.45)*20,mi=(()=>{const m=EVL.miss.reduce((a,b)=>a+b[1],0),bd=EVL.brd.reduce((a,b)=>a+b[1],0);return Math.min(20,60*m/(m+bd+10))})(),
+  de=EVL.del.length?Math.min(15,EVL.del.reduce((a,b)=>a+b[1],0)/EVL.del.length*3):0,dirt=(100-(S.clean??100))*.3,ca=Math.min(15,EVL.canc.length*5),fac=(S.toilets?5:0)+(S.lifts?5:0)+(S.bins?3:0);
+ const tgt=cl(92-q-cr-mi-de-dirt-ca+fac,0,100);S.rating=(S.rating??70)+(tgt-(S.rating??70))*.06;RB={q,cr,mi,de,dirt,ca,fac}}
+const stars=()=>{const n=Math.round((S.rating??70)/20);return '★'.repeat(n)+'☆'.repeat(5-n)};
+// fares and demand
+const FP=[{n:'Budget',p:.8,d:1.2},{n:'Standard',p:1,d:1},{n:'Premium',p:1.3,d:.78}];
+const fpol=()=>FP[S.fp??1],offpk=()=>!!S.offpk&&!/rush/.test(period(NOW()).n);
+const priceM=()=>fpol().p*(offpk()?.7:1);
+const demandM=()=>(SEA?SEA.riders:1)*fpol().d*(offpk()?1.25:1)*(S.lifts?1.12:1)*(S.toilets?1.04:1);
+// money out
+const costLog=[];const tb=()=>F.fare(S.lv.fare)*cityM();
+function spend(a,label){a=Math.min(a,S.coins);if(!(a>0))return;S.coins-=a;costLog.push([simT,a,label])}
+const depCost=T=>ncars(T.ty)*.7*tb();
+const wageD=()=>6*tb(),wageC=()=>3*tb();
+// drivers, cleaners, depot, wear
+const inService=()=>TR.filter(T=>opened(T)&&T.st!=='away').length;
+const nPlat=()=>1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0);
+const drivers=()=>Math.max(1,nPlat()-1)+(S.xdrivers||0);
+const hireD=()=>2500*2**(S.xdrivers||0),hireC=()=>1500*1.8**(S.cleaners||0);
+const wear=k=>(S.wear||{})[k]||0;
+const svcCost=tr=>Math.max(200,(tr.cost||800)*.05);
+// cancellations, buses, freight
+let CANC=[],BUS=null;
+function cancelTrain(T,ty,why){CANC.push({pl:TNUM.get(T),ty,dest:T.dest,sched:T.sched,until:T.sched+6});EVL.canc.push([NOW(),1]);S.canc=(S.canc||0)+1;if(why==='severe weather')BUS={until:NOW()+45};
+ pushAnn(null,'Cancelled · Platform '+TNUM.get(T),'The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' has been cancelled due to '+why+'. Please take the next service'+(BUS?' or the replacement bus outside.':'.'),'We are sorry to announce that the '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+' has been cancelled. This is due to '+why+'. '+(BUS?'A replacement bus service is operating from the station forecourt. ':'')+'We apologise for the disruption to your journey.',true)}
+function startFreight(T){const n=6+Math.floor(Math.random()*5),len=110+n*70;T.frt={x:T.dir<0?W0+30:-len-30,len,n,v:230,cols:Array.from({length:n},()=>pick(['#c0392b','#2980b9','#27ae60','#f39c12','#8e44ad','#7f8c8d']))};
+ pushAnn(null,'Through train · Platform '+TNUM.get(T),'The train approaching platform '+TNUM.get(T)+' does not stop here. Please stand well back from the platform edge.','The train now approaching platform '+TNUM.get(T)+' does not stop here. Please stand well back from the edge of platform '+TNUM.get(T)+'.',true);sfx('toot',0,{k:'freight'})}
+function freightTick(T,dt){const f=T.frt;if(!f)return;f.x+=T.dir*f.v*dt;if(T.dir<0?f.x<-f.len-40:f.x>W0+40){T.frt=null;const fee=tb()*6;bonus(fee,200,T.y0+20,'#cfe0e6');S.freight=(S.freight||0)+1}}
+function drawFreight(T){const f=T.frt;if(!f)return;const Y=T.y0+2,dr=T.dir;let x=f.x;const parts=[{w:104,loco:1}].concat(f.cols.map(c=>({w:66,c})));if(dr>0)parts.reverse();
+ for(const p of parts){if(p.loco){box(x+2,Y+3,p.w,40,8,'rgba(0,0,0,.15)');box(x,Y,p.w,40,dr<0?12:6,'#8b2e2e');ctx.fillStyle='#ffd23f';for(let i=0;i<4;i++)ctx.fillRect(x+8+i*24,Y+30,14,4);box(dr<0?x+4:x+p.w-18,Y+6,14,26,5,'#1f2d35');circ(dr<0?x+2:x+p.w-2,Y+10,2.4,'#fff6b0');circ(dr<0?x+2:x+p.w-2,Y+30,2.4,'#fff6b0')}
+  else{box(x,Y+16,p.w,8,2,'#4a4a4a');box(x+3,Y+2,p.w-6,36,2,p.c);ctx.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<5;i++)ctx.fillRect(x+8+i*11,Y+4,2,32)}x+=p.w+4}}
+// litter
+let LITTER=[];function seedLitter(){LITTER=[];let sd=LI*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<400&&LITTER.length<40;k++){const c=Math.floor(rnd()*GW),r=8+Math.floor(rnd()*(GH-10));if(!grid[r*GW+c]){const q=ctr(c,r);LITTER.push([q[0]+rnd()*4-2,q[1]+rnd()*4-2,Math.floor(rnd()*3)])}}}
+const litterN=()=>Math.min(LITTER.length,Math.floor((100-(S.clean??100))/3.5));
+function dirt(a){S.clean=Math.max(0,(S.clean??100)-a*(S.bins?.5:1)*(1+riders.length/250))}
+function opsTick(){SEA=seasonOf(NOW());refreshDests();rateTick();
+ spend((drivers()*wageD()+(S.cleaners||0)*wageC())/60,'Wages');
+ S.clean=Math.min(100,(S.clean??100)+(S.cleaners||0)*.35);
+ if(S.depot&&S.wear)for(const k in S.wear)S.wear[k]=Math.max(0,S.wear[k]-.25);
+ CANC=CANC.filter(c=>c.until>NOW());if(BUS&&NOW()>BUS.until)BUS=null;
+ const now=NOW();let xf=0;const cd=new Set(CANC.map(c=>c.dest));
+ for(const r of riders){if(!r.dest||r.alight)continue;if(!DESTS.has(r.dest)){if((r.st==='plat'||r.st==='up')&&!cd.has(r.dest)){S.missed=(S.missed||0)+1;EVL.miss.push([now,1])}book(r);continue}
+  if(r.st==='plat'&&!r.path.length&&xf<6&&S.plat3){const i=destIsl(r.dest);if(i&&i!==(r.isl||1)){r.st='xfer';r.to=i;r.path=[[pick(LAY.e)+Math.random()*16-8,(r.isl||1)===2?-80:110]];xf++}}}
+ const len0=110+10*70+60;for(const T of TR){if(!opened(T)||T.st!=='away'||!T.nx||T.frt)continue;const ahead=T.dep-(T.nx.dwell*TF)-ARR-now;if(ahead>(W0+len0)/230+1.5&&Math.random()<.12)startFreight(T)}}
 function reserve(T){const now=NOW(),st0=S.story;let ty=nextTrain();if(T===TA&&st0&&st0.ch===4&&!st0.arrived&&!st0.sent&&st0.at&&st0.at-now<=interval()*1.4+12){ty=ROYAL;st0.sent=1}T.nx=ty;T.chgFrom=null;T.seq=G.n;T.dest=destFor(G.n);G.n++;
  const P=period(now),hw=Math.max(Math.ceil(ARR+(ty.dwell*TF)+OUTT+1.5),Math.round(interval()*ty.wait*P.hw));let sched=T.sched==null?Math.ceil(now+T.off+ARR+(ty.dwell*TF)):T.sched+hw;
  const minDep=Math.max(now+ARR+(ty.dwell*TF)+.6,T.block||0);T.block=0;if(ty.special&&st0)sched=Math.max(sched,st0.at);let late=sched<minDep?Math.ceil(minDep-sched):0;if(!ty.special&&Math.random()<P.dp*evm('delay'))late+=1+Math.floor(Math.random()*(CEV&&CEV.k==='storm'?8:5));
- T.sched=sched;T.delay=late;T.dep=sched+late;if(ty.special){T.dest='the Palace';if(st0)st0.at=sched}if(late>0)announce(T,ty,late)}
+ T.sched=sched;T.delay=late;T.dep=sched+late;if(ty.special){T.dest='the Palace';if(st0)st0.at=sched}else{const w=wear(ty.k);let why=null;if(Math.random()<Math.max(0,(w-55)/160))why='a train fault';else if(CEV&&CEV.k==='storm'&&Math.random()<.1)why='severe weather';if(why){cancelTrain(T,ty,why);T.nx=null;return}}if(late>0)announce(T,ty,late)}
 function tickTrain(T,dt){
  if(!opened(T))return;
+ freightTick(T,dt);
  T.door=T.st==='stop'?Math.min(1,T.door+dt*4):Math.max(0,T.door-dt*4);
- if(T.st==='away'){if(!T.nx)reserve(T);if(NOW()>=T.dep-(T.nx.dwell*TF)-ARR){T.ty=T.nx;T.curChg=T.chgFrom;T.nx=null;T.st='in';sfx('horn',900,T.ty);T.x=T.dir<0?W0+30:-tlen(T.ty)-30+(ncars(T.ty)-3)*0;T.boarded=0;T.assigned=0}}
- else if(T.st==='in'){const sx0=stopX(T),d=Math.abs(T.x-sx0),st=Math.max(10,d*.8)*dt/TF;if(st>=d){T.x=sx0;T.st='stop';sfx('hiss',300);T.arrAt=NOW();if(T.dep<T.arrAt+2){const x=Math.ceil(T.arrAt+2-T.dep);T.delay+=x;T.dep+=x;announce(T,T.ty,T.delay,1)}if(T.ty.special&&S.story){S.story.arrived=1;for(let i=0;i<4;i++)setTimeout(()=>burst(80+Math.random()*240,T.y0+20),i*350);sfx('unlock');pushAnn(null,'Royal arrival','The Royal Express has arrived at platform '+TNUM.get(T)+'. Welcome to '+cityName(S.city)+', Your Majesty!','Ladies and gentlemen, the Royal Express has now arrived at platform '+TNUM.get(T)+'. Please give our royal guests a warm welcome.',true)}sfx('ding',500)}else T.x+=T.dir*st}
+ if(T.st==='away'){if(!T.nx)reserve(T);if(T.nx&&NOW()>=T.dep-(T.nx.dwell*TF)-ARR&&!T.frt){if(inService()>=drivers()){T.crewWait=1;return}T.ty=T.nx;{const need=NOW()+ARR+T.ty.dwell*TF;let why=null,x=0;if(T.crewWait&&T.dep<need){x=Math.ceil(need-T.dep);why='a shortage of train crew'}T.crewWait=0;const ph=.04+(CEV&&CEV.k==='storm'?.15:0)+(CEV&&CEV.n==='Signal failure'?.25:0);if(!T.ty.special&&Math.random()<ph){T.hold=1+Math.random()*3;x+=Math.ceil(T.hold);why=why||'being held at a red signal'}if(x){T.delay+=x;T.dep+=x;T.why=why}}T.curChg=T.chgFrom;T.nx=null;T.st='in';T.afc=0;T.bfc=0;sfx('horn',900,T.ty);T.x=T.dir<0?W0+30:-tlen(T.ty)-30+(ncars(T.ty)-3)*0;T.boarded=0;T.assigned=0;if(T.why){announce(T,T.ty,T.delay,1,T.why);T.why=null}}}
+ else if(T.st==='in'){if(T.hold>0){const hx=T.dir<0?395:5-tlen(T.ty),dh=Math.abs(T.x-hx),sh=Math.max(10,dh*.8)*dt/TF;if(sh>=dh){T.x=hx;T.hold-=dt}else T.x+=T.dir*sh;return}const sx0=stopX(T),d=Math.abs(T.x-sx0),st=Math.max(10,d*.8)*dt/TF;if(st>=d){T.x=sx0;T.st='stop';sfx('hiss',300);T.arrAt=NOW();{const n=Math.round((2+Math.random()*4)*(period(NOW()).dm>1?1.5:1));for(let i=0;i<n&&riders.length<250;i++){const dx=pick(DOORS),e=pick(LAY.e);const r={x:dx,y:T.bY+(T.isl===2?-4:-4),st:'al1',alight:1,isl:T.isl,path:[[e+Math.random()*16-8,T.isl===2?-70:118]],t:0,c:pick(SHIRTS),s:pick(SKIN),bag:Math.random()<.3,ph:Math.random()*6,mv:0,age:0};dressRider(r,riderType());riders.push(r)}}if(T.dep<T.arrAt+2){const x=Math.ceil(T.arrAt+2-T.dep);T.delay+=x;T.dep+=x;announce(T,T.ty,T.delay,1)}if(T.ty.special&&S.story){S.story.arrived=1;for(let i=0;i<4;i++)setTimeout(()=>burst(80+Math.random()*240,T.y0+20),i*350);sfx('unlock');pushAnn(null,'Royal arrival','The Royal Express has arrived at platform '+TNUM.get(T)+'. Welcome to '+cityName(S.city)+', Your Majesty!','Ladies and gentlemen, the Royal Express has now arrived at platform '+TNUM.get(T)+'. Please give our royal guests a warm welcome.',true)}sfx('ding',500)}else T.x+=T.dir*st}
  else if(T.st==='stop'){T.t-=dt;const c=Math.round(F.cap(S.lv.cap)*T.ty.seat*tierSeat(T.ty));
-  const close=T.dep-.5;if(T.door>.6&&NOW()<close-.6)for(const r of riders){if(T.assigned>=c)break;if(r.st==='plat'&&!r.path.length&&(r.isl||1)===T.isl){const dx=DOORS.reduce((a,b)=>Math.abs(b-r.x)<Math.abs(a-r.x)?b:a);r.st='board';r.tr=T;r.path=[[dx+(Math.random()*6-3),T.bY],[dx,T.iY]];T.assigned++}}
-  if(NOW()>=close){T.st='closing';sfx('beeps',250);let m=0;for(const r of riders)if(r.st==='board'&&r.tr===T){r.st='plat';r.path=[spotIsl(r.isl)];m++}if(m){S.missed=(S.missed||0)+m;if(pops.length<40)pops.push({x:200,y:T.bY+(T.isl===2?-8:-6),s:m+' missed the train',t:0,c:'#ff8a65'})}}}
- else if(T.st==='closing'){if(T.door<=0){T.st='out';T.v=8/TF;if(T.ty&&(T.ty.steam||ncars(T.ty)>=4))sfx('toot',600,T.ty);S.sent++;if(!T.delay)S.ontime=(S.ontime||0)+1;if(T.boarded){const a=T.boarded*ticket()*.6*T.ty.fare*tierFare(T.ty);earn(a,200,T.y0+24,'#ffffff');flyCoins(200,T.y0+22,Math.min(10,3+Math.floor(T.boarded/3)));sfx('depart',300)}}}
+  const fc=ncars(T.ty)>=4?Math.round(c*.25):0,std=c-fc;const close=T.dep-.5;if(T.door>.6&&NOW()<close-.6)for(const r of riders){if(T.assigned>=std&&T.afc>=fc)break;if(r.st==='plat'&&!r.path.length&&(r.isl||1)===T.isl&&(!r.dest||r.dest===T.dest)){if(r.type==='business'&&T.afc<fc){T.afc++;r.fc=1}else if(T.assigned<std){T.assigned++;r.fc=0}else continue;const dx=DOORS.reduce((a,b)=>Math.abs(b-r.x)<Math.abs(a-r.x)?b:a);r.st='board';r.tr=T;r.path=[[dx+(Math.random()*6-3),T.bY],[dx,T.iY]]}}
+  if(NOW()>=close){T.st='closing';sfx('beeps',250);let m=0;for(const r of riders)if(r.st==='board'&&r.tr===T){r.st='plat';r.path=[spotIsl(r.isl)];m++}if(m){S.missed=(S.missed||0)+m;EVL.miss.push([NOW(),m]);if(pops.length<40)pops.push({x:200,y:T.bY+(T.isl===2?-8:-6),s:m+' missed the train',t:0,c:'#ff8a65'})}}}
+ else if(T.st==='closing'){if(T.door<=0){T.st='out';T.v=8/TF;if(T.ty&&(T.ty.steam||ncars(T.ty)>=4))sfx('toot',600,T.ty);S.sent++;if(!T.delay)S.ontime=(S.ontime||0)+1;EVL.del.push([NOW(),T.delay||0]);EVL.brd.push([NOW(),T.boarded||0]);S.wear=S.wear||{};if(!T.ty.special)S.wear[T.ty.k]=(S.wear[T.ty.k]||0)+2.5*(S.depot?.5:1);spend(depCost(T),'Trains');if(T.boarded){const a=(T.boarded+(T.bfc||0)*1.5)*ticket()*.6*T.ty.fare*tierFare(T.ty);earn(a,200,T.y0+24,'#ffffff');flyCoins(200,T.y0+22,Math.min(10,3+Math.floor(T.boarded/3)));sfx('depart',300)}}}
  else if(T.st==='out'){T.v+=dt*45/(TF*TF);T.x+=T.dir*T.v*dt;if(T.dir<0?T.x<-tlen(T.ty)-30:T.x>W0+30){T.st='away';if(T.q2){Object.assign(T,T.q2);T.q2=null}else reserve(T)}}
 }
 
 function update(dt){
  simT+=dt;spawnT-=dt;
- if(spawnT<=0){let pre=0;for(const r of riders)if(r.st==='pre'||r.st==='kio')pre++;if(deskQ.length<QN()&&pre<10+QN()/2&&riders.length<230){if(quick>0&&simT<1){while(quick>0){mkQueued();quick--}}mk(false);spawnT+=spawnI(S.lv.flow)/(ev('tour')?3:1)/period(NOW()).dm/evm('riders')}else spawnT=.25}
+ if(spawnT<=0){let pre=0;for(const r of riders)if(r.st==='pre'||r.st==='kio')pre++;if(deskQ.length<QN()&&pre<10+QN()/2&&riders.length<230){if(quick>0&&simT<1){while(quick>0){mkQueued();quick--}}if(Math.random()<Math.max(0,(45-(S.rating??70))/90))S.lost=(S.lost||0)+1;else mk(false);spawnT+=spawnI(S.lv.flow)/(ev('tour')?3:1)/period(NOW()).dm/evm('riders')/demandM()}else spawnT=.25}
  vipT-=dt;if(vipT<=0){vipT=55+Math.random()*50;if(deskQ.length<QN())mk(true)}
  bagT-=dt;if(bagT<=0){bagT=45+Math.random()*45;let p=null;for(let k=0;k<60&&!p;k++){const c=Math.floor(Math.random()*GW),rr2=8+Math.floor(Math.random()*(GH-9));if(!grid[rr2*GW+c]){const q=ctr(c,rr2);if(Math.abs(q[0]-LAY.q.x)>16||LAY.q.dx)p=q}}if(p)bag={x:p[0],y:p[1],end:simT+20}}
  if(bag&&simT>bag.end)bag=null;
@@ -517,33 +585,36 @@ function update(dt){
  for(const r of riders){
   r.mv=0;r.age+=dt;
   switch(r.st){
-  case 'pre':{if(follow(r,dt)){if(r.kio&&!r.kd){r.st='kio';r.t=0}else if(deskQ.length<QN()){deskQ.push(r);const q=qpos(deskQ.length-1);r.path=route(r.x,r.y,q[0],q[1]);r.st='q'}}break}
-  case 'kio':{r.t+=dt;if(r.t>1.2){const o=r.kio;r.kd=1;if(S.rooms[o.k]){earn(roomV(o,S.rooms[o.k])*tempM()*(ev('spree')?3:1)*evm('kiosk'),r.x,r.y-14,'#8ff0c8');sfx('shop',140);S.visits++}r.path=toDoor(r.x,r.ex);r.st='pre'}break}
+  case 'pre':{if(follow(r,dt)){if(r.kio&&!r.kd){r.st='kio';r.t=0}else if(r.type==='season'){book(r);const open=ROOMS.filter(o=>S.rooms[o.k]);if(open.length&&Math.random()<RTYPES.season.shop){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,...appr());r.st='go'}}else if(deskQ.length<QN()){deskQ.push(r);const q=qpos(deskQ.length-1);r.path=route(r.x,r.y,q[0],q[1]);r.st='q'}}break}
+  case 'kio':{r.t+=dt;if(r.t>1.2){const o=r.kio;r.kd=1;if(S.rooms[o.k]){earn(roomV(o,S.rooms[o.k])*tempM()*(ev('spree')?3:1)*evm('kiosk')*(SEA?SEA.shop:1)*RTM()*(r.type==='tourist'?1.5:1),r.x,r.y-14,'#8ff0c8');sfx('shop',140);S.visits++}r.path=toDoor(r.x,r.ex);r.st='pre'}break}
   case 'q':{if(follow(r,dt)){const i=deskQ.indexOf(r),[qx,qy]=qpos(i),at=move(r,qx,qy,dt);if(i===0&&at){const n=windows();for(let w=0;w<n;w++)if(!winBusy[w]){winBusy[w]=r;deskQ.shift();r.st='buy';r.w=w;r.t=0;r.path=[[winX(w),spotY()]];break}}}break}
-  case 'buy':{if(follow(r,dt)){r.t+=dt;if(r.t>=F.desk(S.lv.desk)/stf('master',.1)){winBusy[r.w]=null;earn(ticket(),r.x,r.y-12);sfx('coin',110);S.served++;const open=ROOMS.filter(o=>S.rooms[o.k]);
-   if(open.length&&Math.random()<.7){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}
+  case 'buy':{if(follow(r,dt)){r.t+=dt;if(r.t>=F.desk(S.lv.desk)/stf('master',.1)){winBusy[r.w]=null;earn(ticket()*(RTYPES[r.type||'commuter'].pay),r.x,r.y-12);sfx('coin',110);S.served++;book(r);dirt(.05);const open=ROOMS.filter(o=>S.rooms[o.k]);
+   if(open.length&&Math.random()<RTYPES[r.type||'commuter'].shop){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}
    else{r.path=route(r.x,r.y,...appr());r.st='go'}}}break}
   case 'shop':{if(follow(r,dt)){r.st='in';r.t=0}break}
-  case 'in':{r.t+=dt;if(r.t>1.4){const o=r.room;earn(roomV(o,S.rooms[o.k])*tempM()*(ev('spree')?3:1)*evm('shop'),r.x,r.y-10,'#8ff0c8');sfx('shop',140);S.visits++;r.path=[o.door,o.out].concat(route(o.out[0],o.out[1],...appr()));r.st='go'}break}
+  case 'in':{r.t+=dt;if(r.t>1.4){const o=r.room;earn(roomV(o,S.rooms[o.k])*tempM()*(ev('spree')?3:1)*evm('shop')*(SEA?SEA.shop:1)*RTM()*(r.type==='tourist'?1.5:1),r.x,r.y-10,'#8ff0c8');sfx('shop',140);S.visits++;dirt(.04);if(r.alight){r.path=[o.door,o.out].concat(route(o.out[0],o.out[1],LAY.ent,684));r.st='leave'}else{r.path=[o.door,o.out].concat(route(o.out[0],o.out[1],...appr()));r.st='go'}}break}
   case 'go':{if(follow(r,dt)){let b=-1,bl=99;for(let g=0;g<gates();g++)if(gateQ[g].length<bl){bl=gateQ[g].length;b=g}if(bl<8){gateQ[b].push(r);r.g=b;r.st='gq'}}break}
   case 'gq':{const q=gateQ[r.g],i=q.indexOf(r),gx=gateX(r.g),at=move(r,gx,262+i*9,dt);if(i===0&&at&&!gateBusy[r.g]&&platN<PLATMAX*(S.plat3?1.8:1)){gateBusy[r.g]=1;q.shift();r.st='gate';r.t=0;platN++}break}
-  case 'gate':{const gx=gateX(r.g);if(move(r,gx,252,dt)){r.t+=dt;if(r.t>=F.gate(S.lv.gate)/stf('master',.1)){gateBusy[r.g]=0;r.st='esc';r.ex=LAY.e.reduce((a,b)=>Math.abs(b-gx)<Math.abs(a-gx)?b:a);r.path=[[r.ex+Math.random()*12-6,242]]}}break}
+  case 'gate':{const gx=gateX(r.g);if(move(r,gx,252,dt)){r.t+=dt;if(r.t>=F.gate(S.lv.gate)/stf('master',.1)){gateBusy[r.g]=0;if(r.type==='season')earn(ticket()*.7,r.x,r.y-10,'#a6e3ff');r.st='esc';r.ex=LAY.e.reduce((a,b)=>Math.abs(b-gx)<Math.abs(a-gx)?b:a);r.path=[[r.ex+Math.random()*12-6,242]]}}break}
   case 'esc':{if(follow(r,dt)){r.st='down';r.path=[[r.x,216]]}break}
-  case 'down':{if(follow(r,dt)){let i2=false;if(S.plat3){let n1=0,n2=0;for(const q of riders)if(q.st==='plat'||q.st==='up'){if(q.isl===2)n2++;else n1++}i2=n2/(S.plat4?2:1)<n1/(S.plat2?2:1)}r.isl=i2?2:1;r.x=(r.ex||LAY.e[0])+Math.random()*12-6;r.y=i2?-98:92;r.st='up';r.path=[[r.x,i2?-64:122]]}break}
+  case 'down':{if(follow(r,dt)){let i2=false;const di=destIsl(r.dest);if(S.plat3&&di)i2=di===2;else if(S.plat3){let n1=0,n2=0;for(const q of riders)if(q.st==='plat'||q.st==='up'){if(q.isl===2)n2++;else n1++}i2=n2/(S.plat4?2:1)<n1/(S.plat2?2:1)}r.isl=i2?2:1;r.x=(r.ex||LAY.e[0])+Math.random()*12-6;r.y=i2?-98:92;r.st='up';r.path=[[r.x,i2?-64:122]]}break}
   case 'up':{if(follow(r,dt)){r.st='plat';const sp=spot();if(r.isl===2)sp[1]-=192;r.path=[sp]}break}
   case 'plat':{follow(r,dt);break}
   case 'xfer':{if(follow(r,dt)){const to=r.to;r.isl=to;r.x=pick(LAY.e)+Math.random()*12-6;r.y=to===2?-98:92;r.st='up';r.path=[[r.x,to===2?-64:122]]}break}
-  case 'board':{if(follow(r,dt)){r.dead=1;r.tr.boarded++}break}
+  case 'board':{if(follow(r,dt)){r.dead=1;r.tr.boarded++;if(r.fc)r.tr.bfc++}break}
+  case 'al1':{if(follow(r,dt)){const e=pick(LAY.e),g=Math.floor(Math.random()*gates()),gx=gateX(g);r.x=e+Math.random()*10-5;r.y=216;r.st='al2';r.path=[[r.x,244],[gx,250],[gx,266]]}break}
+  case 'al2':{if(follow(r,dt)){const open=ROOMS.filter(o=>S.rooms[o.k]);if(open.length&&Math.random()<.35){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,LAY.ent,684);r.st='leave'}}break}
+  case 'leave':{if(follow(r,dt)){if(r.y<700){r.path=[[LAY.ent+Math.random()*20-10,700],[cl(LAY.ent+Math.random()*200-100,20,380),845]]}else r.dead=1}break}
   }
  }
  if(riders.some(r=>r.dead))riders=riders.filter(r=>!r.dead);
- setTurn();for(const T of TR)tickTrain(T,dt);trainAudio(dt);pcT-=dt;if(pcT<=0){pcT=1;platChange();evTick();achTick()}weather(dt);
+ setTurn();for(const T of TR)tickTrain(T,dt);trainAudio(dt);pcT-=dt;if(pcT<=0){pcT=1;platChange();evTick();achTick();opsTick()}weather(dt);
  carT-=dt;if(carT<=0){carT=2.5+Math.random()*5;const d=Math.random()<.5?1:-1;cars.push({d,x:d>0?view.L-40:view.R+40,y:d>0?846:862,v:55+Math.random()*40,c:pick(['#ffc531','#ffffff','#2f80ed','#ff5a3c','#34495e'])})}
  for(const c of cars)c.x+=c.d*c.v*dt;cars=cars.filter(c=>c.x>view.L-60&&c.x<view.R+60);
  for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.1);
  for(const p of fx){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt}fx=fx.filter(p=>p.t<.9);
  for(const c of flyc)c.t+=dt;if(flyc.some(c=>c.t>=c.d+.7)){flyc=flyc.filter(c=>c.t<c.d+.7);const w=$('wallet');w.classList.add('bump');setTimeout(()=>w.classList.remove('bump'),150)}
- while(log.length&&log[0][0]<simT-60)log.shift();
+ while(log.length&&log[0][0]<simT-60)log.shift();while(costLog.length&&costLog[0][0]<simT-60)costLog.shift();
 }
 
 // ---------- drawing ----------
@@ -556,7 +627,7 @@ function txt(s,x,y,sz,c,al,wt){ctx.font=(wt||600)+' '+sz+'px Fredoka,system-ui,s
 function coin(x,y,r){circ(x,y,r,'#e9a300');circ(x,y,r*.72,'#ffc531')}
 function person(x,y,c,s,bag,a,vip){ctx.globalAlpha=a==null?1:a;ctx.beginPath();ctx.ellipse(x,y+3.6,4.2,2,0,0,7);ctx.fillStyle='rgba(0,0,0,.16)';ctx.fill();
  if(vip){const g=.5+.5*Math.sin(simT*5);ctx.globalAlpha*=.35+.3*g;circ(x,y-1,9,'#ffe27a');ctx.globalAlpha=a==null?1:a}
- if(bag)box(x+3,y-1,4,5,1,'#6d4c41');circ(x,y,4.2,c);circ(x,y-4.4,2.8,s);
+ if(bag==='p')box(x-4,y-3,8,5,2,'#e17055');else if(bag==='b')box(x+3,y,5,4,1,'#1d1d1d');else if(bag)box(x+3,y-1,4,5,1,'#6d4c41');circ(x,y,4.2,c);circ(x,y-4.4,2.8,s);
  if(vip){ctx.fillStyle='#ffb703';ctx.beginPath();ctx.moveTo(x-3,y-6.5);ctx.lineTo(x-3,y-9.5);ctx.lineTo(x-1.5,y-8);ctx.lineTo(x,y-10);ctx.lineTo(x+1.5,y-8);ctx.lineTo(x+3,y-9.5);ctx.lineTo(x+3,y-6.5);ctx.fill()}
  ctx.globalAlpha=1}
 function tree(x,y,r){circ(x+1.5,y+2,r,'rgba(0,0,0,.12)');circ(x,y,r,'#3aa55d');circ(x-r*.3,y-r*.3,r*.55,'#5cc27a')}
@@ -685,14 +756,14 @@ function draw(){
  if(TH.aurora){for(let i=0;i<3;i++){ctx.beginPath();for(let x=L;x<=R;x+=8)ctx.lineTo(x,-14+i*6+Math.sin(x*.03+simT*.6+i)*6);ctx.strokeStyle=i===1?'rgba(180,120,255,.35)':'rgba(90,255,170,.4)';ctx.lineWidth=6;ctx.stroke()}}
  for(let x=Math.floor(L/22)*22;x<R;x+=22){const h=12+Math.abs(Math.sin(x*.37))*30;ctx.fillStyle=x%44?TH.b1:TH.b2;ctx.fillRect(x,-178-h,20,h);ctx.fillStyle='rgba(255,255,255,.35)';for(let wy=-178-h+4;wy<-182;wy+=6)ctx.fillRect(x+4,wy,3,2),ctx.fillRect(x+12,wy,3,2)}
  // upper island: track D, island 2, track C
- track(-180);drawTrain(TD);track(-50);drawTrain(TC);
+ track(-180);drawTrain(TD);drawFreight(TD);track(-50);drawTrain(TC);drawFreight(TC);
  ctx.fillStyle=TH.plat;ctx.fillRect(L,-120,cw,70);ctx.fillStyle='#ffd23f';ctx.fillRect(L,-118,cw,3);ctx.fillRect(L,-55,cw,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=Math.floor(L/40)*40;x<R;x+=40)ctx.fillRect(x,-115,1,60);
  if(S.plat3){for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,-86)}
  for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(L,y0,cw,60);box(118,y0+17,164,26,8,'#13232b');txt(lab+' · build in Trains',200,y0+34,10,'#ffd23f','center')}
  if(!S.plat3){ctx.fillStyle='rgba(120,110,90,.25)';ctx.fillRect(L,-120,cw,70);for(let x=Math.floor(L/16)*16;x<R;x+=16){ctx.fillStyle=(x/16)%2?'#ffb703':'#2b2b2b';ctx.fillRect(x,-62,16,4);ctx.fillRect(x,-118,16,4)}for(const x of [80,200,320]){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.moveTo(x-6,-78);ctx.lineTo(x+6,-78);ctx.lineTo(x,-94);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x-3,-88,6,2)}box(126,-100,148,18,6,'#13232b');txt('Island 2 · coming soon',200,-87.5,9,'#ffd23f','center')}
  // track B
- track(10);drawTrain(TB);
+ track(10);drawTrain(TB);drawFreight(TB);
  if(!S.plat2){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(L,10,cw,60);for(let x=Math.floor(L/16)*16;x<R;x+=16){ctx.fillStyle=(x/16)%2?'#ffd23f':'#2b2b2b';ctx.fillRect(x,64,16,4)}
   box(118,26,164,26,8,'#13232b');txt('Platform 2 · build in Trains',200,43,10,'#ffd23f','center')}
  // island
@@ -701,7 +772,7 @@ function draw(){
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
  bench(24,100,30);bench(346,100,30);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,104);
  // track A
- track(140);drawTrain(TA);
+ track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}
  // wall
  ctx.fillStyle=TH.wall;ctx.fillRect(0,200,400,12);ctx.fillRect(0,200,5,498);ctx.fillRect(395,200,5,498);
  box(12,198,120,16,3,'#13232b');txt('P1 · '+status(TA),72,209.5,8.5,'#ffd23f','center');
@@ -727,6 +798,12 @@ function draw(){
  ctx.fillStyle=TH.plaza;ctx.fillRect(L,699,cw,127);ctx.fillStyle=TH.plaza2;for(let x=Math.floor(L/24)*24;x<R;x+=24)ctx.fillRect(x,699,1,127);ctx.fillStyle='rgba(0,0,0,.05)';ctx.fillRect(L,808,cw,12);
  {const sx=cl(EN,60,340);box(sx-54,704,108,15,5,'#13232b');txt(TH.name+' Central',sx,715,9.5,'#fff','center')}
  for(const o of KIOSKS)drawKiosk(o);
+ if(S.toilets){const wx=cl(LAY.ent+48,30,360);box(wx-10,676,20,11,3,'#2f80ed');txt('WC',wx,684.5,7,'#fff','center',700)}
+ if(S.bins)for(const [bx,by] of [[LAY.d.x-52,LAY.d.y+6],[LAY.d.x+52,LAY.d.y+6]])if(bx>8&&bx<392){box(bx-3,by-4,6,8,2,'#2d3436');ctx.fillStyle='#00b894';ctx.fillRect(bx-3,by-4,6,2)}
+ if(S.lifts)for(const e of LAY.e){box(e+16,216,12,14,2,'rgba(190,230,255,.85)','#5b6b75',1);txt('↕',e+22,226,8,'#2d3436','center',700)}
+ {const n=litterN();for(let i=0;i<n;i++){const [lx,ly,k]=LITTER[i];if(k===0)box(lx-2.5,ly-2,5,4,1,'#dfe6e9');else if(k===1)circ(lx,ly,2.2,'#b2bec3');else{ctx.fillStyle='#e17055';ctx.fillRect(lx-1,ly-3,2.5,5)}}}
+ if(SEA&&SEA.xmas){for(let i=0,x=10;x<392;x+=13,i++){const on=(Math.floor(simT*2)+i)%3!==0;circ(x,214,1.8,on?MAG[i%6]:'#555')}}
+ if(BUS){const bx=330;box(bx-44,838,88,22,5,'#fdcb6e','#c49a2c',1.5);for(let i=0;i<5;i++)box(bx-38+i*15,841,11,7,2,'#2d3436');txt('Rail replacement',bx,857,7,'#2d3436','center',700)}
  for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);
  ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle='#5f6873';ctx.fillRect(L,830,cw,Math.max(40,B-830));
  ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);
@@ -739,7 +816,7 @@ function draw(){
   box(200-w/2,cy-10,w,20,10,'rgba(19,35,43,.88)');circ(200-w/2+11,cy,4,nt.col);txt(lab,200+7,cy+3.5,10,'#ffd23f','center')}}
  // riders
  const list=riders.slice().sort((a,b)=>a.y-b.y);
- for(const r of list){const bob=r.mv?Math.sin(simT*14+r.ph)*.6:0;let a=Math.min(1,r.age*3);if(r.st==='down')a*=cl((r.y-216)/24,0,1);if(r.st==='up')a*=cl((r.y-(r.isl===2?-98:92))/22,0,1);person(r.x,r.y+bob,r.c,r.s,r.bag,a,r.vip)}
+ for(const r of list){const bob=r.mv?Math.sin(simT*14+r.ph)*.6:0;let a=Math.min(1,r.age*3);if(r.st==='down')a*=cl((r.y-216)/24,0,1);if(r.st==='up')a*=cl((r.y-(r.isl===2?-98:92))/22,0,1);if(r.acc){ctx.globalAlpha=a;if(r.acc==='wheel'){ctx.strokeStyle='#636e72';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(r.x,r.y+2,5,0,7);ctx.stroke()}else box(r.x+4,r.y-1,7,6,2,'#74b9ff');ctx.globalAlpha=1}person(r.x,r.y+bob,r.c,r.s,r.bag,a,r.vip);if(r.tcol&&(r.st==='plat'||r.st==='board'||r.st==='up')){ctx.globalAlpha=a;circ(r.x,r.y-10,1.8,r.tcol);ctx.globalAlpha=1}}
  for(const p of fx){ctx.globalAlpha=1-p.t/.9;ctx.fillStyle=p.c;ctx.fillRect(p.x-2,p.y-2,4,4)}
  for(const p of pops){const a=1-Math.max(0,p.t-.6)/.5,y=p.y-p.t*20;ctx.globalAlpha=Math.max(0,a);ctx.font='700 12px Fredoka,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(20,40,48,.85)';ctx.strokeText(p.s,p.x,y);ctx.fillStyle=p.c;ctx.fillText(p.s,p.x,y)}
  ctx.globalAlpha=1;
@@ -796,7 +873,7 @@ const SFX={
  buy(){[523,659,784,1047].forEach((f,i)=>tn(i*.045,f,.14,'triangle',.16))},
  unlock(){[523,659,784,1047,1319].forEach((f,i)=>tn(i*.08,f,.32,'triangle',.18));tn(0,131,.6,'sine',.2);noiseAt(AU.ctx.currentTime+.32,.4,.05,0,'highpass',8000)},
  horn(ty){const t=AU.ctx.currentTime;if(ty&&ty.steam){whistle(t,1.3);return}if(ty&&(ty.mag||ty.k==='bullet')){tn(0,880,.5,'sine',.08);tn(.18,1175,.7,'sine',.07);return}airHorn(t,.9,ty&&ncars(ty)>=4?[233,294,349]:[311,370,466])},
- toot(ty){const t=AU.ctx.currentTime;if(ty&&ty.steam)whistle(t,.6);else airHorn(t,.35,[233,294,349])},
+ toot(ty){const t=AU.ctx.currentTime;if(ty&&ty.steam)whistle(t,.6);else if(ty&&ty.k==='freight')airHorn(t,1.4,[196,247,294]);else airHorn(t,.35,[233,294,349])},
  hiss(){const t=AU.ctx.currentTime;noiseAt(t,1.1,.13,0,'highpass',2600);noiseAt(t+.05,.5,.05,0,'bandpass',900)},
  beeps(){for(let i=0;i<3;i++)tn(i*.22,1046,.12,'square',.035,0,{lp:2600,a:.004})},
  ding(){tn(0,880,.5,'sine',.13);tn(.22,698,.65,'sine',.13)},
@@ -823,12 +900,13 @@ function mkTAudio(){const c=AU.ctx,out=c.createGain();out.connect(AU.fx);
 function clack(v){const t=AU.ctx.currentTime;for(const d of [0,.075]){toneAt(t+d,110,.09,'sine',.16*v,AU.fx,{to:55});noiseAt(t+d,.05,.1*v,AU.fx,'lowpass',1100)}}
 function chuff(v){const t=AU.ctx.currentTime;noiseAt(t,.2,.2*v,AU.fx,'bandpass',650);toneAt(t,75,.14,'sine',.1*v,AU.fx,{to:40})}
 function trainAudio(dt){const c=AU.ctx;if(!c||c.state!=='running')return;const t=c.currentTime;
- for(const T of TR){const on=S.sfx!==0&&opened(T)&&T.st!=='away'&&!!T.ty;let o=TSND.get(T);if(!o){if(!on)continue;o=mkTAudio();TSND.set(T,o)}
+ for(const T of TR){const on=S.sfx!==0&&opened(T)&&T.st!=='away'&&!!T.ty;let o=TSND.get(T);if(!o){if(!on&&!T.frt)continue;o=mkTAudio();TSND.set(T,o)}
   const sp=on?Math.abs(T.x-(T.px==null?T.x:T.px))/Math.max(dt,1e-3):0;T.px=T.x;const vis=T.y0+50>view.T&&T.y0<view.B?1:.25,k=Math.min(1,sp/160),mag=on&&T.ty.mag,steam=on&&T.ty.steam,mov=T.st==='in'||T.st==='out';
   o.rum.gain.setTargetAtTime(on&&mov?(mag?.04:.06+.22*k)*vis:0,t,.12);o.rumF.frequency.setTargetAtTime(150+(mag?1400:500)*k,t,.12);
   o.mot.gain.setTargetAtTime(on&&mov&&!steam?(mag?.035:.022)*(.3+k)*vis:0,t,.15);o.motO.frequency.setTargetAtTime((mag?260:70)+(mag?900:420)*k,t,.15);
   o.hum.gain.setTargetAtTime(on&&(T.st==='stop'||T.st==='closing')&&!steam?.018*vis:0,t,.3);
   o.sq.gain.setTargetAtTime(on&&T.st==='in'&&sp>5&&sp<55&&!mag?.03*vis:0,t,.06);
+  if(T.frt&&vis>.5&&S.sfx!==0){o.facc=(o.facc||0)+T.frt.v*dt;while(o.facc>=55){o.facc-=55;clack(.9)}}
   if(on&&mov&&!mag&&vis>.5&&sp>2){o.acc+=sp*dt;const step=steam?34:60;let n=0;while(o.acc>=step&&n<3){o.acc-=step;n++;steam?chuff(Math.min(1,.5+k)):clack(.5+.5*k)}if(o.acc>step)o.acc=0}}}
 const CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],BS=[36,31,33,29];
 const MEL=[[[76,0,79,0,81,79,76,0],[74,0,79,0,74,72,74,0],[72,0,76,0,79,76,72,0],[69,0,72,0,74,72,69,0]],
@@ -858,11 +936,20 @@ const msTxt=lv=>{const m=nextMs(lv);return m?'<br><span class="ms">Lv '+m[0]+': 
 function up(u){const lv=S.lv[u.k],[n,c]=bulk(l=>u.b*u.g**l,lv,u.m),mx=lv>=u.m;
  return {id:u.k,n:u.n,lv:mx?'Max':'Lv '+lv,eff:u.f(u.v(lv))+(mx?'':' → <em>'+u.f(u.v(lv+n))+'</em>')+(u.note?'<br>'+u.note:'')+(mx?'':msTxt(lv)),cost:mx?null:c,tag:n>1?'×'+n:'',can:!mx&&S.coins>=c,mx,act:()=>{if(S.coins>=c&&n){S.coins-=c;S.lv[u.k]=gainLv(u.n,lv,lv+n)}}}}
 function items(t){
- if(t==='station')return UPS.station.map(up);
+ if(t==='station'){const v=incMin(),rb=RB,iss=[['Queues',rb.q],['Crowded platforms',rb.cr],['Missed trains',rb.mi],['Delays',rb.de],['Litter',rb.dirt],['Cancellations',rb.ca]].filter(a=>a[1]>=1).sort((a,b)=>b[1]-a[1]).map(a=>a[0]+' −'+Math.round(a[1])).join(', ');
+  return [{id:'rating',wide:1,n:'Station rating '+stars(),lv:Math.round(S.rating??70)+'%',eff:'Income ×'+RTM().toFixed(2)+'. '+(iss?'Hurting it: '+iss+'.':'Riders are happy.')+(rb.fac?' Facilities +'+rb.fac+'.':'')+(S.lost?'<br>'+fmt(S.lost)+' riders turned away by a poor rating.':''),prog:(S.rating??70)/100,ready:(S.rating??70)>=80},
+   {id:'fin',wide:1,n:'Finances',lv:(v<0?'−':'+')+fmt(Math.abs(v))+'/min',eff:'Revenue '+fmt(revMin())+'/min · Costs '+fmt(costMin())+'/min<br>Trains '+fmt(costMin('Trains'))+' · Wages '+fmt(costMin('Wages'))+'. Each departure costs '+fmt(.7*tb())+' per coach, so empty trains lose money.'},
+   {sec:'Upgrades'}].concat(UPS.station.map(up),[{sec:'Operations'},
+   {id:'drivers',n:'Train drivers',lv:drivers()+' drivers',eff:'Every train moving or at a platform needs a driver. Your platforms come with '+Math.max(1,nPlat()-1)+'; hire relief drivers so every platform can run at once. In use now: '+inService()+'. Wage '+fmt(wageD())+'/hour each.',cost:hireD(),tag:'Hire',can:S.coins>=hireD(),act:()=>{if(S.coins>=hireD()){S.coins-=hireD();S.xdrivers=(S.xdrivers||0)+1;toast('Relief driver hired')}}},
+   {id:'cleaners',n:'Cleaners',lv:(S.cleaners||0)+' hired',eff:'Cleanliness '+Math.round(S.clean??100)+'%. Each cleaner tidies up; tap litter to pick it up yourself. Wage '+fmt(wageC())+'/hour each.',cost:hireC(),tag:'Hire',can:S.coins>=hireC(),act:()=>{if(S.coins>=hireC()){S.coins-=hireC();S.cleaners=(S.cleaners||0)+1;toast('New cleaner hired')}}},
+   {id:'fp',n:'Fare policy: '+fpol().n,lv:'×'+fpol().p+' price',eff:'Budget: −20% price, +20% riders. Premium: +30% price, −22% riders.',label:'Switch to '+FP[((S.fp??1)+1)%3].n,can:true,act:()=>{S.fp=((S.fp??1)+1)%3;toast('Fare policy: '+fpol().n)}},
+   {id:'offpk',n:'Off-peak fares',lv:S.offpk?'On':'Off',eff:'Outside rush hours: −30% price, +25% riders.'+(offpk()?' <em>Active now.</em>':''),label:S.offpk?'Turn off':'Turn on',can:true,act:()=>{S.offpk=!S.offpk}},
+   {sec:'Facilities'}],[['toilets','Toilets',8000,'+5 rating and a few more riders.'],['bins','Bins',2000,'Litter builds up half as fast. +3 rating.'],['lifts','Lifts and ramps',40000,'Riders with wheelchairs, prams and luggage can travel: +12% riders, +5 rating.']].map(([k,n,c,d])=>S[k]?{id:k,n,lv:'Built',eff:d}:{id:k,n,lv:'Not built',eff:d,cost:c,tag:'Build',can:S.coins>=c,act:()=>{if(S.coins>=c&&!S[k]){S.coins-=c;S[k]=1;sfx('unlock');toast(n+' built')}}}))}
  if(t==='train'){const pls=PLATS.map((P,i)=>{const prev=i?PLATS[i-1]:null,T=TR[i+1];if(S[P.k])return {id:P.k,n:P.n,lv:'Open',eff:'In service. '+P.eff};
    if(prev&&!S[prev.k])return {id:P.k,n:P.n,lv:'Locked',eff:P.eff+'<br>Build '+prev.n+' first.'};
    return {id:P.k,n:P.n,lv:'Locked',eff:P.eff,cost:P.cost,tag:'Build',can:S.coins>=P.cost,act:()=>{if(S.coins>=P.cost&&!S[P.k]){S.coins-=P.cost;S[P.k]=1;T.st='away';T.nx=null;T.sched=null;T.off=1;burst(200,T.y0+22);sfx('unlock');toast(P.n+' is open');if(i)cam.y=-200}}}});
-  return [{sec:'Platforms'}].concat(pls,[{sec:'Timing'}],UPS.train.map(up),[{sec:'Fleet'}],allTrains().map(tr=>(!tr.cost||S.fleet[tr.k])?(()=>{const l=tLv(tr),[n,c]=bulk(q=>tUpCost(tr,q),l,30),mx=l>=30;return {id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:l?'Lv '+l:'In service',eff:ncars(tr)+' coaches · ×'+(tr.seat*tierSeat(tr)).toFixed(1).replace('.0','')+' seats · ×'+(tr.fare*tierFare(tr)).toFixed(1).replace('.0','')+' fare'+(mx?'':' → <em>×'+(tr.fare*(1+.12*(l+n))).toFixed(1).replace('.0','')+'</em>')+'<br>'+tTime(tr)+'<br>+12% fare per level, more seats every 5',cost:mx?null:c,tag:n>1?'×'+n:'Upgrade',can:!mx&&S.coins>=c,mx,act:()=>{if(S.coins>=c&&n){S.coins-=c;S.tl=S.tl||{};S.tl[tr.k]=gainLv(tr.name,l,l+n)}}}})()
+  pls.push(S.depot?{id:'depot',n:'Maintenance depot',lv:'Built',eff:'Trains wear half as fast and are repaired over time.'}:{id:'depot',n:'Maintenance depot',lv:'Not built',eff:'Trains wear half as fast and are repaired over time. Worn trains break down and get cancelled.',cost:30000,tag:'Build',can:S.coins>=30000,act:()=>{if(S.coins>=30000&&!S.depot){S.coins-=30000;S.depot=1;sfx('unlock');toast('Maintenance depot built')}}});
+  return [{sec:'Platforms'}].concat(pls,[{sec:'Timing'}],UPS.train.map(up),[{sec:'Fleet'}],allTrains().map(tr=>(!tr.cost||S.fleet[tr.k])?(()=>{const l=tLv(tr),[n,c]=bulk(q=>tUpCost(tr,q),l,30),mx=l>=30;return {id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:l?'Lv '+l:'In service',eff:ncars(tr)+' coaches · ×'+(tr.seat*tierSeat(tr)).toFixed(1).replace('.0','')+' seats · ×'+(tr.fare*tierFare(tr)).toFixed(1).replace('.0','')+' fare'+(mx?'':' → <em>×'+(tr.fare*(1+.12*(l+n))).toFixed(1).replace('.0','')+'</em>')+'<br>'+tTime(tr)+'<br>Condition '+Math.round(100-wear(tr.k))+'%'+(wear(tr.k)>40?' <span class="ms">needs service</span>':'')+(ncars(tr)>=4?' · first class coach':''),...(wear(tr.k)>40?{cost:svcCost(tr),tag:'Service',can:S.coins>=svcCost(tr),act:()=>{if(S.coins>=svcCost(tr)){S.coins-=svcCost(tr);S.wear[tr.k]=0;toast(tr.name+' serviced')}}}:{cost:mx?null:c,tag:n>1?'×'+n:'Upgrade',can:!mx&&S.coins>=c,mx,act:()=>{if(S.coins>=c&&n){S.coins-=c;S.tl=S.tl||{};S.tl[tr.k]=gainLv(tr.name,l,l+n)}}})}})()
    :{id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:'Locked',eff:ncars(tr)+' coaches · ×'+tr.seat+' seats · ×'+tr.fare+' fare<br>'+tTime(tr),cost:tr.cost,tag:'Buy',can:S.coins>=tr.cost,act:()=>{if(S.coins>=tr.cost){S.coins-=tr.cost;S.fleet[tr.k]=1;burst(200,170);sfx('unlock');toast(tr.name+' joins the fleet')}}}))}
  if(t==='rooms')return ROOMS.concat([{sec:'Street kiosks'}],KIOSKS).map(r=>{if(r.sec)return r;const lv=S.rooms[r.k];
   if(!lv)return {id:r.k,n:r.name,lv:'Locked',eff:'Earns '+fmt(roomV(r,1))+' a visit.',cost:r.unlock,tag:'Unlock',can:S.coins>=r.unlock,act:()=>unlockRoom(r)};
@@ -895,7 +982,7 @@ function renderPanel(){
    else{ic.style.display='none';b.querySelector('span').textContent=i.label||'';b.querySelector('small').textContent=''}}}
  for(const b of document.querySelectorAll('.tabs button')){const t=b.dataset.t;b.classList.toggle('dot',t!==tab&&items(t).some(i=>i.can&&!i.nodot))}
  const h=$('hint');if(E&&simT<E.end){h.className='ev';h.textContent=E.n+': '+E.d+' · '+mmss(E.end-simT)}else{h.className='';
- h.textContent=(CEV?CEV.n+' ('+CEV.d+' until '+CEV.until+')':period(NOW()).n)+' · '+(deskQ.length>=QN()-1?'Ticket queue is full. Speed up the ticket desk.':gateQ.slice(0,gates()).every(q=>q.length>=7)?'Gates are jammed. Upgrade gate speed.':platN>=PLATMAX-3?'Platform is packed. Add seats, trains or platforms.':'Tap VIP riders and lost bags for bonuses. Drag to move, pinch or +/− to zoom. Tap anywhere to start the music.')}
+ h.textContent=TR.some(T=>T.crewWait&&opened(T))?'Trains are waiting for drivers. Hire a relief driver in Operations below.':(CEV?CEV.n+' ('+CEV.d+' until '+CEV.until+')':period(NOW()).n)+' · '+(deskQ.length>=QN()-1?'Ticket queue is full. Speed up the ticket desk.':gateQ.slice(0,gates()).every(q=>q.length>=7)?'Gates are jammed. Upgrade gate speed.':platN>=PLATMAX-3?'Platform is packed. Add seats, trains or platforms.':'Tap VIP riders and lost bags for bonuses. Drag to move, pinch or +/− to zoom. Tap anywhere to start the music.')}
 }
 $('cards').addEventListener('click',e=>{const pv=e.target.closest('[data-prev]');if(pv){const i=+pv.dataset.prev;preview={i,end:Date.now()+15000};FLOOR[THEMES[i].name]||floorImg(THEMES[i]);WX=[];sfx('click');toast('Previewing '+THEMES[i].name+' for 15 seconds');return}const b=e.target.closest('button[data-id]');if(!b)return;const it=items(tab).find(i=>i.id===b.dataset.id);if(it&&it.act){it.act();sig='';renderPanel();renderHud()}});
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{sfx('click');tab=b.dataset.t;$('panel').classList.remove('min');$('fold').setAttribute('aria-expanded','true');for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x===b);$('mode').style.visibility=(tab==='staff'||tab==='goals')?'hidden':'visible';sig='';renderPanel();$('cards').scrollTop=0});
@@ -920,6 +1007,7 @@ $('fold').addEventListener('click',()=>{const p=$('panel'),m=p.classList.toggle(
 function tap(e){const rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-view.ox)/view.s,y=(e.clientY-rc.top-view.oy)/view.s;
  let best=null,bd=16;for(const r of riders)if(r.vip){const dd=Math.hypot(r.x-x,r.y-y);if(dd<bd){bd=dd;best=r}}
  if(best){best.vip=false;best.c=pick(SHIRTS);S.vips++;S.gems++;const c=Math.max(50,incMin()*.5);bonus(c,best.x,best.y-14,'#ffe27a');burst(best.x,best.y);sfx('vip');toast('VIP tip · +'+fmt(c)+' coins, +1 gem');return}
+ {const n=litterN();for(let i=0;i<n;i++){const [lx,ly]=LITTER[i];if(Math.hypot(lx-x,ly-y)<10){S.clean=Math.min(100,(S.clean??100)+3);burst(lx,ly);sfx('click');return}}}
  if(bag&&Math.hypot(bag.x-x,bag.y-y)<18){const c=Math.max(30,incMin()/3);S.bags=(S.bags||0)+1;bonus(c,bag.x,bag.y-14);burst(bag.x,bag.y);flyCoins(bag.x,bag.y,5);sfx('bag');toast('Lost bag returned · +'+fmt(c)+' coins');bag=null;return}
  for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){if(!S.rooms[o.k]&&S.coins>=o.unlock)unlockRoom(o);else openTab('rooms',o.k);renderPanel();return}
  if(Math.abs(x-LAY.d.x)<46&&y>=LAY.d.y-34&&y<=LAY.d.y+50)return openTab('station','desk');
@@ -934,7 +1022,11 @@ $('goal').addEventListener('click',()=>{if(goalT)openTab(goalT.t,goalT.id)});
 function nextGoal(){const c=[];for(const r of ROOMS)if(!S.rooms[r.k])c.push({n:r.name,cost:r.unlock,t:'rooms',id:r.k});{const P=PLATS.find(P=>!S[P.k]);if(P)c.push({n:P.n,cost:P.cost,t:'train',id:P.k})}for(const r of KIOSKS)if(!S.rooms[r.k])c.push({n:r.name,cost:r.unlock,t:'rooms',id:r.k});for(const tr of allTrains())if(tr.cost&&!S.fleet[tr.k])c.push({n:tr.name+' train',cost:tr.cost,t:'train',id:tr.k});
  c.sort((a,b)=>a.cost-b.cost);if(c[0])return {...c[0],have:S.coins};return {n:'Relocate to '+cityName(S.city+1),cost:goal(),have:S.earned,t:'goals',id:'move'}}
 
-const incMin=()=>{let s=0;for(const l of log)s+=l[1];return s*60/Math.min(60,Math.max(20,simT))};
+const winS=()=>60/Math.min(60,Math.max(20,simT));
+const revMin=()=>{let s=0;for(const l of log)s+=l[1];return s*winS()};
+const costMin=k=>{let s=0;for(const l of costLog)if(!k||l[2]===k)s+=l[1];return s*winS()};
+const incMin=()=>revMin()-costMin();
+const fmtS=n=>(n<0?'−':'')+fmt(Math.abs(n));
 const destFor=n=>{const c=S.city%THEMES.length;let d=(n*3+1+c)%THEMES.length;if(d===c)d=(d+1)%THEMES.length;return THEMES[d].name};
 const clk=m=>{m=((Math.floor(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 let TF=1,ARR=5.7,OUTT=4.3;const DWELL=5;
@@ -948,9 +1040,10 @@ function timetable(lim){const now=NOW(),f=fleet(),rows=[],fr=[];let n=G.n;
   if(T.q2){const q=T.q2;rows.push({pl,ty:q.nx,dest:q.dest,sched:q.sched,delay:q.delay,dep:q.dep,chg:q.chgFrom,s:''});fr.push({pl,sched:q.sched,dep:Math.max(q.dep,now)})}else fr.push({pl,sched:T.sched,dep:Math.max(T.dep,now),nxt:T.st==='away'})}
  for(let k=0;k<8&&fr.length;k++){fr.sort((a,b)=>a.dep-b.dep);const p=fr[0],ty=f[n%f.length],hw=Math.max(Math.ceil(ARR+(ty.dwell*TF)+OUTT+1.5),Math.round(interval()*ty.wait*period(p.sched).hw)),sched=p.sched+hw,minDep=p.dep+.3+OUTT+ARR+(ty.dwell*TF)+.6,late=sched<minDep?Math.ceil(minDep-sched):0;
   rows.push({pl:p.pl,ty,dest:destFor(n),sched,delay:late,dep:sched+late,s:''});n++;p.sched=sched;p.dep=sched+late}
+ for(const c of CANC)rows.push({pl:c.pl,ty:c.ty,dest:c.dest,sched:c.sched,delay:0,dep:c.sched,s:'x',cancel:1});
  return rows.filter(e=>e.ty&&e.sched!=null).sort((a,b)=>a.dep-b.dep).slice(0,lim||6)}
-function renderTT(){if($('tt').hidden)return;const now=NOW();$('ttClock').textContent=clk(now);$('ttPer').textContent=fmtDate(now)+' · '+(CEV?CEV.n:period(now).n);
- $('ttRows').innerHTML=timetable().map(e=>{const st=e.s==='b'?['b','Boarding']:e.s==='a'?['a','Arriving']:e.s==='c'?['d','Departing']:e.s==='d'?['d','Departed']:e.delay?['late','Exp '+clk(e.dep)]:e.s==='due'?['a','Due']:['ok','On time'];
+function renderTT(){if($('tt').hidden)return;const now=NOW();$('ttClock').textContent=clk(now);$('ttPer').textContent=fmtDate(now)+' · '+(CEV?CEV.n:period(now).n)+(SEA?' · '+SEA.n:'');
+ $('ttRows').innerHTML=timetable().map(e=>{const st=e.s==='x'?['late','Cancelled']:e.s==='b'?['b','Boarding']:e.s==='a'?['a','Arriving']:e.s==='c'?['d','Departing']:e.s==='d'?['d','Departed']:e.delay?['late','Exp '+clk(e.dep)]:e.s==='due'?['a','Due']:['ok','On time'];
   return '<tr><td>'+clk(e.sched)+'</td><td class="tn"><i style="background:'+e.ty.col+'"></i>'+e.ty.name+'</td><td class="to">'+e.dest+'</td><td class="pl'+(e.chg?' chg':'')+'">'+e.pl+(e.chg?'<small>was '+e.chg+'</small>':'')+'</td><td class="st '+st[0]+'">'+st[1]+'</td></tr>'}).join('')}
 function setTT(on){$('tt').hidden=!on;$('bTT').classList.toggle('on',on);$('bTT').setAttribute('aria-pressed',on);S.tt=on?1:0;renderTT()}
 $('bTT').addEventListener('click',()=>{sfx('click');setTT($('tt').hidden)});
@@ -973,10 +1066,10 @@ function announceChange(T,from,why){const ty=T.nx;if(!ty)return;const pl=TNUM.ge
  const short='The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' will now depart from platform '+pl+', not platform '+from+(T.delay?'. Expected '+clk(T.dep)+'.':'.');
  const speech='Attention please. Platform alteration. The '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+' will now depart from platform '+pl+', not platform '+from+'. '+(why==='late'?'This is due to the late running of a service. ':'This is due to operational reasons. ')+(T.delay?'This service is expected to depart at '+clk(T.dep).replace(':',' ')+'. ':'')+'Passengers for '+T.dest+', please make your way to platform '+pl+'.';
  pushAnn(T,head,short,speech,true)}
-function announce(T,ty,late,again){if(!ty||!opened(T))return;const pl=TNUM.get(T),m=late===1?'minute':'minutes';
+function announce(T,ty,late,again,why){if(!ty||!opened(T))return;const pl=TNUM.get(T),m=late===1?'minute':'minutes';
  const head=(again?'Late arrival':'Delay')+' · Platform '+pl;
- const short='The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' is '+(again?'now ':'')+'delayed by about '+late+' '+m+'. Now expected '+clk(T.dep)+'.';
- const speech='Attention please. The '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+', from platform '+pl+', is '+(again?'now ':'')+'delayed by approximately '+late+' '+m+'. We apologise for any inconvenience this may cause.';
+ const short='The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' is '+(again?'now ':'')+'delayed by about '+late+' '+m+(why?' due to '+why:'')+'. Now expected '+clk(T.dep)+'.';
+ const speech='Attention please. The '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+', from platform '+pl+', is '+(again?'now ':'')+'delayed by approximately '+late+' '+m+'. '+(why?'This is due to '+why+'. ':'')+'We apologise for any inconvenience this may cause.';
  pushAnn(T,head,short,speech)}
 function pushAnn(T,head,short,speech,front){if(T)for(let i=ANNQ.length-1;i>=0;i--)if(ANNQ[i].T===T)ANNQ.splice(i,1);if(ANNQ.length>=4)ANNQ.pop();const it={T,sched:T&&T.sched,dep:T&&T.dep,head,short,speech,chg:!!front};front?ANNQ.unshift(it):ANNQ.push(it)}
 function annTick(){const n=Date.now();if(annHide&&n>annHide){$('ann').classList.remove('show');annHide=0}
@@ -988,7 +1081,7 @@ function annTick(){const n=Date.now();if(annHide&&n>annHide){$('ann').classList.
 function setVoice(on){S.voice=on?1:0;$('ttV').setAttribute('aria-pressed',on);$('ttV').textContent=on?'Voice on':'Voice off';if(!on&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
 $('bInst').addEventListener('click',()=>{sfx('click');doInstall()});
 $('ttV').addEventListener('click',()=>{audioInit();setVoice(S.voice===0)});
-function renderHud(){$('bInst').hidden=standalone();renderTT();annTick();$('coins').textContent=fmt(S.coins);$('gems').textContent=fmt(S.gems);$('inc').textContent=fmt(incMin());$('cityName').textContent=cityName(S.city);$('cityTag').textContent=fmtDate(NOW())+' · '+clk(NOW());$('cityTag').title=period(NOW()).n;
+function renderHud(){$('bInst').hidden=standalone();renderTT();annTick();$('coins').textContent=fmt(S.coins);$('gems').textContent=fmt(S.gems);{const v=incMin();$('inc').textContent=fmtS(v);$('inc').parentElement.style.color=v<0?'#d63031':''}$('cityName').textContent=cityName(S.city);$('cityTag').textContent=fmtDate(NOW())+' · '+clk(NOW());$('cityTag').title=period(NOW()).n;
  const n=Date.now(),b=$('rush'),earning=incMin()>0;if(!earning&&n>=S.rushEnd){b.disabled=true;b.className='';b.textContent='Boost after first sale'}else if(n<S.rushEnd){b.disabled=true;b.className='on';b.textContent='Boost ×2 · '+mmss((S.rushEnd-n)/1000)}else if(n<S.rushCd){b.disabled=true;b.className='';b.textContent='Boost in '+mmss((S.rushCd-n)/1000)}else{b.disabled=false;b.className='';b.textContent='Boost ×2'}
  goalT=nextGoal();$('goalName').textContent=goalT.n+' · '+fmt(goalT.cost);$('goalBar').style.width=Math.min(100,goalT.have/goalT.cost*100)+'%'}
 
