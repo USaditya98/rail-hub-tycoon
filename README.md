@@ -30,7 +30,24 @@ An idle train station tycoon. Riders walk in from the street, buy tickets, brows
 
 ## How to play
 
-Tap once to start the sound. Drag to move around the station, and pinch or use the + and − buttons to zoom. Spend coins on upgrades, shops, trains and platforms. Gems come from missions, achievements, VIP riders and milestones.
+Rail Hub Tycoon is designed for desktop: a top bar with money, date and game speed, a docked departures board with a train log, the station map in the middle and the management panel on the right. On phones it switches to a touch layout.
+
+**Mouse:** drag to pan, scroll to zoom, hover trains, shops, riders and gates for details, click to manage.
+
+**Keyboard:**
+
+| Key | Action |
+|---|---|
+| Space | Pause or resume |
+| 1, 2, 3 | Game speed |
+| W A S D / arrow keys | Move the map |
+| + / − | Zoom |
+| Z X C V B | Station, Trains, Shops, Staff, Goals tabs |
+| L | Departures, train log, today's stats |
+| M / N | Music / sound effects |
+| ? | Shortcut help |
+
+On phones: drag to move, pinch or use the + and − buttons to zoom. Spend coins on upgrades, shops, trains and platforms. Gems come from missions, achievements, VIP riders and milestones.
 
 ## Install as an app
 

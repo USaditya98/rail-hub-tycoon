@@ -167,7 +167,55 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #modal[hidden]{display:none}
 .mbox{background:var(--card);border-radius:20px;padding:22px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .mbox h2{margin:0 0 6px;font-size:26px;line-height:1.1}
-.mbox p{margin:0 0 14px;color:var(--mute)}
+.mbox p{margin:0 0 14px;color:var(--mute);white-space:pre-line}
+#topbar,#side{display:none}
+#tip{position:absolute;pointer-events:none;background:#13232b;color:#fff;border-radius:10px;padding:7px 10px 8px;font-size:13px;line-height:1.35;max-width:270px;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
+#tip b{display:block;font-size:14px;color:#ffd23f;margin-bottom:2px}
+#tip span{display:block;color:#cfe0e6}
+body.desk #app{grid-template-columns:370px minmax(0,1fr) 400px;grid-template-rows:54px minmax(0,1fr);height:100dvh}
+body.desk #topbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;background:#13232b;color:#fff;min-width:0;overflow:hidden}
+body.desk #topbar .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap;margin-right:4px}
+body.desk #topbar .brand img{width:26px;height:26px;border-radius:7px}
+body.desk #topbar .slot{display:flex;align-items:center;gap:8px;min-width:0}
+body.desk #topbar .grow{flex:1}
+body.desk #topbar .pill{box-shadow:none;padding:4px 10px;font-size:15px;border-radius:10px;background:#1d3340;color:#fff;flex-direction:row;align-items:center;gap:8px}
+body.desk #topbar .pill small{color:#9fb6c0;font-size:11px}
+body.desk #topbar .pill.city{flex-direction:column;align-items:flex-start;gap:0;line-height:1.1}
+body.desk #topbar .pill.inc{flex-direction:column;align-items:flex-end;gap:0;line-height:1.1}
+body.desk #topbar .pill .sep{background:#3a5866}
+body.desk #topbar .pill.inc b{color:#5fe0a0}
+body.desk #topbar #goal{position:static;max-width:240px;min-height:38px;padding:4px 10px;background:#1d3340;color:#fff;box-shadow:none}
+body.desk #topbar #goal small{color:#9fb6c0}
+body.desk #topbar #goal .gp{background:#0f1c24}
+body.desk #topbar #rush{position:static;min-height:36px;font-size:14px;box-shadow:none}
+body.desk #topbar #zoom{position:static;display:flex;gap:6px}
+body.desk #topbar #zoom button{width:36px;height:36px;border-radius:10px;background:#1d3340;color:#fff;box-shadow:none;font-size:18px}
+body.desk #topbar #zoom button.on{background:#ffd23f;color:#13232b}
+body.desk #topbar #zoom .gap{display:none}
+body.desk #topbar #zoom #bTT{display:none}
+body.desk .speed{display:flex;background:#0f1c24;border-radius:10px;padding:3px;gap:2px}
+body.desk .speed button{border:0;background:none;color:#9fb6c0;border-radius:8px;min-width:36px;height:32px;font:700 13px Fredoka,system-ui,sans-serif;display:grid;place-items:center}
+body.desk .speed button[aria-pressed=true]{background:#ffd23f;color:#13232b}
+body.desk #bHelp{border:0;background:#1d3340;color:#fff;border-radius:10px;width:36px;height:36px;font:700 16px Fredoka,system-ui,sans-serif}
+body.desk #side{display:flex;flex-direction:column;gap:10px;background:#0f1c24;padding:10px;min-height:0;overflow:auto;border-right:1px solid #1d3340}
+body.desk #side #tt{position:static;display:block;max-width:none;box-shadow:none;border-radius:12px;background:#13232b}
+body.desk #side #tt[hidden]{display:block}
+body.desk #side #ttX{display:none}
+body.desk #side .ttscroll{max-height:none}
+body.desk #side #tt .tth{flex-wrap:wrap;row-gap:2px}
+body.desk #side #ttPer{order:5;flex-basis:100%;font-size:12px}
+body.desk #side #tt table{font-size:12px}
+body.desk #side #tt td,body.desk #side #tt th{padding:4px 3px}
+@media(max-width:1340px){body.desk #app{grid-template-columns:310px minmax(0,1fr) 350px}body.desk #side #tt td.to,body.desk #side #tt th.to{display:none}body.desk #topbar #goal{max-width:170px}body.desk #topbar .brand{font-size:0;gap:0}}
+body.desk .glance{background:#13232b;color:#e8f1f4;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+body.desk .glance h3{grid-column:1/-1;margin:0 0 2px;font-size:15px;color:#ffd23f}
+body.desk .glance span{color:#9fb6c0}
+body.desk .glance b{text-align:right;font-weight:600}
+body.desk #panel{border-left:1px solid var(--line)}
+body.desk #fold{display:none}
+body.desk #ann{left:12px;bottom:12px;right:auto;width:min(460px,calc(100% - 24px))}
+body.desk #toast{top:12px}
+body.desk #cv{cursor:grab}
 .mbox .big{font-size:34px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--ink);margin-bottom:16px}
 .mbox .big .coin{width:28px;height:28px;box-shadow:inset 0 0 0 4px #e9a300}
 .mbox button{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;min-height:48px;width:100%;font-size:18px;box-shadow:0 3px 0 #1d5fbf}
@@ -179,6 +227,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </head>
 <body>
 <div id="app">
+  <header id="topbar"><div class="brand"><img src="icons/favicon-32.png" alt="">Rail Hub Tycoon</div><div class="slot" id="tbCity"></div><div class="slot" id="tbMoney"></div><div class="grow"></div><div class="speed" id="speed" role="group" aria-label="Game speed"><button type="button" data-s="0" title="Pause (Space)" aria-label="Pause"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button><button type="button" data-s="1" title="Normal speed (1)">1×</button><button type="button" data-s="2" title="Fast (2)">2×</button><button type="button" data-s="3" title="Fastest (3)">3×</button></div><div class="slot" id="tbGoal"></div><div class="slot" id="tbTools"></div><button type="button" id="bHelp" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button></header>
+  <aside id="side" aria-label="Departures and station overview"><div id="sideTT"></div><div class="glance" id="glance"></div></aside>
   <section id="stage" aria-label="Station map">
     <canvas id="cv"></canvas>
     <div class="hud">
@@ -187,6 +237,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <div class="pill inc"><small>Profit / min</small><b><i class="coin"></i><span id="inc">0</span></b></div>
     </div>
     <div id="toast" role="status"></div>
+    <div id="tip" role="tooltip"></div>
     <div id="ann" role="status" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z" fill="#ffb703"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 6a8 8 0 0 1 0 12" fill="none" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/></svg><b id="annH">Announcement</b><p id="annT"></p></div>
     <button id="goal" type="button"><small>Next goal</small><b id="goalName">Newsstand</b><span class="gp"><i id="goalBar"></i></span></button>
     <div id="tt" hidden role="region" aria-label="Departures"><div class="tth"><b id="ttTitle">Departures</b><small id="ttPer"></small><span id="ttClock">06:00</span><button type="button" class="vb" id="ttV" aria-pressed="true" aria-label="Spoken announcements">Voice</button><button type="button" id="ttX" aria-label="Close departures">×</button></div><div class="ttv" role="tablist"><button type="button" data-v="dep" aria-selected="true">Departures</button><button type="button" data-v="log" aria-selected="false">Log</button><button type="button" data-v="day" aria-selected="false">Today</button></div><div id="ttDep"><table><thead><tr><th>Time</th><th>Train</th><th class="to">To</th><th>Plat.</th><th style="text-align:right">Status</th></tr></thead><tbody id="ttRows"></tbody></table></div><div id="ttLog" class="ttscroll" hidden></div><div id="ttDay" class="ttscroll" hidden></div><div class="ttf" id="ttAnn"></div></div>
@@ -748,7 +799,7 @@ function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0,dr=T.di
 function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return T.st==='away'?(T.nx?T.nx.name+' '+clk(T.sched)+(T.delay?' +'+T.delay:''):'—'):(T.st==='stop'||T.st==='closing')?T.ty.name+' boarding':T.st==='in'?T.ty.name+' arriving':'Departing'}
 
 function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const top=50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
+ const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w*.94/W0)/s0,1,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
  view.ox=-cam.x*s;view.oy=top-cam.y*s;view.L=cam.x;view.R=cam.x+w/s;view.T=cam.y-top/s;view.B=cam.y+avail/s}
 function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=W0?-(visW-W0)/2:cam.x==null?(W0-visW)/2:cl(cam.x,-8,W0+8-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
 function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;cam.z=cl(nz,1,2.4);view.s=view.s0*cam.z;cam.x=wx-sx/view.s;cam.y=wy-(sy-view.top)/view.s;clampCam()}
@@ -840,6 +891,7 @@ function draw(){
  if(rushOn()||boostOn()){ctx.fillStyle='rgba(255,183,3,.08)';ctx.fillRect(L,Tp,cw,B-Tp)}
  // screen space
  ctx.setTransform(d,0,0,d,0,0);
+ if(!SPEED){const t='Paused · press Space or Play',wd=200;box(view.w/2-wd/2,view.top+10,wd,30,10,'rgba(19,35,43,.9)');txt(t,view.w/2,view.top+30,14,'#ffd23f','center',700)}
  for(const c of flyc){const k=cl((c.t-c.d)/.7,0,1);if(k<=0)continue;const e=k*k*(3-2*k),x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e-Math.sin(k*Math.PI)*40;coin(x,y,6)}
  const vis=view.avail/s;if(vis<FH){const bh=Math.max(30,view.avail*vis/FH),by=view.top+(view.avail-bh)*(cam.y-YMIN)/(FH-vis);box(view.w-6,by,3,bh,1.5,'rgba(20,40,48,.35)')}
  const visW=view.w/s;if(visW<W0){const bw=Math.max(30,view.w*visW/(W0+16)),bx=(view.w-bw)*cl((cam.x+8)/(W0+16-visW),0,1);box(bx,view.h-5,bw,3,1.5,'rgba(20,40,48,.35)')}
@@ -992,7 +1044,7 @@ function renderPanel(){
    else{ic.style.display='none';b.querySelector('span').textContent=i.label||'';b.querySelector('small').textContent=''}}}
  for(const b of document.querySelectorAll('.tabs button')){const t=b.dataset.t;b.classList.toggle('dot',t!==tab&&items(t).some(i=>i.can&&!i.nodot))}
  const h=$('hint');if(E&&simT<E.end){h.className='ev';h.textContent=E.n+': '+E.d+' · '+mmss(E.end-simT)}else{h.className='';
- h.textContent=TR.some(T=>T.crewWait&&opened(T))?'Trains are waiting for drivers. Hire a relief driver in Operations below.':(CEV?CEV.n+' ('+CEV.d+' until '+CEV.until+')':period(NOW()).n)+' · '+(deskQ.length>=QN()-1?'Ticket queue is full. Speed up the ticket desk.':gateQ.slice(0,gates()).every(q=>q.length>=7)?'Gates are jammed. Upgrade gate speed.':platN>=PLATMAX-3?'Platform is packed. Add seats, trains or platforms.':'Tap VIP riders and lost bags for bonuses. Drag to move, pinch or +/− to zoom. Tap anywhere to start the music.')}
+ h.textContent=TR.some(T=>T.crewWait&&opened(T))?'Trains are waiting for drivers. Hire a relief driver in Operations below.':(CEV?CEV.n+' ('+CEV.d+' until '+CEV.until+')':period(NOW()).n)+' · '+(deskQ.length>=QN()-1?'Ticket queue is full. Speed up the ticket desk.':gateQ.slice(0,gates()).every(q=>q.length>=7)?'Gates are jammed. Upgrade gate speed.':platN>=PLATMAX-3?'Platform is packed. Add seats, trains or platforms.':'Tap VIP riders and lost bags for bonuses. '+(DESK?'Scroll to zoom, drag or WASD to pan, hover for details, ? for shortcuts.':'Drag to move, pinch or +/− to zoom. Tap anywhere to start the music.'))}
 }
 $('cards').addEventListener('click',e=>{const pv=e.target.closest('[data-prev]');if(pv){const i=+pv.dataset.prev;preview={i,end:Date.now()+15000};FLOOR[THEMES[i].name]||floorImg(THEMES[i]);WX=[];sfx('click');toast('Previewing '+THEMES[i].name+' for 15 seconds');return}const b=e.target.closest('button[data-id]');if(!b)return;const it=items(tab).find(i=>i.id===b.dataset.id);if(it&&it.act){it.act();sig='';renderPanel();renderHud()}});
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{sfx('click');tab=b.dataset.t;$('panel').classList.remove('min');$('fold').setAttribute('aria-expanded','true');for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x===b);$('mode').style.visibility=(tab==='staff'||tab==='goals')?'hidden':'visible';sig='';renderPanel();$('cards').scrollTop=0});
@@ -1010,7 +1062,7 @@ cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(
  if(!drag)return;const [x,y]=rel(e),dx=x-drag.x,dy=y-drag.y;if(Math.abs(dy)>7||Math.abs(dx)>7)drag.moved=true;if(drag.moved){cam.x=drag.cx-dx/view.s;cam.y=drag.cy-dy/view.s;clampCam()}});
 const pend=e=>{if(drag&&!drag.moved&&ptrs.size===1&&e.type==='pointerup')tap(e);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null;else if(ptrs.size===1&&!drag){const [x,y]=[...ptrs.values()][0];drag={x,y,cx:cam.x,cy:cam.y,moved:true}}};
 cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
-cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey){const [x,y]=rel(e);zoomAt(cam.z*Math.exp(-e.deltaY*.01),x,y)}else{cam.x+=e.deltaX/view.s;cam.y+=e.deltaY/view.s;clampCam()}},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||(DESK&&!e.shiftKey)){const [x,y]=rel(e);zoomAt(cam.z*Math.exp(-e.deltaY*.01),x,y)}else{cam.x+=e.deltaX/view.s;cam.y+=e.deltaY/view.s;clampCam()}},{passive:false});
 $('zin').addEventListener('click',()=>zoomAt(cam.z*1.25,view.w/2,view.top+view.avail/2));
 $('zout').addEventListener('click',()=>zoomAt(cam.z/1.25,view.w/2,view.top+view.avail/2));
 $('fold').addEventListener('click',()=>{const p=$('panel'),m=p.classList.toggle('min');$('fold').setAttribute('aria-expanded',!m)});
@@ -1129,10 +1181,60 @@ function offline(){const gap=(Date.now()-S.saved)/1000;if(gap>1){if(CLK0==null)C
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(AU.ctx)AU.ctx.suspend().catch(()=>{});try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}else{offline();if(AU.ctx)AU.ctx.resume().catch(()=>{})}});
 window.addEventListener('pagehide',save);
 
+// ---------- desktop mode ----------
+const DESKQ=matchMedia('(min-width:1100px) and (pointer:fine), (min-width:1300px)');let DESK=false;
+const MOV=[['#wallet','tbMoney'],['.hud .pill.inc','tbMoney'],['.pill.city','tbCity'],['#goal','tbGoal'],['#rush','tbGoal'],['#zoom','tbTools'],['#tt','sideTT']];
+const HOME=new Map();
+function setDesk(on){DESK=on;document.body.classList.toggle('desk',on);for(const [sel,to] of MOV){const el=document.querySelector(sel)||[...HOME.keys()].find(e=>e.matches&&e.matches(sel.replace('.hud ','')));if(!el)continue;if(!HOME.has(el))HOME.set(el,[el.parentNode,el.nextSibling]);if(on)$(to).appendChild(el);else{const [pa,nx]=HOME.get(el);pa.insertBefore(el,nx&&nx.parentNode===pa?nx:null)}}
+ if(on)$('tt').hidden=false;else $('tt').hidden=!S.tt;cam.z=null;cam.x=null;sig='';resize();renderTT()}
+DESKQ.addEventListener('change',e=>setDesk(e.matches));
+// game speed
+let SPEED=1,lastSpeed=1;
+function setSpeed(v){SPEED=v;if(v)lastSpeed=v;for(const b of document.querySelectorAll('#speed button'))b.setAttribute('aria-pressed',+b.dataset.s===v)}
+for(const b of document.querySelectorAll('#speed button'))b.addEventListener('click',()=>{sfx('click');setSpeed(+b.dataset.s)});
+// keyboard
+const KEYS=new Set();
+const HELP='Space: pause or resume\n1, 2, 3: game speed\nW A S D or arrow keys: move the map\n+ and −: zoom (or the mouse wheel)\nZ X C V B: Station, Trains, Shops, Staff, Goals tabs\nL: switch departures, log and today\nM: music on or off\nN: sound effects on or off\nEsc: close this window\n\nMouse: drag to pan, scroll to zoom, hover anything for details, click shops and trains to manage them.';
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea,select')))return;const k=e.key.toLowerCase();
+ if(k==='escape'){if(!$('modal').hidden)$('mBtn').click();return}
+ if(!$('modal').hidden)return;
+ if(k===' '){e.preventDefault();setSpeed(SPEED?0:lastSpeed);return}
+ if(k==='1'||k==='2'||k==='3'){setSpeed(+k);return}
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();KEYS.add(k);return}
+ if(k==='+'||k==='='){zoomAt(cam.z*1.2,view.w/2,view.top+view.avail/2);return}
+ if(k==='-'||k==='_'){zoomAt(cam.z/1.2,view.w/2,view.top+view.avail/2);return}
+ const tabs={z:'station',x:'train',c:'rooms',v:'staff',b:'goals'};if(tabs[k]){document.querySelector('.tabs button[data-t="'+tabs[k]+'"]').click();return}
+ if(k==='l'){setTTView(ttView==='dep'?'log':ttView==='log'?'day':'dep');if(!DESK&&$('tt').hidden)setTT(true);return}
+ if(k==='m'){$('bMus').click();return}if(k==='n'){$('bSfx').click();return}
+ if(k==='?'||k==='/'){showModal('Keyboard shortcuts',HELP,null,'Close');return}});
+addEventListener('keyup',e=>KEYS.delete(e.key.toLowerCase()));addEventListener('blur',()=>KEYS.clear());
+$('bHelp').addEventListener('click',()=>showModal('Keyboard shortcuts',HELP,null,'Close'));
+function keyPan(dt){if(!KEYS.size)return;const v=700*dt/view.s;let dx=0,dy=0;if(KEYS.has('a')||KEYS.has('arrowleft'))dx-=v;if(KEYS.has('d')||KEYS.has('arrowright'))dx+=v;if(KEYS.has('w')||KEYS.has('arrowup'))dy-=v;if(KEYS.has('s')||KEYS.has('arrowdown'))dy+=v;cam.x+=dx;cam.y+=dy;clampCam()}
+// hover tooltips
+const STN={in:'Arriving',stop:'Boarding',closing:'Doors closing',out:'Departing'};
+function hitInfo(x,y){
+ for(const T of TR){if(!opened(T))continue;if(T.frt&&y>=T.y0&&y<=T.y0+44&&x>=T.frt.x&&x<=T.frt.x+T.frt.len)return ['Freight train','Platform '+TNUM.get(T)+' track, not stopping',T.frt.n+' container wagons','Pays a track fee as it passes'];
+  if(T.ty&&T.st!=='away'&&y>=T.y0&&y<=T.y0+44&&x>=T.x&&x<=T.x+tlen(T.ty)){const ty=T.ty,seats=Math.round(F.cap(S.lv.cap)*ty.seat*tierSeat(ty));return [ty.name,'To '+T.dest+' · Platform '+TNUM.get(T),STN[T.st]+(T.delay?' · '+T.delay+' min late':' · on time'),'Riders '+(T.boarded||0)+(T.st==='stop'?' boarding':'')+' / '+seats+' seats',ncars(ty)+' coaches'+(ty.special?'':' · condition '+Math.round(100-wear(ty.k))+'%')]}
+  if(y>=T.y0-8&&y<=T.y0+52&&T.st==='away'&&T.nx)return ['Platform '+TNUM.get(T),'Next: '+T.nx.name+' to '+T.dest,'Due '+clk(T.sched)+(T.delay?' · expected '+clk(T.dep):''),T.crewWait?'Waiting for a driver':'Signal green']}
+ let br=null,bd=8;for(const r of riders){const d=Math.hypot(r.x-x,r.y-y);if(d<bd){bd=d;br=r}}
+ if(br){const t=RTYPES[br.type||'commuter'];return [br.vip?'VIP rider (click for a tip)':t.n,br.alight?'Arrived by train, heading out':br.dest?'Travelling to '+br.dest:'Buying a ticket',br.acc?(br.acc==='wheel'?'Wheelchair user':'With a pram'):'']}
+ for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){const lv=S.rooms[o.k];return lv?[o.name,'Level '+lv+' · '+fmt(roomV(o,lv))+' a visit','Click to upgrade in Shops']:[o.name,'Locked · '+fmt(o.unlock)+' to open','Click to unlock']}
+ const d=LAY.d;if(Math.abs(x-d.x)<46&&y>=d.y-34&&y<=d.y+50)return ['Ticket desk',windows()+' window'+(windows()>1?'s':'')+' · '+(F.desk(S.lv.desk)/stf('master',.1)).toFixed(2)+'s a ticket','Queue '+deskQ.length+' / '+QN(),'Click to upgrade'];
+ if(y>=212&&y<=262&&Math.abs(x-LAY.g)<75)return ['Ticket gates',gates()+' gates · '+(F.gate(S.lv.gate)/stf('master',.1)).toFixed(2)+'s a rider','Waiting '+gateQ.reduce((a,q)=>a+q.length,0),'Click to upgrade'];
+ return null}
+let tipXY=null;
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag&&drag.moved){$('tip').style.display='none';tipXY=null;return}const [sx,sy]=rel(e);tipXY=[sx,sy];showTip()});
+cv.addEventListener('pointerleave',()=>{tipXY=null;$('tip').style.display='none'});
+function showTip(){const t=$('tip');if(!tipXY){t.style.display='none';return}const [sx,sy]=tipXY,inf=hitInfo((sx-view.ox)/view.s,(sy-view.oy)/view.s);if(!inf){t.style.display='none';cv.style.cursor='';return}
+ cv.style.cursor='pointer';t.replaceChildren();const b=document.createElement('b');b.textContent=inf[0];t.appendChild(b);for(const l of inf.slice(1))if(l){const sp=document.createElement('span');sp.textContent=l;t.appendChild(sp)}
+ t.style.display='block';const W=t.offsetWidth,H=t.offsetHeight;t.style.left=Math.min(sx+16,view.w-W-8)+'px';t.style.top=Math.min(sy+16,view.h-H-8)+'px'}
+// at a glance
+function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[['Rating',stars()+' '+Math.round(S.rating??70)+'%'],['Profit',fmtS(v)+'/min'],['Riders in station',riders.length],['Waiting on platforms',platN],['Trains running',inService()+' / '+drivers()+' drivers'],['Cleanliness',Math.round(S.clean??100)+'%'],['Conditions',CEV?CEV.n:period(NOW()).n],['Season',SEA?SEA.n:'—']];
+ const g=$('glance');g.replaceChildren();const h=document.createElement('h3');h.textContent='Station at a glance';g.appendChild(h);for(const [a,b] of rows){const s1=document.createElement('span');s1.textContent=a;const b1=document.createElement('b');b1.textContent=b;if(a==='Profit'&&v<0)b1.style.color='#ff8a65';g.append(s1,b1)}}
 let last=performance.now(),uiT=0,svT=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
-setVoice(S.voice!==0);applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);fillMissions();offline();booted=true;resize();renderHud();renderPanel();requestAnimationFrame(frame);
-if(view.avail/view.s<FH)setTimeout(()=>toast('Drag to move around · pinch or +/− to zoom'),1200);
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
+setVoice(S.voice!==0);applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;resize();renderHud();renderPanel();requestAnimationFrame(frame);
+setTimeout(()=>toast(DESK?'Scroll to zoom · drag or WASD to pan · press ? for shortcuts':'Drag to move around · pinch or +/− to zoom'),1200);
 if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});
 }
 </script>
