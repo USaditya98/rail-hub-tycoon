@@ -271,6 +271,7 @@ function applyLayout(i){if(LI===i)return;LI=i;LAY=LAYOUTS[i];for(const o of ROOM
  buildGrid();PC.clear();if(typeof resetSim==='function'&&TA)resetSim()}
 function nearestFree(c,r){if(!grid[r*GW+c])return [c,r];for(let k=1;k<10;k++)for(let dr=-k;dr<=k;dr++)for(let dc=-k;dc<=k;dc++){if(Math.max(Math.abs(dc),Math.abs(dr))!==k)continue;const nc=c+dc,nr=r+dr;if(nc>=0&&nr>=0&&nc<GW&&nr<GH&&!grid[nr*GW+nc])return [nc,nr]}return [c,r]}
 function lineFree(x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(d/3)),[sc,sr]=cellOf(x1,y1),[ec,er]=cellOf(x2,y2);for(let k=1;k<n;k++){const x=x1+(x2-x1)*k/n,y=y1+(y2-y1)*k/n;if(y<212||y>690||x<5||x>395)return false;const [c,r]=cellOf(x,y);if((c===sc&&r===sr)||(c===ec&&r===er))continue;if(grid[r*GW+c])return false}return true}
+const ncars=ty=>ty&&ty.cars||3,tlen=ty=>ncars(ty)*127-4,stopX=T=>T.dir<0?10:10-(ncars(T.ty)-3)*127;
 const NB=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
 function astar(sc,sr,gc,gr){const N=GW*GH,g=new Float32Array(N).fill(1e9),par=new Int32Array(N).fill(-1),done=new Uint8Array(N),s=sr*GW+sc,t=gr*GW+gc;g[s]=0;
  const hf=i=>{const dx=Math.abs(i%GW-gc),dy=Math.abs(((i/GW)|0)-gr);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
@@ -294,13 +295,13 @@ function validate(){const out=[];for(let i=0;i<LAYOUTS.length;i++){LI=-1;applyLa
 const TRAINS=[
  {k:'commuter',wait:1,dwell:5,name:'Commuter',seat:1,fare:1,cost:0,col:'#ff5a3c',door:'#e8492a',dk:'#c43a20',stripe:'#ffffff',win:'#cfeefc'},
  {k:'express',wait:0.85,dwell:4,name:'Express',seat:1.5,fare:2,cost:2000,col:'#2f80ed',door:'#2a72d6',dk:'#1d5fbf',stripe:'#ffffff',win:'#cfeefc'},
- {k:'intercity',wait:1.2,dwell:6,name:'Intercity',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
- {k:'bullet',wait:0.7,dwell:4,name:'Bullet',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
- {k:'sleeper',wait:1.6,dwell:8,name:'Night sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
- {k:'double',wait:1.3,dwell:7,name:'Double-decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
- {k:'maglev',wait:0.6,dwell:3.5,name:'Maglev',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
- {k:'heritage',wait:1.8,dwell:9,name:'Heritage steam',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
- {k:'royal',wait:2,dwell:9,name:'Royal express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
+ {k:'intercity',cars:4,wait:1.2,dwell:6,name:'Intercity',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
+ {k:'bullet',cars:4,wait:0.7,dwell:4,name:'Bullet',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
+ {k:'sleeper',cars:5,wait:1.6,dwell:8,name:'Night sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
+ {k:'double',cars:4,wait:1.3,dwell:7,name:'Double-decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
+ {k:'maglev',cars:4,wait:0.6,dwell:3.5,name:'Maglev',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
+ {k:'heritage',cars:4,wait:1.8,dwell:9,name:'Heritage steam',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
+ {k:'royal',cars:5,wait:2,dwell:9,name:'Royal express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
 ];
 const LOCALT=['Garden Shuttle','Coastal Liner','Snow Express','Desert Runner','Blossom Rapid','Neon Night Line','Harvest Special','Canopy Railcar','Aurora Sleeper','Solar Hyperlink'];
 const KSIG=['Tea garden','Surf shop','Hot cocoa hut','Spice bazaar','Tea house','Karaoke booth','Cider stand','Plant nursery','Mitten shop','Robot repair'];
@@ -482,7 +483,7 @@ const STORY=[null,
  {n:'Room for royalty',d:'The Royal Express needs space. Have at least 2 platforms open.',g:3,p:()=>[1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0),2]},
  {n:'Clockwork service',d:'Show the palace a punctual railway. Run 20 trains that leave exactly on time.',g:4,p:()=>[(S.ontime||0)-(S.story.b||0),20]},
  {n:'The Royal Express',d:'',g:15,p:()=>[S.story.arrived?1:0,1]}];
-const ROYAL={k:'royalsp',name:'Royal Express',seat:3,fare:40,wait:1,dwell:10,cost:0,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0',special:1};
+const ROYAL={k:'royalsp',cars:5,name:'Royal Express',seat:3,fare:40,wait:1,dwell:10,cost:0,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0',special:1};
 function storyTick(){if(!S.story){if(S.city>=1||S.life>=5e4){S.story={ch:1,b:0};showModal('A letter from the palace','Royal guests will visit your station aboard the Royal Express. Get ready in four chapters: look for the Royal visit card in the Goals tab.',null,'Let’s get ready');sfx('event')}return}
  const st=S.story;if(st.done||st.ch!==4)return;if(!st.at)st.at=Math.ceil((NOW()+45)/60)*60;if(!st.arrived&&NOW()>st.at+40){st.at=Math.ceil((NOW()+30)/60)*60;st.sent=0}}
 function storyItem(){const st=S.story;if(!st)return null;if(st.done)return {id:'story',wide:1,n:'Royal visit complete',lv:'Royal warrant',eff:'The royal guests loved your station. Royal warrant: every fare is 25% higher, in every city, forever.'};
@@ -496,13 +497,13 @@ function reserve(T){const now=NOW(),st0=S.story;let ty=nextTrain();if(T===TA&&st
 function tickTrain(T,dt){
  if(!opened(T))return;
  T.door=T.st==='stop'?Math.min(1,T.door+dt*4):Math.max(0,T.door-dt*4);
- if(T.st==='away'){if(!T.nx)reserve(T);if(NOW()>=T.dep-(T.nx.dwell*TF)-ARR){T.ty=T.nx;T.curChg=T.chgFrom;T.nx=null;T.st='in';sfx('horn',900);T.x=T.dir<0?W0+30:-420;T.boarded=0;T.assigned=0}}
- else if(T.st==='in'){const d=Math.abs(T.x-10),st=Math.max(10,d*.8)*dt/TF;if(st>=d){T.x=10;T.st='stop';T.arrAt=NOW();if(T.dep<T.arrAt+2){const x=Math.ceil(T.arrAt+2-T.dep);T.delay+=x;T.dep+=x;announce(T,T.ty,T.delay,1)}if(T.ty.special&&S.story){S.story.arrived=1;for(let i=0;i<4;i++)setTimeout(()=>burst(80+Math.random()*240,T.y0+20),i*350);sfx('unlock');pushAnn(null,'Royal arrival','The Royal Express has arrived at platform '+TNUM.get(T)+'. Welcome to '+cityName(S.city)+', Your Majesty!','Ladies and gentlemen, the Royal Express has now arrived at platform '+TNUM.get(T)+'. Please give our royal guests a warm welcome.',true)}sfx('ding',500)}else T.x+=T.dir*st}
+ if(T.st==='away'){if(!T.nx)reserve(T);if(NOW()>=T.dep-(T.nx.dwell*TF)-ARR){T.ty=T.nx;T.curChg=T.chgFrom;T.nx=null;T.st='in';sfx('horn',900,T.ty);T.x=T.dir<0?W0+30:-tlen(T.ty)-30+(ncars(T.ty)-3)*0;T.boarded=0;T.assigned=0}}
+ else if(T.st==='in'){const sx0=stopX(T),d=Math.abs(T.x-sx0),st=Math.max(10,d*.8)*dt/TF;if(st>=d){T.x=sx0;T.st='stop';sfx('hiss',300);T.arrAt=NOW();if(T.dep<T.arrAt+2){const x=Math.ceil(T.arrAt+2-T.dep);T.delay+=x;T.dep+=x;announce(T,T.ty,T.delay,1)}if(T.ty.special&&S.story){S.story.arrived=1;for(let i=0;i<4;i++)setTimeout(()=>burst(80+Math.random()*240,T.y0+20),i*350);sfx('unlock');pushAnn(null,'Royal arrival','The Royal Express has arrived at platform '+TNUM.get(T)+'. Welcome to '+cityName(S.city)+', Your Majesty!','Ladies and gentlemen, the Royal Express has now arrived at platform '+TNUM.get(T)+'. Please give our royal guests a warm welcome.',true)}sfx('ding',500)}else T.x+=T.dir*st}
  else if(T.st==='stop'){T.t-=dt;const c=Math.round(F.cap(S.lv.cap)*T.ty.seat*tierSeat(T.ty));
   const close=T.dep-.5;if(T.door>.6&&NOW()<close-.6)for(const r of riders){if(T.assigned>=c)break;if(r.st==='plat'&&!r.path.length&&(r.isl||1)===T.isl){const dx=DOORS.reduce((a,b)=>Math.abs(b-r.x)<Math.abs(a-r.x)?b:a);r.st='board';r.tr=T;r.path=[[dx+(Math.random()*6-3),T.bY],[dx,T.iY]];T.assigned++}}
-  if(NOW()>=close){T.st='closing';let m=0;for(const r of riders)if(r.st==='board'&&r.tr===T){r.st='plat';r.path=[spotIsl(r.isl)];m++}if(m){S.missed=(S.missed||0)+m;if(pops.length<40)pops.push({x:200,y:T.bY+(T.isl===2?-8:-6),s:m+' missed the train',t:0,c:'#ff8a65'})}}}
- else if(T.st==='closing'){if(T.door<=0){T.st='out';T.v=8/TF;S.sent++;if(!T.delay)S.ontime=(S.ontime||0)+1;if(T.boarded){const a=T.boarded*ticket()*.6*T.ty.fare*tierFare(T.ty);earn(a,200,T.y0+24,'#ffffff');flyCoins(200,T.y0+22,Math.min(10,3+Math.floor(T.boarded/3)));sfx('depart',300)}}}
- else if(T.st==='out'){T.v+=dt*45/(TF*TF);T.x+=T.dir*T.v*dt;if(T.dir<0?T.x<-430:T.x>W0+30){T.st='away';if(T.q2){Object.assign(T,T.q2);T.q2=null}else reserve(T)}}
+  if(NOW()>=close){T.st='closing';sfx('beeps',250);let m=0;for(const r of riders)if(r.st==='board'&&r.tr===T){r.st='plat';r.path=[spotIsl(r.isl)];m++}if(m){S.missed=(S.missed||0)+m;if(pops.length<40)pops.push({x:200,y:T.bY+(T.isl===2?-8:-6),s:m+' missed the train',t:0,c:'#ff8a65'})}}}
+ else if(T.st==='closing'){if(T.door<=0){T.st='out';T.v=8/TF;if(T.ty&&(T.ty.steam||ncars(T.ty)>=4))sfx('toot',600,T.ty);S.sent++;if(!T.delay)S.ontime=(S.ontime||0)+1;if(T.boarded){const a=T.boarded*ticket()*.6*T.ty.fare*tierFare(T.ty);earn(a,200,T.y0+24,'#ffffff');flyCoins(200,T.y0+22,Math.min(10,3+Math.floor(T.boarded/3)));sfx('depart',300)}}}
+ else if(T.st==='out'){T.v+=dt*45/(TF*TF);T.x+=T.dir*T.v*dt;if(T.dir<0?T.x<-tlen(T.ty)-30:T.x>W0+30){T.st='away';if(T.q2){Object.assign(T,T.q2);T.q2=null}else reserve(T)}}
 }
 
 function update(dt){
@@ -536,7 +537,7 @@ function update(dt){
   }
  }
  if(riders.some(r=>r.dead))riders=riders.filter(r=>!r.dead);
- setTurn();for(const T of TR)tickTrain(T,dt);pcT-=dt;if(pcT<=0){pcT=1;platChange();evTick();achTick()}weather(dt);
+ setTurn();for(const T of TR)tickTrain(T,dt);trainAudio(dt);pcT-=dt;if(pcT<=0){pcT=1;platChange();evTick();achTick()}weather(dt);
  carT-=dt;if(carT<=0){carT=2.5+Math.random()*5;const d=Math.random()<.5?1:-1;cars.push({d,x:d>0?view.L-40:view.R+40,y:d>0?846:862,v:55+Math.random()*40,c:pick(['#ffc531','#ffffff','#2f80ed','#ff5a3c','#34495e'])})}
  for(const c of cars)c.x+=c.d*c.v*dt;cars=cars.filter(c=>c.x>view.L-60&&c.x<view.R+60);
  for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<1.1);
@@ -652,7 +653,7 @@ function drawRoom(o){const lv=S.rooms[o.k],cx=o.x+o.w/2,cy=o.y+o.h/2;
   box(cx-pw/2,py,pw,22,7,can?'#2f80ed':'#9fb2c2');if(can){box(cx-pw/2,py+19,pw,3,1.5,'#1d5fbf')}coin(cx-pw/2+13,py+11,6);txt(fmt(o.unlock),cx+7,py+15.5,12.5,'#fff','center',700)}}
 
 function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0,dr=T.dir;
- for(let k=0;k<3;k++){const x=T.x+k*127,front=dr<0?k===0:k===2;if(k<2){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}
+ const NC=ncars(y);for(let k=0;k<NC;k++){const x=T.x+k*127,front=dr<0?k===0:k===NC-1;if(k<NC-1){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}
   box(x+2,Y+3,123,44,10,'rgba(0,0,0,.15)');
   rr(x,Y,123,44,front?16:8);ctx.fillStyle=y.col;ctx.fill();if(y.k==='bullet'||y.mag){ctx.strokeStyle='#c9d3de';ctx.lineWidth=1;ctx.stroke()}if(y.mag){ctx.globalAlpha=.5+.3*Math.sin(simT*8);ctx.fillStyle='#ff2e63';ctx.fillRect(x+6,Y+44,111,2.5);ctx.globalAlpha=1}
   if(front){const cx=dr<0?x+3:x+108;box(cx,Y+5,12,34,6,'#1f2d35');const hx=dr<0?x+1:x+122;circ(hx,Y+9,2.4,'#fff6b0');circ(hx,Y+35,2.4,'#fff6b0');const g=ctx.createRadialGradient(hx,Y+22,1,hx,Y+22,30);g.addColorStop(0,'rgba(255,246,176,.35)');g.addColorStop(1,'rgba(255,246,176,0)');ctx.fillStyle=g;ctx.fillRect(hx-30,Y-8,60,60)}
@@ -748,7 +749,7 @@ function draw(){
   if(CEV.k==='market'){box(140,820,120,15,6,'#ff5a3c');txt('Weekend market today',200,831,9,'#fff','center')}}
  const hh=((NOW()/60)%24+24)%24,dk=hh<5?.4:hh<6.5?.4*(6.5-hh)/1.5:hh<18.5?0:hh<20.5?.4*(hh-18.5)/2:.4,NA=Math.max(TH.night||0,dk);
  {const tw=Math.max(0,1-Math.abs(hh-6.2)/1.2,1-Math.abs(hh-18.8)/1.2);if(tw>0){ctx.fillStyle='rgba(255,140,60,'+(tw*.12)+')';ctx.fillRect(L,Tp,cw,B-Tp)}}
- if(NA>.02){ctx.fillStyle='rgba(12,14,48,'+NA+')';ctx.fillRect(L,Tp,cw,B-Tp);ctx.globalCompositeOperation='lighter';for(const [x,y] of [[60,104],[140,104],[260,104],[340,104]].concat(S.plat3?[[60,-86],[340,-86]]:[]))glow(x,y,30,'rgba(255,220,140,1)',.35);for(const o of ROOMS)if(S.rooms[o.k])glow(o.x+o.w/2,o.y+o.h/2,60,'rgba(255,214,150,1)',.18);if(TH.deco==='neon'){for(const [x,y,c] of [[60,712,'#ff4fd8'],[340,712,'#3ff0ff'],[200,205,'#b26bff']])glow(x,y,40,c,.35)}for(const T of TR)if(T.ty&&T.st!=='away'){const hx=T.dir<0?T.x:T.x+380;glow(hx,T.y0+22,60,'rgba(255,240,180,1)',.4)}ctx.globalCompositeOperation='source-over'}
+ if(NA>.02){ctx.fillStyle='rgba(12,14,48,'+NA+')';ctx.fillRect(L,Tp,cw,B-Tp);ctx.globalCompositeOperation='lighter';for(const [x,y] of [[60,104],[140,104],[260,104],[340,104]].concat(S.plat3?[[60,-86],[340,-86]]:[]))glow(x,y,30,'rgba(255,220,140,1)',.35);for(const o of ROOMS)if(S.rooms[o.k])glow(o.x+o.w/2,o.y+o.h/2,60,'rgba(255,214,150,1)',.18);if(TH.deco==='neon'){for(const [x,y,c] of [[60,712,'#ff4fd8'],[340,712,'#3ff0ff'],[200,205,'#b26bff']])glow(x,y,40,c,.35)}for(const T of TR)if(T.ty&&T.st!=='away'){const hx=T.dir<0?T.x:T.x+tlen(T.ty);glow(hx,T.y0+22,60,'rgba(255,240,180,1)',.4)}ctx.globalCompositeOperation='source-over'}
  if(rushOn()||boostOn()){ctx.fillStyle='rgba(255,183,3,.08)';ctx.fillRect(L,Tp,cw,B-Tp)}
  // screen space
  ctx.setTransform(d,0,0,d,0,0);
@@ -794,7 +795,10 @@ const SFX={
  shop(){tn(0,1319,.1,'triangle',.11);tn(.06,1760,.16,'triangle',.11)},
  buy(){[523,659,784,1047].forEach((f,i)=>tn(i*.045,f,.14,'triangle',.16))},
  unlock(){[523,659,784,1047,1319].forEach((f,i)=>tn(i*.08,f,.32,'triangle',.18));tn(0,131,.6,'sine',.2);noiseAt(AU.ctx.currentTime+.32,.4,.05,0,'highpass',8000)},
- horn(){tn(0,311,.6,'sawtooth',.06,0,{lp:900,a:.05});tn(0,392,.6,'sawtooth',.05,0,{lp:900,a:.05})},
+ horn(ty){const t=AU.ctx.currentTime;if(ty&&ty.steam){whistle(t,1.3);return}if(ty&&(ty.mag||ty.k==='bullet')){tn(0,880,.5,'sine',.08);tn(.18,1175,.7,'sine',.07);return}airHorn(t,.9,ty&&ncars(ty)>=4?[233,294,349]:[311,370,466])},
+ toot(ty){const t=AU.ctx.currentTime;if(ty&&ty.steam)whistle(t,.6);else airHorn(t,.35,[233,294,349])},
+ hiss(){const t=AU.ctx.currentTime;noiseAt(t,1.1,.13,0,'highpass',2600);noiseAt(t+.05,.5,.05,0,'bandpass',900)},
+ beeps(){for(let i=0;i<3;i++)tn(i*.22,1046,.12,'square',.035,0,{lp:2600,a:.004})},
  ding(){tn(0,880,.5,'sine',.13);tn(.22,698,.65,'sine',.13)},
  depart(){const t=AU.ctx.currentTime;for(let i=0;i<4;i++)noiseAt(t+i*.16,.09,.12,0,'lowpass',600);[1568,1760,2093,2637].forEach((f,i)=>tn(.25+i*.06,f,.12,'square',.035,0,{lp:4000}))},
  vip(){[1047,1319,1568,2093,2637].forEach((f,i)=>tn(i*.05,f,.22,'sine',.13))},
@@ -805,7 +809,27 @@ const SFX={
  click(){tn(0,700,.04,'square',.03,0,{lp:2500})},
  chime(){tn(0,659,.9,'sine',.16,0,{a:.01});tn(.38,523,.9,'sine',.16,0,{a:.01});tn(.76,392,1.3,'sine',.16,0,{a:.01})}
 };
-function sfx(k,thr){if(!AU.ctx||S.sfx===0||AU.ctx.state!=='running')return;const n=performance.now();if(thr&&n-(AU.last[k]||0)<thr)return;AU.last[k]=n;try{SFX[k]()}catch(e){}}
+function sfx(k,thr,arg){if(!AU.ctx||S.sfx===0||AU.ctx.state!=='running')return;const n=performance.now();if(thr&&n-(AU.last[k]||0)<thr)return;AU.last[k]=n;try{SFX[k](arg)}catch(e){}}
+function airHorn(t,dur,fs){const c=AU.ctx;for(const f of fs){const o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*1.015,t);o.frequency.linearRampToValueAtTime(f,t+.12);o.frequency.linearRampToValueAtTime(f*.985,t+dur);fl.type='lowpass';fl.frequency.value=1700;fl.Q.value=2;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.07);g.gain.setValueAtTime(.035,t+dur-.12);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(fl);fl.connect(g);g.connect(AU.fx);o.start(t);o.stop(t+dur+.05)}}
+function whistle(t,dur){const c=AU.ctx;for(const f of [587,740,880]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.12);g.gain.setValueAtTime(.05,t+dur-.2);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(AU.fx);o.start(t);o.stop(t+dur+.05)}noiseAt(t,dur,.04,0,'bandpass',1400)}
+const TSND=new Map();
+function mkTAudio(){const c=AU.ctx,out=c.createGain();out.connect(AU.fx);
+ const nz=c.createBufferSource();nz.buffer=AU.nb;nz.loop=true;const rumF=c.createBiquadFilter();rumF.type='lowpass';rumF.frequency.value=200;const rum=c.createGain();rum.gain.value=0;nz.connect(rumF);rumF.connect(rum);rum.connect(out);nz.start();
+ const motO=c.createOscillator();motO.type='sawtooth';motO.frequency.value=90;const motF=c.createBiquadFilter();motF.type='lowpass';motF.frequency.value=900;const mot=c.createGain();mot.gain.value=0;motO.connect(motF);motF.connect(mot);mot.connect(out);motO.start();
+ const humO=c.createOscillator();humO.type='triangle';humO.frequency.value=100;const hum=c.createGain();hum.gain.value=0;humO.connect(hum);hum.connect(out);humO.start();
+ const sqO=c.createOscillator();sqO.type='sine';sqO.frequency.value=3200;const lfo=c.createOscillator();lfo.frequency.value=6.5;const lg=c.createGain();lg.gain.value=110;lfo.connect(lg);lg.connect(sqO.frequency);lfo.start();const sq=c.createGain();sq.gain.value=0;sqO.connect(sq);sq.connect(out);sqO.start();
+ return {rum,rumF,mot,motO,hum,sq,acc:0}}
+function clack(v){const t=AU.ctx.currentTime;for(const d of [0,.075]){toneAt(t+d,110,.09,'sine',.16*v,AU.fx,{to:55});noiseAt(t+d,.05,.1*v,AU.fx,'lowpass',1100)}}
+function chuff(v){const t=AU.ctx.currentTime;noiseAt(t,.2,.2*v,AU.fx,'bandpass',650);toneAt(t,75,.14,'sine',.1*v,AU.fx,{to:40})}
+function trainAudio(dt){const c=AU.ctx;if(!c||c.state!=='running')return;const t=c.currentTime;
+ for(const T of TR){const on=S.sfx!==0&&opened(T)&&T.st!=='away'&&!!T.ty;let o=TSND.get(T);if(!o){if(!on)continue;o=mkTAudio();TSND.set(T,o)}
+  const sp=on?Math.abs(T.x-(T.px==null?T.x:T.px))/Math.max(dt,1e-3):0;T.px=T.x;const vis=T.y0+50>view.T&&T.y0<view.B?1:.25,k=Math.min(1,sp/160),mag=on&&T.ty.mag,steam=on&&T.ty.steam,mov=T.st==='in'||T.st==='out';
+  o.rum.gain.setTargetAtTime(on&&mov?(mag?.04:.06+.22*k)*vis:0,t,.12);o.rumF.frequency.setTargetAtTime(150+(mag?1400:500)*k,t,.12);
+  o.mot.gain.setTargetAtTime(on&&mov&&!steam?(mag?.035:.022)*(.3+k)*vis:0,t,.15);o.motO.frequency.setTargetAtTime((mag?260:70)+(mag?900:420)*k,t,.15);
+  o.hum.gain.setTargetAtTime(on&&(T.st==='stop'||T.st==='closing')&&!steam?.018*vis:0,t,.3);
+  o.sq.gain.setTargetAtTime(on&&T.st==='in'&&sp>5&&sp<55&&!mag?.03*vis:0,t,.06);
+  if(on&&mov&&!mag&&vis>.5&&sp>2){o.acc+=sp*dt;const step=steam?34:60;let n=0;while(o.acc>=step&&n<3){o.acc-=step;n++;steam?chuff(Math.min(1,.5+k)):clack(.5+.5*k)}if(o.acc>step)o.acc=0}}}
 const CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],BS=[36,31,33,29];
 const MEL=[[[76,0,79,0,81,79,76,0],[74,0,79,0,74,72,74,0],[72,0,76,0,79,76,72,0],[69,0,72,0,74,72,69,0]],
  [[79,81,79,76,0,76,74,0],[74,76,74,71,0,67,71,0],[72,74,76,0,79,0,76,0],[77,76,74,72,0,69,72,0]]];
@@ -838,8 +862,8 @@ function items(t){
  if(t==='train'){const pls=PLATS.map((P,i)=>{const prev=i?PLATS[i-1]:null,T=TR[i+1];if(S[P.k])return {id:P.k,n:P.n,lv:'Open',eff:'In service. '+P.eff};
    if(prev&&!S[prev.k])return {id:P.k,n:P.n,lv:'Locked',eff:P.eff+'<br>Build '+prev.n+' first.'};
    return {id:P.k,n:P.n,lv:'Locked',eff:P.eff,cost:P.cost,tag:'Build',can:S.coins>=P.cost,act:()=>{if(S.coins>=P.cost&&!S[P.k]){S.coins-=P.cost;S[P.k]=1;T.st='away';T.nx=null;T.sched=null;T.off=1;burst(200,T.y0+22);sfx('unlock');toast(P.n+' is open');if(i)cam.y=-200}}}});
-  return [{sec:'Platforms'}].concat(pls,[{sec:'Timing'}],UPS.train.map(up),[{sec:'Fleet'}],allTrains().map(tr=>(!tr.cost||S.fleet[tr.k])?(()=>{const l=tLv(tr),[n,c]=bulk(q=>tUpCost(tr,q),l,30),mx=l>=30;return {id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:l?'Lv '+l:'In service',eff:'×'+(tr.seat*tierSeat(tr)).toFixed(1).replace('.0','')+' seats · ×'+(tr.fare*tierFare(tr)).toFixed(1).replace('.0','')+' fare'+(mx?'':' → <em>×'+(tr.fare*(1+.12*(l+n))).toFixed(1).replace('.0','')+'</em>')+'<br>'+tTime(tr)+'<br>+12% fare per level, more seats every 5',cost:mx?null:c,tag:n>1?'×'+n:'Upgrade',can:!mx&&S.coins>=c,mx,act:()=>{if(S.coins>=c&&n){S.coins-=c;S.tl=S.tl||{};S.tl[tr.k]=gainLv(tr.name,l,l+n)}}}})()
-   :{id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:'Locked',eff:'×'+tr.seat+' seats · ×'+tr.fare+' fare<br>'+tTime(tr),cost:tr.cost,tag:'Buy',can:S.coins>=tr.cost,act:()=>{if(S.coins>=tr.cost){S.coins-=tr.cost;S.fleet[tr.k]=1;burst(200,170);sfx('unlock');toast(tr.name+' joins the fleet')}}}))}
+  return [{sec:'Platforms'}].concat(pls,[{sec:'Timing'}],UPS.train.map(up),[{sec:'Fleet'}],allTrains().map(tr=>(!tr.cost||S.fleet[tr.k])?(()=>{const l=tLv(tr),[n,c]=bulk(q=>tUpCost(tr,q),l,30),mx=l>=30;return {id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:l?'Lv '+l:'In service',eff:ncars(tr)+' coaches · ×'+(tr.seat*tierSeat(tr)).toFixed(1).replace('.0','')+' seats · ×'+(tr.fare*tierFare(tr)).toFixed(1).replace('.0','')+' fare'+(mx?'':' → <em>×'+(tr.fare*(1+.12*(l+n))).toFixed(1).replace('.0','')+'</em>')+'<br>'+tTime(tr)+'<br>+12% fare per level, more seats every 5',cost:mx?null:c,tag:n>1?'×'+n:'Upgrade',can:!mx&&S.coins>=c,mx,act:()=>{if(S.coins>=c&&n){S.coins-=c;S.tl=S.tl||{};S.tl[tr.k]=gainLv(tr.name,l,l+n)}}}})()
+   :{id:tr.k,n:tr.name+(tr.local?' (local)':''),lv:'Locked',eff:ncars(tr)+' coaches · ×'+tr.seat+' seats · ×'+tr.fare+' fare<br>'+tTime(tr),cost:tr.cost,tag:'Buy',can:S.coins>=tr.cost,act:()=>{if(S.coins>=tr.cost){S.coins-=tr.cost;S.fleet[tr.k]=1;burst(200,170);sfx('unlock');toast(tr.name+' joins the fleet')}}}))}
  if(t==='rooms')return ROOMS.concat([{sec:'Street kiosks'}],KIOSKS).map(r=>{if(r.sec)return r;const lv=S.rooms[r.k];
   if(!lv)return {id:r.k,n:r.name,lv:'Locked',eff:'Earns '+fmt(roomV(r,1))+' a visit.',cost:r.unlock,tag:'Unlock',can:S.coins>=r.unlock,act:()=>unlockRoom(r)};
   const [n,c]=bulk(l=>roomCost(r,l),lv,200),mx=lv>=200;
