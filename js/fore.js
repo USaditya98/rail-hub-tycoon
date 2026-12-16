@@ -5,9 +5,9 @@ const FORE=[
  {k:'auto',name:'Auto-rickshaw stand',x:-158,y:232,w:144,h:122,unlock:800,inc:4,rid:.08,d:'Autos drop passengers at the door: more riders and a stand fee.'},
  {k:'bus',name:'Bus stop',x:-158,y:372,w:144,h:118,unlock:6000,inc:10,rid:.12,d:'City buses bring commuters: lots more riders.'},
  {k:'park',name:'Parking lot',x:-158,y:508,w:144,h:172,unlock:25000,inc:90,d:'Parking fees from cars and two-wheelers.'},
- {k:'food',name:'Food plaza',x:414,y:232,w:172,h:150,unlock:3000,inc:14,d:'Dosa, chaat and chai stalls outside the station.'},
- {k:'cloak',name:'Cloak room',x:414,y:400,w:172,h:110,unlock:15000,inc:45,d:'Left-luggage counter: travellers pay to store bags.'},
- {k:'ads',name:'Ad hoardings',x:414,y:528,w:172,h:152,unlock:80000,inc:260,d:'Advertisers pay to put up hoardings.'}];
+ {k:'food',name:'Food plaza',x:414,y:232,w:144,h:150,unlock:3000,inc:14,d:'Dosa, chaat and chai stalls outside the station.'},
+ {k:'cloak',name:'Cloak room',x:414,y:400,w:144,h:110,unlock:15000,inc:45,d:'Left-luggage counter: travellers pay to store bags.'},
+ {k:'ads',name:'Ad hoardings',x:414,y:528,w:144,h:152,unlock:80000,inc:260,d:'Advertisers pay to put up hoardings.'}];
 const FL=k=>(S.fore||{})[k]||0;
 const foreV=(o,l)=>o.inc*1.15**(l-1)*ms(l)*cityM()*lvM();
 const foreCost=(o,l)=>Math.round(o.unlock*.4*1.19**(l-1));
@@ -35,11 +35,11 @@ function drawFore(){const {L,R}=view;for(const o of FORE){if(o.x+o.w<L-10||o.x>R
   const wn=Math.min(8,2+Math.floor(l/2));for(let i=0;i<wn;i++)fp(o.x+22+i*9,o.y+44-((i%2)*3),CC[i%8])}
  else if(o.k==='park'){box(o.x,o.y,o.w,o.h,6,'#5b6670');ctx.fillStyle='rgba(255,255,255,.75)';for(const [y0,h] of [[540,32],[616,32]])for(let i=0;i<=5;i++)ctx.fillRect(PBX0-13+i*26,y0,1.5,h);ctx.fillRect(PBX0-13,572,130,1.5);ctx.fillRect(PBX0-13,616,130,1.5);
   box(o.x+4,604,18,14,3,'#2f80ed');txt('P',o.x+13,614.5,9,'#fff','center',700);const open=VEH.some(v=>Math.hypot(v.x-(o.x+2),v.y-594)<26);ctx.save();ctx.translate(o.x+12,584);ctx.rotate(open?-1.35:0);ctx.fillStyle='#e74c3c';ctx.fillRect(0,-1.5,26,3);ctx.fillStyle='#fff';ctx.fillRect(6,-1.5,5,3);ctx.fillRect(17,-1.5,5,3);ctx.restore()}
- else if(o.k==='food'){box(o.x,o.y,o.w,o.h,8,'#f1e4cc');const st=[['Dosa','#e17055'],['Chaat','#00b894'],['Chai','#fdcb6e']];st.forEach(([n,c],i)=>{const sx=o.x+10+i*54;for(let j=0;j<5;j++)box(sx+j*10,o.y+26,10,10,0,j%2?'#fff':c);box(sx,o.y+36,48,14,2,'#8a6a4a');txt(n,sx+24,o.y+46,7.5,'#fff','center',700)});
-  const nt=Math.min(6,2+Math.floor(l/2));for(let i=0;i<nt;i++){const tx=o.x+28+(i%3)*58,ty=o.y+80+Math.floor(i/3)*42;circ(tx,ty,9,'#fff');circ(tx,ty,9.5,'rgba(0,0,0,.08)');circ(tx,ty,8,'#ffffff');fp(tx-13,ty,CC[i%8]);fp(tx+13,ty,CC[(i+3)%8]);circ(tx,ty,2,'#c0392b')}}
- else if(o.k==='cloak'){box(o.x,o.y,o.w,o.h,8,'#d9c7a8');box(o.x,o.y,o.w,24,8,'#a1887f');box(o.x+12,o.y+34,o.w-24,8,2,'#6d4c41');box(o.x+12,o.y+60,o.w-24,8,2,'#6d4c41');const n=Math.min(16,4+l);for(let i=0;i<n;i++)box(o.x+16+(i%8)*18,o.y+(i<8?26:52),12,9,2,CC[(i*5)%8]);box(cx-24,o.y+80,48,14,3,'#13232b');txt('Cloak room',cx,o.y+90,7,'#ffd23f','center',700);fp(cx+34,o.y+96,'#6c5ce7')}
- else if(o.k==='ads'){box(o.x,o.y,o.w,o.h,8,TH.ground);const ads=[['₹99 SALE','#e84393'],['CHAI','#e17055'],['5G','#0984e3'],['YATRA','#00b894']],n=Math.min(4,1+Math.floor(l/4));for(let i=0;i<Math.max(2,n);i++){const bx=o.x+10+(i%2)*80,by=o.y+30+Math.floor(i/2)*60,[w,c]=ads[(i+Math.floor(t/20))%4],on=i<n;
-  box(bx+30,by+38,4,10,1,'#5d6b73');box(bx,by,72,40,3,on?c:'#cfd8dc','#2d3436',2);if(on){circ(bx+16,by+20,9,'rgba(255,255,255,.35)');txt(w,bx+44,by+24,9,'#fff','center',700)}else txt('To let',bx+36,by+24,8,'#78909c','center')}}
+ else if(o.k==='food'){box(o.x,o.y,o.w,o.h,6,'#f1e4cc');FST.forEach(([n,c],i)=>{const sx=o.x+8+i*45;fp(sx+20,o.y+26,'#ffffff');for(let j=0;j<4;j++)box(sx+j*10,o.y+30,10,8,0,j%2?'#fff':c);box(sx,o.y+38,40,13,2,'#8a6a4a');txt(n,sx+20,o.y+47.5,7,'#fff','center',700)});
+  for(const t of ftables(l)){circ(t[0],t[1],9.5,'rgba(0,0,0,.08)');circ(t[0],t[1],8.5,'#ffffff');circ(t[0],t[1],2,'#c0392b')}}
+ else if(o.k==='cloak'){box(o.x,o.y,o.w,o.h,8,'#d9c7a8');box(o.x,o.y,o.w,24,8,'#a1887f');box(o.x+12,o.y+34,o.w-24,8,2,'#6d4c41');box(o.x+12,o.y+60,o.w-24,8,2,'#6d4c41');const n=Math.min(14,4+l);for(let i=0;i<n;i++)box(o.x+16+(i%7)*17,o.y+(i<7?26:52),12,9,2,CC[(i*5)%8]);box(cx-24,o.y+80,48,14,3,'#13232b');txt('Cloak room',cx,o.y+90,7,'#ffd23f','center',700);fp(cx+34,o.y+96,'#6c5ce7')}
+ else if(o.k==='ads'){box(o.x,o.y,o.w,o.h,8,TH.ground);const ads=[['₹99 SALE','#e84393'],['CHAI','#e17055'],['5G','#0984e3'],['YATRA','#00b894']],n=Math.min(4,1+Math.floor(l/4));for(let i=0;i<Math.max(2,n);i++){const bx=o.x+8+(i%2)*68,by=o.y+30+Math.floor(i/2)*60,[w,c]=ads[(i+adShift)%4],on=i<n;
+  box(bx+28,by+38,4,10,1,'#5d6b73');box(bx,by,60,40,3,on?c:'#cfd8dc','#2d3436',2);if(on){circ(bx+13,by+20,8,'rgba(255,255,255,.35)');txt(w,bx+38,by+24,8.5,'#fff','center',700)}else txt('To let',bx+30,by+24,8,'#78909c','center')}}
  foreLabel(o,l)}}
 // ---------- moving traffic: autos, buses, cars and their passengers ----------
 // Left-hand traffic. Service road at x RX; street lanes y 864 (eastbound) and 842 (westbound).
@@ -60,14 +60,16 @@ function spawnVeh(){const now=simT;
 function stepTo(o,dt){if(!o.path.length)return true;const [tx,ty]=o.path[0],dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy),st=o.sp*dt;
  if(d>.01&&o.a!=null){let ta=Math.atan2(dy,dx)+(o.rev?Math.PI:0),da=((ta-o.a+Math.PI*3)%(Math.PI*2))-Math.PI;o.a+=da*Math.min(1,dt*10)}
  if(d<=st){o.x=tx;o.y=ty;o.path.shift();return !o.path.length}o.x+=dx/d*st;o.y+=dy/d*st;return false}
-function trafficTick(dt){if(!S.fore)return;spawnVeh();
+function trafficTick(dt){if(!S.fore)return;spawnVeh();rightTick(dt);
  for(let i=VEH.length-1;i>=0;i--){const v=VEH[i];
   if(v.st==='in'){if(stepTo(v,dt)){v.st='wait';
-    if(v.k==='auto'){v.t=3+Math.random()*4;walkTo(v.x,v.y+10,true);walkTo(v.x,v.y+10,false,null,()=>{v.t=Math.min(v.t,.3)})}
+    if(v.k==='van'){v.t=3;vanArrive(v)}
+    else if(v.k==='auto'){v.t=3+Math.random()*4;walkTo(v.x,v.y+10,true);walkTo(v.x,v.y+10,false,null,()=>{v.t=Math.min(v.t,.3)})}
     else if(v.k==='bus'){v.t=4;const n=3+Math.floor(Math.random()*4);for(let k=0;k<n;k++)setTimeout(()=>walkTo(v.x+20-k*8,v.y-14,true),k*250)}
     else{v.t=20+Math.random()*60;walkTo(v.x+10,v.y,true)}}}
   else if(v.st==='wait'){v.t-=dt;if(v.t<=0){
-    if(v.k==='auto'){v.st='out';v.slot=null;v.path=[[-24,272],[-24,322]].concat(outPath(322))}
+    if(v.k==='van'){v.st='out';v.rev=0;v.path=[[RX2+6,v.y],[RX2+6,EB],[FXR+150,EB]]}
+    else if(v.k==='auto'){v.st='out';v.slot=null;v.path=[[-24,272],[-24,322]].concat(outPath(322))}
     else if(v.k==='bus'){v.st='out';v.path=[[-28,430],[-28,470]].concat(outPath(470))}
     else{v.st='back';v.t=1e9;walkTo(v.x+10,v.y,false,null,()=>{v.st='out';v.rev=1;v.path=[[v.bay.x,594]];v.bay=null;v.unrev=1})}}}
   else if(v.st==='out'){if(stepTo(v,dt)){if(v.unrev){v.unrev=0;v.rev=0;v.path=outPath(594)}else VEH.splice(i,1)}}}
@@ -76,8 +78,23 @@ function trafficTick(dt){if(!S.fore)return;spawnVeh();
 function drawVeh(v){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.a);
  if(v.k==='auto'){box(-10,-6,20,12,4,'rgba(0,0,0,.18)');box(-10,-7,20,13,4,'#1e8f4a');box(-8,-6,13,11,3,v.c);box(4,-5,4,10,1.5,'rgba(30,45,55,.7)');circ(9.5,0,1.3,'#fff6b0')}
  else if(v.k==='bus'){box(-29,-8,58,18,4,'rgba(0,0,0,.18)');box(-29,-9,58,18,4,'#d63031');box(-26,-6,48,12,3,'#e8564a');for(let k=0;k<5;k++)box(-24+k*9.5,-8.5,6,2,1,'#cfeefc'),box(-24+k*9.5,6.5,6,2,1,'#cfeefc');box(23,-7,5,14,1.5,'#cfeefc')}
+ else if(v.k==='van'){box(-14,-7,28,15,3,'rgba(0,0,0,.18)');box(-14,-7.5,28,15,3,'#f5f6fa');box(-14,-7.5,18,15,2,'#3498db');box(6,-6,6,12,2,'rgba(30,45,55,.75)');txt(v.job==='ads'?'ADS':'FOOD',-5,3,5.5,'#fff','center',700)}
  else{box(-12,-6,24,13,4,'rgba(0,0,0,.18)');box(-12,-6.5,24,13,4,v.c);box(2,-5,5,10,2,'rgba(30,45,55,.75)');box(-9,-5,4,10,2,'rgba(30,45,55,.6)');if(v.st==='out'&&!v.rev){circ(12,-4,1.2,'#fff6b0');circ(12,4,1.2,'#fff6b0')}}
  ctx.restore()}
-function drawTraffic(){if(!S.fore||!(FL('auto')||FL('bus')||FL('park')))return;
+function drawTraffic(){if(!S.fore)return;const lt=FL('auto')||FL('bus')||FL('park'),rt=FL('food')||FL('cloak')||FL('ads');if(rt){box(RX2-13,226,26,604,0,'#4b555e');ctx.fillStyle='#f5f6fa';for(let y=232;y<826;y+=18)ctx.fillRect(RX2-.75,y,1.5,9);box(400,226,14,470,0,'#d8cfc0');ctx.fillStyle='rgba(0,0,0,.08)';for(let y=232;y<696;y+=12)ctx.fillRect(400,y,14,1);box(LAY.ent,706,414-LAY.ent,16,0,'#d8cfc0')}
+ for(const z of SIT)fp(z.x,z.y,z.c);if(!lt){for(const v of VEH)drawVeh(v);for(const w of WALK)person(w.x,w.y,w.c,'#f1c27d',w.bag);return}
  box(RX-13,226,26,604,0,'#4b555e');ctx.fillStyle='#f5f6fa';for(let y=232;y<826;y+=18)ctx.fillRect(RX-.75,y,1.5,9);box(-14,226,14,470,0,'#d8cfc0');ctx.fillStyle='rgba(0,0,0,.08)';for(let y=232;y<696;y+=12)ctx.fillRect(-14,y,14,1);box(-14,706,LAY.ent+24,16,0,'#d8cfc0');
- for(const v of VEH)drawVeh(v);for(const w of WALK)person(w.x,w.y,w.c,'#f1c27d')}
+ for(const v of VEH)drawVeh(v);for(const w of WALK)person(w.x,w.y,w.c,'#f1c27d',w.bag)}
+// right side: food plaza customers, cloak room travellers, delivery and poster vans
+const RX2=573,FST=[['Dosa','#e17055'],['Chaat','#00b894'],['Chai','#fdcb6e']],SIT=[];let adShift=0,rT={food:1,cloak:2,van:6};
+const FO=k=>FORE.find(o=>o.k===k);
+function ftables(l){const o=FO('food'),n=Math.min(6,2+Math.floor(l/2)),r=[];for(let i=0;i<n;i++)r.push([o.x+26+(i%3)*46,o.y+80+Math.floor(i/3)*40]);return r}
+function walkR(x,y,toStation,c,done,bag){const e=ENT(),p=[[x,y],[407,y],[407,714],[e[0],714],e];if(!toStation)p.reverse();const st=p.shift();WALK.push({x:st[0],y:st[1],path:p,c:c||pick(CC),done,bag,sp:24+Math.random()*8})}
+function rightTick(dt){const now=simT;for(let i=SIT.length-1;i>=0;i--){const z=SIT[i];z.t-=dt;if(z.t<=0){SIT.splice(i,1);walkR(z.x,z.y,true,z.c)}}
+ const fl=FL('food');if(fl&&now>rT.food){rT.food=now+Math.max(.8,4-fl*.12)*(.5+Math.random());const seats=[];for(const t of ftables(fl))seats.push([t[0]-13,t[1]],[t[0]+13,t[1]]);const used=SIT.map(z=>z.x+','+z.y).concat(WALK.filter(w=>w.seat).map(w=>w.seat)),fr=seats.filter(p=>!used.includes(p[0]+','+p[1]));
+  if(fr.length){const p=pick(fr),c=pick(CC),key=p[0]+','+p[1];walkR(p[0],p[1],false,c,()=>SIT.push({x:p[0],y:p[1],c,t:4+Math.random()*8}));WALK[WALK.length-1].seat=key}}
+ const cl=FL('cloak');if(cl&&now>rT.cloak){rT.cloak=now+Math.max(1.5,6-cl*.2)*(.5+Math.random());const o=FO('cloak'),c=pick(CC),x=o.x+o.w/2-20+Math.random()*16,y=o.y+o.h-8;walkR(x,y,false,c,()=>walkR(x,y,true,c,null,Math.random()<.3),true)}
+ if((fl||FL('ads'))&&now>rT.van&&!VEH.some(v=>v.k==='van')){rT.van=now+Math.max(10,25-(fl+FL('ads'))*.4);const job=FL('ads')&&(!fl||Math.random()<.35)?'ads':'food',o=FO(job),y=job==='food'?o.y+64:o.y+o.h/2;
+  VEH.push({k:'van',job,x:FXR+150,y:WB,a:Math.PI,sp:60,path:[[RX2-6,WB],[RX2-6,y],[o.x+o.w-16,y]],st:'in'})}}
+function vanArrive(v){const o=FO(v.job);if(v.job==='food'){FST.forEach((x,i)=>{const sx=o.x+28+i*45;WALK.push({x:v.x,y:v.y,path:[[sx,o.y+58],[v.x-4,v.y]],c:'#8a6a4a',bag:true,sp:22})});v.t=4}
+ else{const w={x:v.x,y:v.y,path:[[o.x+40,o.y+78],[v.x-4,v.y]],c:'#f39c12',sp:22};WALK.push(w);setTimeout(()=>{adShift++},1600);v.t=4}}

@@ -83,7 +83,7 @@ function dressRider(r,type){r.type=type;r.etk=(type==='commuter'&&Math.random()<
 // destinations and booking
 let DESTS=new Set(),BOOK=[];
 function refreshDests(){BOOK=timetable(10).filter(e=>e.s!=='d'&&e.s!=='c'&&!e.cancel);DESTS=new Set(BOOK.map(e=>e.dest))}
-function book(r){const now=NOW(),pool=BOOK.filter(e=>e.dep-now>6),src=(pool.length?pool:BOOK).slice(0,4);if(!src.length){r.dest=null;r.tcol=null;return}const e=r.type==='tourist'?src[Math.min(src.length-1,Math.floor(Math.random()**1.7*Math.min(3,src.length)))]:Math.random()<.8?src[0]:src[Math.min(src.length-1,1)];r.dest=e.dest;r.tcol=e.ty.col}
+function book(r){const now=NOW(),pool=BOOK.filter(e=>e.dep-now>6),src=(pool.length?pool:BOOK).slice(0,4);if(!src.length){r.dest=null;r.tcol=null;return}const e=r.type==='tourist'?src[Math.min(src.length-1,Math.floor(Math.random()**1.7*Math.min(3,src.length)))]:Math.random()<.8?src[0]:src[Math.min(src.length-1,1)];r.dest=e.dest;r.tcol=e.ty.col;r.bty=e.ty}
 function destIsl(dest){if(!dest)return 0;for(const T of TR){if(!opened(T)||T.dest!==dest)continue;if(T.st==='away'?T.nx:T.st==='in'||T.st==='stop')return T.isl}return 0}
 // rating
 const RTM=()=>.8+.4*(S.rating??70)/100;
