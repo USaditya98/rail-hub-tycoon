@@ -27,6 +27,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 | `js/progress.js` | Progression hooks: station level/XP (`gainXP`, `lvM`, kept on relocate), on-time combo (`depDone`, `comboM`), daily login streak (`dailyCheck`), free crate every 30 min (`openCrate`), reward popup queue (`rewardQ`, `showReward`) |
 | `js/ops.js` | Operations settings in `S.ops`: train service hours (`svcOpen`, `canRun`), frequency (`freqM` in `interval`), trains-per-day cap (`countRun`, `dayFull`), passenger limit (`paxMax`), shop hours (`shopOpen`, closed shops drawn in `drawRoom`) |
 | `js/fleet.js` | Train editor dialog `#tedit` (Trains tab → Fleet): per-train config in `S.tcfg[k]` (name, from, to, passenger limit `lim`, coaches `cars`, status run/depot/maint). Applied through `tcfgApply` in `allTrains()`; `fleet()` only returns trains in service; `maintTick` repairs |
+| `js/india.js` | Indian Railways layer: 5-digit train numbers (`trainNo`, by type in `TNB`), origin (`fromOf`), coach class labels (`CLS`, `coachTag`), Hindi names (`HI`), station codes (`STCODE`), yellow nameboard (`nameBoard`), bilingual announcements (`irSay`, `annArr`, `speakIR` uses a hi-IN voice when the system has one) |
 | `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, settings window (`#settings`, `S.set`), frame loop and start-up |
 
 ## Rules of the game clock
@@ -36,7 +37,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 ## Working conventions
 
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
-- Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save) are taken.
+- Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save), `STN` (train state labels in main.js) are taken.
 - Test on **one map (Mysuru, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
 - Desktop-first (≥1100 px with a mouse): full-width map with icon rails; `#side` (board) and `#panel` (tabs) are slide-out drawers (`drawer()`, `openTab2()` in main.js). Phones keep the touch layout.
 - Commit as `USaditya98`, push to `main`, bump `sw.js` VERSION, then republish the artifact.

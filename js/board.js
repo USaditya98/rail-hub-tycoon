@@ -25,7 +25,7 @@ for(const b of document.querySelectorAll('#tt .ttv button'))b.addEventListener('
 function renderTT(){if($('tt').hidden)return;const now=NOW();$('ttClock').textContent=clk(now);$('ttPer').textContent=fmtDate(now)+' · '+(CEV?CEV.n:period(now).n)+(SEA?' · '+SEA.n:'');
  if(ttView==='log'){renderLog();return}if(ttView==='day'){renderDay();return}
  $('ttRows').innerHTML=timetable().map(e=>{const st=e.s==='x'?['late','Cancelled']:e.s==='b'?['b','Boarding']:e.s==='a'?['a','Arriving']:e.s==='c'?['d','Departing']:e.s==='d'?['d','Departed']:e.delay?['late','Exp '+clk(e.dep)]:e.s==='due'?['a','Due']:['ok','On time'];
-  return '<tr><td>'+clk(e.sched)+'</td><td class="tn"><i style="background:'+e.ty.col+'"></i>'+e.ty.name+'</td><td class="to">'+e.dest+'</td><td class="pl'+(e.chg?' chg':'')+'">'+e.pl+(e.chg?'<small>was '+e.chg+'</small>':'')+'</td><td class="st '+st[0]+'">'+st[1]+'</td></tr>'}).join('')}
+  return '<tr><td>'+clk(e.sched)+'</td><td class="tn"><i style="background:'+e.ty.col+'"></i><b class="tno">'+trainNo(e.ty,e.sched)+'</b> '+e.ty.name+'</td><td class="to">'+e.dest+'</td><td class="pl'+(e.chg?' chg':'')+'">'+e.pl+(e.chg?'<small>was '+e.chg+'</small>':'')+'</td><td class="st '+st[0]+'">'+st[1]+'</td></tr>'}).join('')}
 function setTT(on){$('tt').hidden=!on;$('bTT').classList.toggle('on',on);$('bTT').setAttribute('aria-pressed',on);S.tt=on?1:0;renderTT()}
 $('bTT').addEventListener('click',()=>{sfx('click');setTT($('tt').hidden)});
 $('ttX').addEventListener('click',()=>setTT(false));
@@ -44,20 +44,20 @@ function movePlat(A,B,why,kd){const pa=TNUM.get(A),bd=Math.max(B.delay,kd||0);B.
  if(A.isl!==B.isl)xferRiders(A.isl,B.isl,6);S.pchg=(S.pchg||0)+1}
 function announceChange(T,from,why){const ty=T.nx;if(!ty)return;const pl=TNUM.get(T);
  const head='Platform change · now Platform '+pl;
- const short='The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' will now depart from platform '+pl+', not platform '+from+(T.delay?'. Expected '+clk(T.dep)+'.':'.');
+ const short='The '+clk(T.sched)+' '+trainNo(ty,T.sched)+' '+ty.name+' to '+T.dest+' will now depart from platform '+pl+', not platform '+from+(T.delay?'. Expected '+clk(T.dep)+'.':'.');
  const speech='Attention please. Platform alteration. The '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+' will now depart from platform '+pl+', not platform '+from+'. '+(why==='late'?'This is due to the late running of a service. ':'This is due to operational reasons. ')+(T.delay?'This service is expected to depart at '+clk(T.dep).replace(':',' ')+'. ':'')+'Passengers for '+T.dest+', please make your way to platform '+pl+'.';
- pushAnn(T,head,short,speech,true)}
+ {const [en,hn]=irSay('chg',T,ty,{from});pushAnn(T,head,short,en,true,hn)}}
 function announce(T,ty,late,again,why){if(!ty||!opened(T))return;const pl=TNUM.get(T),m=late===1?'minute':'minutes';
  const head=(again?'Late arrival':'Delay')+' · Platform '+pl;
- const short='The '+clk(T.sched)+' '+ty.name+' to '+T.dest+' is '+(again?'now ':'')+'delayed by about '+late+' '+m+(why?' due to '+why:'')+'. Now expected '+clk(T.dep)+'.';
+ const short='The '+clk(T.sched)+' '+trainNo(ty,T.sched)+' '+ty.name+' to '+T.dest+' is '+(again?'now ':'')+'delayed by about '+late+' '+m+(why?' due to '+why:'')+'. Now expected '+clk(T.dep)+'.';
  const speech='Attention please. The '+clk(T.sched).replace(':',' ')+' '+ty.name+' service to '+T.dest+', from platform '+pl+', is '+(again?'now ':'')+'delayed by approximately '+late+' '+m+'. '+(why?'This is due to '+why+'. ':'')+'We apologise for any inconvenience this may cause.';
- pushAnn(T,head,short,speech)}
-function pushAnn(T,head,short,speech,front){if(T)for(let i=ANNQ.length-1;i>=0;i--)if(ANNQ[i].T===T)ANNQ.splice(i,1);if(ANNQ.length>=4)ANNQ.pop();const it={T,sched:T&&T.sched,dep:T&&T.dep,head,short,speech,chg:!!front};front?ANNQ.unshift(it):ANNQ.push(it)}
+ {const [en,hn]=irSay('late',T,ty,{late});pushAnn(T,head,short,en,false,hn)}}
+function pushAnn(T,head,short,speech,front,hi){if(T)for(let i=ANNQ.length-1;i>=0;i--)if(ANNQ[i].T===T)ANNQ.splice(i,1);if(ANNQ.length>=4)ANNQ.pop();const it={T,sched:T&&T.sched,dep:T&&T.dep,head,short,speech,hi,chg:!!front};front?ANNQ.unshift(it):ANNQ.push(it)}
 function annTick(){const n=Date.now();if(annHide&&n>annHide){$('ann').classList.remove('show');annHide=0}
  while(ANNQ.length&&ANNQ[0].T&&(ANNQ[0].T.sched!==ANNQ[0].sched||NOW()>ANNQ[0].dep-1))ANNQ.shift();if(!ANNQ.length||n<annUntil)return;const a=ANNQ.shift();$('ann').classList.toggle('chg',a.chg);$('annH').textContent=a.head;$('annT').textContent=a.short;$('ann').classList.add('show');
  lastAnn=a.short;$('ttAnn').innerHTML='';const sp=document.createElement('span');sp.textContent='Platform announcement: '+a.short;$('ttAnn').appendChild(sp);
  sfx('chime');let dur=6000;
- if(S.voice!==0&&S.sfx!==0&&window.speechSynthesis&&AU.ctx&&AU.ctx.state==='running'){try{const u=new SpeechSynthesisUtterance(a.speech);u.rate=.95;u.pitch=1;u.volume=.9;u.lang='en-IN';setTimeout(()=>{try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},1500);dur=Math.min(9000,Math.max(dur,1500+a.speech.length*45))}catch(e){}}
+ if(S.voice!==0&&S.sfx!==0&&window.speechSynthesis&&AU.ctx&&AU.ctx.state==='running'){try{setTimeout(()=>{try{speakIR(a)}catch(e){}},1500);dur=Math.min(a.hi&&hiVoice?16000:9000,Math.max(dur,1500+(a.speech.length+(a.hi&&hiVoice?a.hi.length:0))*45))}catch(e){}}
  annHide=n+dur;annUntil=n+dur+800}
 function setVoice(on){S.voice=on?1:0;$('ttV').setAttribute('aria-pressed',on);$('ttV').textContent=on?'Voice on':'Voice off';if(!on&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
 $('bInst').addEventListener('click',()=>{sfx('click');doInstall()});

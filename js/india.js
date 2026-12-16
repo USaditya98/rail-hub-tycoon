@@ -1,0 +1,28 @@
+// ---------- Indian Railways touches: train numbers, coach classes, bilingual announcements, nameboard ----------
+const HI={Mysuru:'मैसूरु',Goa:'गोवा',Shimla:'शिमला',Jaisalmer:'जैसलमेर',Shillong:'शिलांग',Mumbai:'मुंबई',Amritsar:'अमृतसर',Munnar:'मुन्नार',Leh:'लेह',Bengaluru:'बेंगलुरु',
+ 'Suburban Local':'उपनगरीय लोकल','Mail Express':'मेल एक्सप्रेस','Intercity Express':'इंटरसिटी एक्सप्रेस',Shatabdi:'शताब्दी एक्सप्रेस','Rajdhani Sleeper':'राजधानी एक्सप्रेस','Double Decker':'डबल डेकर एक्सप्रेस','Vande Bharat':'वंदे भारत एक्सप्रेस','Heritage Toy Train':'हेरिटेज टॉय ट्रेन','Maharaja Express':'महाराजा एक्सप्रेस',the_Palace:'राजमहल'};
+const hi=s=>HI[s]||HI[String(s).replace(/ /g,'_')]||s;
+const STCODE={Mysuru:'MYS',Goa:'MAO',Shimla:'SML',Jaisalmer:'JSM',Shillong:'SHLG',Mumbai:'CSMT',Amritsar:'ASR',Munnar:'MNR',Leh:'LEH',Bengaluru:'SBC'};
+// 5-digit numbers by service type (locals 6xxxx/5xxxx, mail/express 1xxxx, premium 12xxx/2xxxx, specials 0xxxx)
+const TNB={commuter:66501,local:56301,express:16301,intercity:12601,bullet:12001,sleeper:12431,double:12931,maglev:20601,heritage:52541,royal:4001};
+const trainNo=(ty,sched)=>{if(!ty)return '';const b=TNB[ty.k]||11001;return String(b+(ty.special?0:((Math.floor(sched||0)*7)%40)*2)).padStart(5,'0')};
+const fromOf=(ty,dest,sched)=>{if(ty&&ty.from)return ty.from;const here=cityName(S.city),c=THEMES.map(t=>t.name).filter(n=>n!==here&&n!==dest);return c[Math.floor(sched||0)%c.length]};
+const digits=n=>String(n).split('').join(' ');
+// coach classes, counted from the engine end
+const CLS={commuter:['GEN','LADIES','GEN','FIRST','GEN','GEN'],local:['GEN','GEN','GEN','GEN','GEN','GEN'],express:['GEN','S1','S2','B1','S3','GEN'],intercity:['D1','D2','C1','D3','D4','D5'],
+ bullet:['C1','C2','E1','C3','C4','C5'],sleeper:['B1','B2','A1','H1','B3','B4'],double:['C1','C2','C3','C4','C5','C6'],maglev:['C1','C2','E1','C3','C4','C5'],heritage:['FC','FC','FC','FC','FC','FC'],royal:['MHJ','MHJ','MHJ','MHJ','MHJ','MHJ']};
+function coachTag(T,y,k,NC,x,Y){const i=T.dir<0?k:NC-1-k,c=(CLS[y.k]||CLS.express)[i%6];box(x+47,Y+22,28,9,2,'rgba(20,30,40,.78)');txt(c,x+61,Y+29,6.5,c==='LADIES'?'#ffb3d1':c[0]==='A'||c[0]==='H'||c[0]==='E'||c==='FIRST'?'#ffe27a':'#ffffff','center')}
+// yellow station nameboard on the island platform (Hindi above English, code below)
+function nameBoard(){const n=cityName(S.city);const xs=[140,260,170,230,60,340].filter(x=>LAY.e.every(e=>Math.abs(e-x)>58)&&[100,300].every(l=>Math.abs(l-x)>34||!LAY.e.every(e=>Math.abs(e-l)>36))&&[24,346].every(b=>Math.abs(b-x)>45)).slice(0,2);for(const x of xs){box(x-2,118,4,14,1,'#5d6b73');box(x-27,95,54,26,3,'#ffd400','#1b1b1b',1.5);txt(hi(n),x,105,8,'#111','center');txt(n.toUpperCase(),x,114.5,8.5,'#111','center');txt(STCODE[n]||'',x+24,119,5,'#333','right')}}
+// announcement text in Indian Railways style; returns [english, hindi]
+function irSay(kind,T,ty,o){const no=digits(trainNo(ty,T.sched)),to=T.dest,fr=fromOf(ty,to,T.sched),pl=TNUM.get(T),nm=ty.name;
+ const en='May I have your attention please. Train number '+no+', '+nm+' from '+fr+' to '+to+', ';
+ const hn='यात्रीगण कृपया ध्यान दें। गाड़ी संख्या '+no+', '+hi(fr)+' से चलकर '+hi(to)+' को जाने वाली '+hi(nm)+', ';
+ if(kind==='arr')return [en+'is arriving on platform number '+pl+'.',hn+'प्लेटफॉर्म संख्या '+pl+' पर आ रही है।'];
+ if(kind==='late')return [en+'scheduled to depart at '+clk(T.sched).replace(':',' ')+', is running late by approximately '+o.late+' minutes. The inconvenience caused is deeply regretted.',hn+'अपने निर्धारित समय से लगभग '+o.late+' मिनट की देरी से चल रही है। आपको हुई असुविधा के लिए हमें खेद है।'];
+ return [en+'will now arrive on platform number '+pl+' instead of platform number '+o.from+'. The inconvenience caused is deeply regretted.',hn+'अब प्लेटफॉर्म संख्या '+o.from+' के स्थान पर प्लेटफॉर्म संख्या '+pl+' पर आएगी। आपको हुई असुविधा के लिए हमें खेद है।']}
+function annArr(T){if(!T.ty||T.ty.special||!opened(T))return;const [en,hn]=irSay('arr',T,T.ty);pushAnn(T,'Arriving · Platform '+TNUM.get(T),'Train '+trainNo(T.ty,T.sched)+' '+T.ty.name+' from '+fromOf(T.ty,T.dest,T.sched)+' to '+T.dest+' is arriving on platform '+TNUM.get(T)+'.',en,false,hn)}
+let hiVoice=null;const pickHi=()=>{try{hiVoice=speechSynthesis.getVoices().find(v=>/^hi/i.test(v.lang))||null}catch(e){}};
+if(window.speechSynthesis){pickHi();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickHi)}
+function speakIR(a){speechSynthesis.cancel();if(a.hi&&hiVoice){const h=new SpeechSynthesisUtterance(a.hi);h.voice=hiVoice;h.lang=hiVoice.lang;h.rate=.95;h.volume=.9;speechSynthesis.speak(h)}
+ const u=new SpeechSynthesisUtterance(a.speech);u.rate=.95;u.volume=.9;u.lang='en-IN';speechSynthesis.speak(u)}

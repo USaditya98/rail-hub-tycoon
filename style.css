@@ -262,3 +262,13 @@ body.desk #topbar #pCombo{background:#1f4d3c;color:#9ff0c6}
 #tedit .srow .sbtns{margin:0;display:flex;gap:6px;flex-wrap:nowrap;flex-shrink:0}
 #tedit .srow .sbtns button{white-space:nowrap}
 #tedit h3 b{font-weight:700}
+/* rupee coin and train numbers */
+.coin{font-size:10.5px;line-height:16px;text-align:center;color:#8a5a00;font-weight:700;font-style:normal}
+.coin::after{content:'₹'}
+.mbox .big .coin{font-size:18px;line-height:28px}
+.tno{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600;margin-right:2px}
+/* rupee coin and train numbers */
+.coin{font-size:10.5px;line-height:16px;text-align:center;color:#8a5a00;font-weight:700;font-style:normal}
+.coin::after{content:'₹'}
+.mbox .big .coin{font-size:18px;line-height:28px}
+.tno{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600;margin-right:2px}

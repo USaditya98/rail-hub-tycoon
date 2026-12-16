@@ -114,7 +114,7 @@ function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0,dr=T.di
   if(y.steam&&front){const cx2=dr<0?x+20:x+103;box(cx2-4,Y-6,8,10,2,'#1b1b1b');if(T.st!=='stop')for(let i=0;i<3;i++){const k=((simT*1.6+i/3)%1);ctx.globalAlpha=.6*(1-k);circ(cx2-dr*k*30,Y-8-k*16,4+k*8,'#eeeeee')}ctx.globalAlpha=1}
   for(const dx of [x+30,x+93]){box(dx-6,Y+4,12,38,2,y.door);const o=T.door*5.5;if(o>.2)ctx.fillStyle='#3b2a2a',ctx.fillRect(dx-o,Y+5,o*2,36);ctx.fillStyle=y.dk;ctx.fillRect(dx-.5-o,Y+5,1,36);ctx.fillRect(dx-.5+o,Y+5,1,36)}
   if(y.special&&k===1){ctx.fillStyle='#ffd23f';ctx.beginPath();const cx3=x+61,cy3=Y+22;ctx.moveTo(cx3-12,cy3+6);ctx.lineTo(cx3-12,cy3-6);ctx.lineTo(cx3-6,cy3);ctx.lineTo(cx3,cy3-9);ctx.lineTo(cx3+6,cy3);ctx.lineTo(cx3+12,cy3-6);ctx.lineTo(cx3+12,cy3+6);ctx.fill()}
-  const cap=Math.max(1,F.cap(S.lv.cap)*y.seat),seated=Math.min(6,Math.floor(T.boarded/cap*6+(T.boarded?1:0))-k*2);for(let j=0;j<Math.max(0,Math.min(2,seated));j++)circ(x+43+j*24,Y+13,2.6,'#f6cfa4')}
+  coachTag(T,y,k,NC,x,Y);const cap=Math.max(1,F.cap(S.lv.cap)*y.seat),seated=Math.min(6,Math.floor(T.boarded/cap*6+(T.boarded?1:0))-k*2);for(let j=0;j<Math.max(0,Math.min(2,seated));j++)circ(x+43+j*24,Y+13,2.6,'#f6cfa4')}
 }
 function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return T.st==='away'?(T.nx?T.nx.name+' '+clk(T.sched)+(T.delay?' +'+T.delay:''):'—'):(T.st==='stop'||T.st==='closing')?T.ty.name+' boarding':T.st==='in'?T.ty.name+' arriving':'Departing'}
 
@@ -151,7 +151,7 @@ function draw(){
  ctx.fillStyle=TH.plat;ctx.fillRect(L,70,cw,70);ctx.fillStyle='#ffd23f';ctx.fillRect(L,72,cw,3);ctx.fillRect(L,135,cw,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=Math.floor(L/40)*40;x<R;x+=40)ctx.fillRect(x,75,1,60);
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
- bench(24,100,30);bench(346,100,30);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,104);
+ bench(24,100,30);bench(346,100,30);nameBoard();for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,104);
  // track A
  track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}
  // wall
