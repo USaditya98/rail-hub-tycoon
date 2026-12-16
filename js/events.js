@@ -78,12 +78,12 @@ function seasonOf(m){const d=dateOf(m),mo=d.getMonth(),dd=d.getDate(),h=((m/60)%
 let SEA=null;
 function riderType(){const p=period(NOW()).n,tour=(SEA?SEA.tour:.25)*(/rush/.test(p)?.3:1)*(weekend(NOW())?1.6:1);if(Math.random()<tour)return 'tourist';const q=Math.random();
  if(/rush/.test(p))return q<.5?'commuter':q<.82?'season':'business';if(p==='Night service')return q<.75?'commuter':'season';return q<.6?'commuter':q<.75?'season':'business'}
-function dressRider(r,type){r.type=type;if(type==='business'){r.c=pick(['#2c3e50','#34495e','#4a4a4a']);r.bag='b'}else if(type==='tourist'){r.c=pick(['#ff8a00','#e84393','#00b894','#fdcb6e']);r.bag='p'}
+function dressRider(r,type){r.type=type;r.etk=(type==='commuter'&&Math.random()<.5)||(type==='business'&&Math.random()<.6);if(type==='business'){r.c=pick(['#2c3e50','#34495e','#4a4a4a']);r.bag='b'}else if(type==='tourist'){r.c=pick(['#ff8a00','#e84393','#00b894','#fdcb6e']);r.bag='p'}
  if(S.lifts&&Math.random()<.12)r.acc=pick(['wheel','pram'])}
 // destinations and booking
 let DESTS=new Set(),BOOK=[];
 function refreshDests(){BOOK=timetable(10).filter(e=>e.s!=='d'&&e.s!=='c'&&!e.cancel);DESTS=new Set(BOOK.map(e=>e.dest))}
-function book(r){const now=NOW(),pool=BOOK.filter(e=>e.dep-now>12),src=(pool.length?pool:BOOK).slice(0,4);if(!src.length){r.dest=null;r.tcol=null;return}const e=src[Math.min(src.length-1,Math.floor(Math.random()**1.7*src.length))];r.dest=e.dest;r.tcol=e.ty.col}
+function book(r){const now=NOW(),pool=BOOK.filter(e=>e.dep-now>6),src=(pool.length?pool:BOOK).slice(0,4);if(!src.length){r.dest=null;r.tcol=null;return}const e=r.type==='tourist'?src[Math.min(src.length-1,Math.floor(Math.random()**1.7*Math.min(3,src.length)))]:Math.random()<.8?src[0]:src[Math.min(src.length-1,1)];r.dest=e.dest;r.tcol=e.ty.col}
 function destIsl(dest){if(!dest)return 0;for(const T of TR){if(!opened(T)||T.dest!==dest)continue;if(T.st==='away'?T.nx:T.st==='in'||T.st==='stop')return T.isl}return 0}
 // rating
 const RTM=()=>.8+.4*(S.rating??70)/100;

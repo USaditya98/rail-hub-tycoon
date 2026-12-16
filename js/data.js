@@ -118,7 +118,7 @@ const SCOST=[5,10,20,40,80];
 const EVENTS=[{k:'tour',n:'Tour group',d:'3× riders',dur:15},{k:'spree',n:'Shopping spree',d:'3× shop income',dur:20},{k:'fare',n:'Holiday fares',d:'2× ticket price',dur:20}];
 const MSL=[[10,1],[25,2],[50,3],[100,5],[150,5],[200,8]];
 const P2COST=15000;
-const F={flow:l=>Math.max(.2,2.2*.955**l),desk:l=>Math.max(.15,1.6*.95**l),gate:l=>Math.max(.12,1.1*.95**l),walk:l=>1+.06*l,fare:l=>1.13**l,cap:l=>16+4*l,freq:l=>Math.max(12,50*.965**l)};
+const F={flow:l=>Math.max(.2,2.2*.955**l),desk:l=>Math.max(.15,1.6*.95**l),gate:l=>Math.max(.12,1.1*.95**l),walk:l=>1+.06*l,fare:l=>1.13**l,cap:l=>8+2*l,freq:l=>Math.max(12,50*.965**l)};
 const UPS={
  station:[
   {k:'flow',n:'Entrance flow',b:8,g:1.15,m:80,v:l=>60/spawnI(l),f:v=>Math.round(v)+' riders/min'},

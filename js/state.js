@@ -72,6 +72,6 @@ const day0=()=>{if(!S.date0){const d=new Date();d.setHours(0,0,0,0);S.date0=d.ge
 const dateOf=m=>{const d=new Date(day0());d.setDate(d.getDate()+Math.floor(m/1440));return d};
 const fmtDate=m=>dateOf(m).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 const weekend=m=>{const w=dateOf(m).getDay();return w===0||w===6};
-const PERIODS=[[0,5,'Night service',2,.3,.04],[5,7,'Early morning',1.2,.7,.06],[7,9.5,'Morning rush',.7,1.9,.14],[9.5,16.5,'Daytime',1,1,.07],[16.5,19,'Evening rush',.7,1.9,.14],[19,24,'Evening',1.3,.6,.05]];
+const PERIODS=[[0,5,'Night service',2,.25,.04],[5,7,'Early morning',1.2,.7,.06],[7,9.5,'Morning rush',.7,2.5,.14],[9.5,16.5,'Daytime',1,1,.07],[16.5,19,'Evening rush',.7,2.5,.14],[19,24,'Evening',1.3,.6,.05]];
 const period=m=>{const h=((m/60)%24+24)%24,p=PERIODS.find(p=>h>=p[0]&&h<p[1])||PERIODS[3];if(weekend(m)&&(p[2].includes('rush')||p[2]==='Daytime'))return {n:'Weekend service',hw:1.1,dm:1.15,dp:.05};return {n:p[2],hw:p[3],dm:p[4],dp:p[5]}};
 const spotIsl=i=>{const sp=spot();if(i===2)sp[1]-=192;return sp};

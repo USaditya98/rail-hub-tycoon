@@ -41,6 +41,5 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 ## Open to-do
 
 1. Test the other 9 cities with the realism systems and desktop layout.
-2. Punctuality is low (~42% on time): reduce small random delays.
-3. Trains run mostly empty: riders spread across too many destinations.
-4. Tutorial, settings window, save export/import, minimap.
+2. Realism ideas not built yet: engineering works, connections, express/stopping patterns, train length by demand, driver shifts, ticket checks, incidents.
+3. Tutorial, settings window, save export/import, minimap.
