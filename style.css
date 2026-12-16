@@ -272,3 +272,15 @@ body.desk #topbar #pCombo{background:#1f4d3c;color:#9ff0c6}
 .coin::after{content:'₹'}
 .mbox .big .coin{font-size:18px;line-height:28px}
 .tno{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600;margin-right:2px}
+/* layout fixes: keep the top bar on one line, keep the XP bar clear of toasts on phones */
+body.desk #topbar .pill,body.desk #topbar .pill small,body.desk #topbar #rush,body.desk #topbar #goal b,body.desk #topbar #prog{white-space:nowrap}
+body.desk #topbar #rush{min-width:max-content}
+body.desk #topbar .slot{flex-shrink:1}
+body.desk #topbar #goal{min-width:0;flex-shrink:1}
+body.desk #topbar #goal b{overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:1560px){body.desk #topbar .brand{font-size:0;gap:0}body.desk #topbar #prog .xpw{min-width:70px}}
+@media(max-width:1420px){body.desk #topbar .pill.inc small{display:none}body.desk #topbar #pCombo{display:none}body.desk #topbar .pill.city small{font-size:10px}}
+@media(max-width:1240px){body.desk #topbar #goal small{display:none}body.desk #topbar .speed button[data-s="3"]{display:none}}
+body:not(.desk) #prog{top:auto;bottom:62px;left:8px;padding:3px 5px 3px 3px;font-size:11px}
+body:not(.desk) #prog .xpw{min-width:64px}
+body:not(.desk) #prog .xpw small{display:none}
