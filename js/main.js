@@ -2,9 +2,17 @@
 const DESKQ=matchMedia('(min-width:1100px) and (pointer:fine), (min-width:1300px)');let DESK=false;
 const MOV=[['#wallet','tbMoney'],['.hud .pill.inc','tbMoney'],['.pill.city','tbCity'],['#goal','tbGoal'],['#rush','tbGoal'],['#zoom','tbTools'],['#tt','sideTT']];
 const HOME=new Map();
-function setDesk(on){DESK=on;document.body.classList.toggle('desk',on);for(const [sel,to] of MOV){const el=document.querySelector(sel)||[...HOME.keys()].find(e=>e.matches&&e.matches(sel.replace('.hud ','')));if(!el)continue;if(!HOME.has(el))HOME.set(el,[el.parentNode,el.nextSibling]);if(on)$(to).appendChild(el);else{const [pa,nx]=HOME.get(el);pa.insertBefore(el,nx&&nx.parentNode===pa?nx:null)}}
+function setDesk(on){DESK=on;document.body.classList.toggle('desk',on);if(!on){$('panel').classList.remove('open');$('side').classList.remove('open')}for(const [sel,to] of MOV){const el=document.querySelector(sel)||[...HOME.keys()].find(e=>e.matches&&e.matches(sel.replace('.hud ','')));if(!el)continue;if(!HOME.has(el))HOME.set(el,[el.parentNode,el.nextSibling]);if(on)$(to).appendChild(el);else{const [pa,nx]=HOME.get(el);pa.insertBefore(el,nx&&nx.parentNode===pa?nx:null)}}
  if(on)$('tt').hidden=false;else $('tt').hidden=!S.tt;cam.z=null;cam.x=null;sig='';resize();renderTT()}
 DESKQ.addEventListener('change',e=>setDesk(e.matches));
+// drawers and rails
+function railSync(){for(const b of document.querySelectorAll('#railR button'))b.setAttribute('aria-pressed',$('panel').classList.contains('open')&&tab===b.dataset.tab);for(const b of document.querySelectorAll('#railL button'))b.setAttribute('aria-pressed',$('side').classList.contains('open'))}
+function drawer(id,v){$(id).classList.toggle('open',v);railSync()}
+function closeDrawers(){drawer('panel',false);drawer('side',false)}
+function openTab2(t){if($('panel').classList.contains('open')&&tab===t){drawer('panel',false);return}document.querySelector('.tabs button[data-t="'+t+'"]').click();drawer('panel',true)}
+for(const b of document.querySelectorAll('#railR button'))b.addEventListener('click',()=>{sfx('click');openTab2(b.dataset.tab)});
+for(const b of document.querySelectorAll('#railL button'))b.addEventListener('click',()=>{sfx('click');drawer('side',!$('side').classList.contains('open'))});
+function railDots(){for(const b of document.querySelectorAll('#railR button')){const tb=document.querySelector('.tabs button[data-t="'+b.dataset.tab+'"]');b.classList.toggle('dot',!!tb&&(tb.classList.contains('dot')||(b.dataset.tab===tab&&!$('panel').classList.contains('open')&&items(tab).some(i=>i.can&&!i.nodot))))}}
 // game speed
 let SPEED=1,lastSpeed=1;
 function setSpeed(v){SPEED=v;if(v)lastSpeed=v;for(const b of document.querySelectorAll('#speed button'))b.setAttribute('aria-pressed',+b.dataset.s===v)}
@@ -13,15 +21,15 @@ for(const b of document.querySelectorAll('#speed button'))b.addEventListener('cl
 const KEYS=new Set();
 const HELP='Space: pause or resume\n1, 2, 3: game speed\nW A S D or arrow keys: move the map\n+ and −: zoom (or the mouse wheel)\nZ X C V B: Station, Trains, Shops, Staff, Goals tabs\nL: switch departures, log and today\nM: music on or off\nN: sound effects on or off\nEsc: close this window\n\nMouse: drag to pan, scroll to zoom, hover anything for details, click shops and trains to manage them.';
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea,select')))return;const k=e.key.toLowerCase();
- if(k==='escape'){if(!$('modal').hidden)$('mBtn').click();return}
+ if(k==='escape'){if(!$('modal').hidden)$('mBtn').click();else if(DESK)closeDrawers();return}
  if(!$('modal').hidden)return;
  if(k===' '){e.preventDefault();setSpeed(SPEED?0:lastSpeed);return}
  if(k==='1'||k==='2'||k==='3'){setSpeed(+k);return}
  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();KEYS.add(k);return}
  if(k==='+'||k==='='){zoomAt(cam.z*1.2,view.w/2,view.top+view.avail/2);return}
  if(k==='-'||k==='_'){zoomAt(cam.z/1.2,view.w/2,view.top+view.avail/2);return}
- const tabs={z:'station',x:'train',c:'rooms',v:'staff',b:'goals'};if(tabs[k]){document.querySelector('.tabs button[data-t="'+tabs[k]+'"]').click();return}
- if(k==='l'){setTTView(ttView==='dep'?'log':ttView==='log'?'day':'dep');if(!DESK&&$('tt').hidden)setTT(true);return}
+ const tabs={z:'station',x:'train',c:'rooms',v:'staff',b:'goals'};if(tabs[k]){if(DESK)openTab2(tabs[k]);else document.querySelector('.tabs button[data-t="'+tabs[k]+'"]').click();return}
+ if(k==='l'&&DESK&&!$('side').classList.contains('open')){drawer('side',true);return}if(k==='l'){setTTView(ttView==='dep'?'log':ttView==='log'?'day':'dep');if(!DESK&&$('tt').hidden)setTT(true);return}
  if(k==='m'){$('bMus').click();return}if(k==='n'){$('bSfx').click();return}
  if(k==='?'||k==='/'){showModal('Keyboard shortcuts',HELP,null,'Close');return}});
 addEventListener('keyup',e=>KEYS.delete(e.key.toLowerCase()));addEventListener('blur',()=>KEYS.clear());
@@ -49,7 +57,7 @@ function showTip(){const t=$('tip');if(!tipXY){t.style.display='none';return}con
 function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[['Rating',stars()+' '+Math.round(S.rating??70)+'%'],['Profit',fmtS(v)+'/min'],['Riders in station',riders.length],['Waiting on platforms',platN],['Trains running',inService()+' / '+drivers()+' drivers'],['Cleanliness',Math.round(S.clean??100)+'%'],['Conditions',CEV?CEV.n:period(NOW()).n],['Season',SEA?SEA.n:'—']];
  const g=$('glance');g.replaceChildren();const h=document.createElement('h3');h.textContent='Station at a glance';g.appendChild(h);for(const [a,b] of rows){const s1=document.createElement('span');s1.textContent=a;const b1=document.createElement('b');b1.textContent=b;if(a==='Profit'&&v<0)b1.style.color='#ff8a65';g.append(s1,b1)}}
 let last=performance.now(),uiT=0,svT=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();if(DESK){railDots();railSync()}if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
 setSnd('mus',S.mus!==0);setSnd('sfx',S.sfx!==0);setVoice(S.voice!==0);applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;resize();renderHud();renderPanel();requestAnimationFrame(frame);
 setTimeout(()=>toast(DESK?'Scroll to zoom · drag or WASD to pan · press ? for shortcuts':'Drag to move around · pinch or +/− to zoom'),1200);
 if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});

@@ -119,7 +119,7 @@ function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0,dr=T.di
 function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return T.st==='away'?(T.nx?T.nx.name+' '+clk(T.sched)+(T.delay?' +'+T.delay:''):'—'):(T.st==='stop'||T.st==='closing')?T.ty.name+' boarding':T.st==='in'?T.ty.name+' arriving':'Departing'}
 
 function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w*.94/W0)/s0,1,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
+ const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w*.55/W0)/s0,1,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
  view.ox=-cam.x*s;view.oy=top-cam.y*s;view.L=cam.x;view.R=cam.x+w/s;view.T=cam.y-top/s;view.B=cam.y+avail/s}
 function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=W0?-(visW-W0)/2:cam.x==null?(W0-visW)/2:cl(cam.x,-8,W0+8-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
 function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;cam.z=cl(nz,1,2.4);view.s=view.s0*cam.z;cam.x=wx-sx/view.s;cam.y=wy-(sy-view.top)/view.s;clampCam()}

@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #tip{position:absolute;pointer-events:none;background:#13232b;color:#fff;border-radius:10px;padding:7px 10px 8px;font-size:13px;line-height:1.35;max-width:270px;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
 #tip b{display:block;font-size:14px;color:#ffd23f;margin-bottom:2px}
 #tip span{display:block;color:#cfe0e6}
-body.desk #app{grid-template-columns:370px minmax(0,1fr) 400px;grid-template-rows:54px minmax(0,1fr);height:100dvh}
+body.desk #app{grid-template-columns:60px minmax(0,1fr) 60px;grid-template-rows:54px minmax(0,1fr);height:100dvh}
 body.desk #topbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;background:#13232b;color:#fff;min-width:0;overflow:hidden}
 body.desk #topbar .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap;margin-right:4px}
 body.desk #topbar .brand img{width:26px;height:26px;border-radius:7px}
@@ -173,12 +173,25 @@ body.desk #side #tt .tth{flex-wrap:wrap;row-gap:2px}
 body.desk #side #ttPer{order:5;flex-basis:100%;font-size:12px}
 body.desk #side #tt table{font-size:12px}
 body.desk #side #tt td,body.desk #side #tt th{padding:4px 3px}
-@media(max-width:1340px){body.desk #app{grid-template-columns:310px minmax(0,1fr) 350px}body.desk #side #tt td.to,body.desk #side #tt th.to{display:none}body.desk #topbar #goal{max-width:170px}body.desk #topbar .brand{font-size:0;gap:0}}
+@media(max-width:1340px){body.desk #side #tt td.to,body.desk #side #tt th.to{display:none}body.desk #topbar #goal{max-width:170px}body.desk #topbar .brand{font-size:0;gap:0}}
 body.desk .glance{background:#13232b;color:#e8f1f4;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 body.desk .glance h3{grid-column:1/-1;margin:0 0 2px;font-size:15px;color:#ffd23f}
 body.desk .glance span{color:#9fb6c0}
 body.desk .glance b{text-align:right;font-weight:600}
-body.desk #panel{border-left:1px solid var(--line)}
+body.desk #panel{position:fixed;top:54px;right:60px;bottom:0;width:410px;z-index:6;border-radius:0;box-shadow:-10px 0 30px rgba(0,0,0,.25);transform:translateX(calc(100% + 60px));transition:transform .22s ease;visibility:hidden}
+body.desk #panel.open{transform:none;visibility:visible}
+body.desk #side{position:fixed;top:54px;left:60px;bottom:0;width:380px;z-index:6;box-shadow:10px 0 30px rgba(0,0,0,.3);transform:translateX(calc(-100% - 60px));transition:transform .22s ease;visibility:hidden}
+body.desk #side.open{transform:none;visibility:visible}
+.rail{display:none}
+body.desk .rail{display:flex;flex-direction:column;gap:6px;padding:8px 6px;background:#13232b;grid-row:2;z-index:7}
+body.desk #railL{grid-column:1;border-right:1px solid #1d3340}
+body.desk #railR{grid-column:3;border-left:1px solid #1d3340}
+body.desk #stage{grid-column:2;grid-row:2}
+body.desk .rail button{position:relative;border:0;background:none;color:#9fb6c0;border-radius:10px;padding:7px 0 5px;display:grid;justify-items:center;gap:2px;font:600 10px Fredoka,system-ui,sans-serif;cursor:pointer}
+body.desk .rail button:hover{background:#1d3340;color:#fff}
+body.desk .rail button[aria-pressed=true]{background:#ffd23f;color:#13232b}
+body.desk .rail button.dot::after{content:"";position:absolute;top:5px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(prefers-reduced-motion:reduce){body.desk #panel,body.desk #side{transition:none}}
 body.desk #fold{display:none}
 body.desk #ann{left:12px;bottom:12px;right:auto;width:min(460px,calc(100% - 24px))}
 body.desk #toast{top:12px}
