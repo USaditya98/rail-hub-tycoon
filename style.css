@@ -256,3 +256,9 @@ body.desk #topbar #pCombo{background:#1f4d3c;color:#9ff0c6}
 .rwd[hidden]{display:none}
 .srow .tm{display:flex;align-items:center;gap:6px;font-size:13px}
 .srow input[type=time],.srow select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid #c9d6da;border-radius:8px;background:#fff;color:#163a44}
+#tedit{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;padding:16px;z-index:9}
+#tedit[hidden]{display:none}
+#tedit input[type=text]{font:inherit;font-size:13px;padding:4px 8px;border:1px solid #c9d6da;border-radius:8px;min-width:0;width:170px}
+#tedit .srow .sbtns{margin:0;display:flex;gap:6px;flex-wrap:nowrap;flex-shrink:0}
+#tedit .srow .sbtns button{white-space:nowrap}
+#tedit h3 b{font-weight:700}

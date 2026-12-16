@@ -96,6 +96,21 @@
   <p class="snote" id="sMsg" role="status"></p></section>
  <div class="sbtns"><button type="button" id="sKeys">Keyboard shortcuts</button></div>
 </div></div>
+<div id="tedit" hidden role="dialog" aria-modal="true" aria-labelledby="teH"><div class="sbox">
+ <div class="shead"><h2 id="teH">Train editor</h2><button type="button" id="teX" aria-label="Close train editor">×</button></div>
+ <section><label class="srow"><span>Train</span><select id="teSel"></select></label>
+  <label class="srow"><span>Name</span><input type="text" id="teName" maxlength="24"></label></section>
+ <section><h3>Route</h3>
+  <label class="srow"><span>Comes from</span><select id="teFrom"></select></label>
+  <label class="srow"><span>Goes to</span><select id="teTo"></select></label></section>
+ <section><h3>Capacity</h3>
+  <label class="srow"><span>Passenger limit <b id="teLimV"></b></span><input type="range" id="teLim" min="10" max="100" step="10"></label>
+  <div class="srow"><span>Coaches <b id="teCars"></b> · running cost <b id="teCN"></b></span><span class="sbtns"><button type="button" id="teRem">Remove</button><button type="button" id="teAdd">Add coach</button></span></div></section>
+ <section><h3>Status · condition <b id="teCond"></b></h3>
+  <div class="seg" id="teSt"><button type="button" data-v="run">In service</button><button type="button" data-v="depot">Depot</button><button type="button" data-v="maint">Maintenance</button></div>
+  <p class="snote" id="teMsg" role="status"></p>
+  <p class="snote">Parked trains don't run or wear out. Maintenance repairs the train for free over a few minutes, then it returns to service. More coaches carry more riders but cost more to run.</p></section>
+</div></div>
 <div id="reward" hidden><div class="mbox"><h2 id="rwH">Reward</h2><p id="rwP"></p><div class="rwd" id="rwDays" hidden></div><div class="big"><span id="rwC"><i class="coin"></i><span id="rwCn">0</span></span> <span id="rwG"><i class="gem"></i><span id="rwGn">0</span></span></div><button id="rwBtn" type="button">Collect</button></div></div>
 <div id="modal" hidden><div class="mbox"><h2 id="mTitle">Welcome back</h2><p id="mText">Your station kept running while you were away.</p><div class="big"><i class="coin"></i><span id="mAmt">0</span></div><button id="mBtn" type="button">Collect</button></div></div>
 
@@ -111,6 +126,7 @@
 <script src="js/board.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/ops.js"></script>
+<script src="js/fleet.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
