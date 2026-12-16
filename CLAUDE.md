@@ -7,28 +7,24 @@ Idle train-station tycoon game. Single static page, no build step, no dependenci
 
 ## Files
 
-- `index.html` (~160 KB): all CSS, HTML and JS. The script is one block `{ ... }` with no globals except a few `window.*` listeners.
-- `sw.js`: service worker. **Bump `VERSION` (`rht-vN`) on every release** so clients refresh.
-- `manifest.webmanifest`, `icons/`: PWA. `promo/`: screenshots and `og.jpg` used by README and social preview tags.
+- `index.html`: page markup only; loads `style.css` and the scripts below **in this order** with plain `<script src>` tags. Top-level `const`/`let`/functions are shared across files (one global scope, no modules), so a file may only *call* code from earlier files while loading; later code is fine inside functions and callbacks. Start-up calls live at the end of `js/main.js`.
+- `style.css`: all styles (desktop layout is under `body.desk`).
+- `sw.js`: service worker. **Bump `VERSION` (`rht-vN`) on every release**, and add any new file to `SHELL`.
+- `manifest.webmanifest`, `icons/`: PWA. `promo/`: screenshots and `og.jpg` for README and social previews.
 
-## Code map (search for these markers in index.html)
-
-| Marker | What it holds |
+| File | What it holds |
 |---|---|
-| `const THEMES` | 10 city looks (colours, floor style, deco, weather, night) |
-| `const ROOMS`, `const LAYOUTS` | 8 hall shops; 10 floor plans (desk, queue lane, gates, escalators, rooms, obstacles). `applyLayout` builds the path grid |
-| `const TRAINS`, `localTrain`, `const KIOSKS` | 9 train types + one local per city (`wait`, `dwell`, `cars`, `seat`, `fare`); 4 plaza kiosks |
-| `const def=` | Save shape (`S`), stored in localStorage key `railhub-idle-v1`. Add new fields with `??` fallbacks; relocation keeps fields listed in `keep={...}` |
-| `// clock events` | Festival / weekend market / storm by game date (`clockEv`, `CEV`, `evm()`) |
-| `// achievements`, `// royal visit story` | `ACH` list, `STORY` chapters, `ROYAL` special train |
-| `// realism` | Rider types, destination booking (`book`, `DESTS`), rating (`rateTick`, `RTM()`), fares (`FP`, `priceM`, `demandM`), costs (`spend`, `costLog`), drivers, wear, cancellations, freight, litter, seasons; `opsTick()` runs once per game minute |
-| `function reserve`, `function tickTrain` | Timetable scheduling per platform and the train state machine `away → in → stop → closing → out` |
-| `function update` | Rider state machine (`pre, kio, q, buy, shop, in, go, gq, gate, esc, down, up, plat, board, xfer, al1, al2, leave`) |
-| `// drawing`, `function draw` | Canvas rendering (world units: width 400, y from -210 to 850) |
-| `// audio` | Generated music and SFX (`SFX`, `sfx()`, `trainAudio`) |
-| `// panel`, `function items` | Right-panel tabs: station, train, rooms, staff, goals. Cards are `{id,n,lv,eff,cost,tag,can,act,...}` |
-| `function timetable`, `// train log` | Departures board, Log and Today views |
-| `// desktop mode` | `setDesk` moves HUD nodes into the top bar/sidebar; speed (`SPEED`), keyboard, tooltips (`hitInfo`), glance panel |
+| `js/data.js` | Helpers (`$`, canvas), `THEMES` (10 city looks), `ROOMS`, `LAYOUTS` (10 floor plans, path grid, `applyLayout`), `TRAINS`, `localTrain`, `KIOSKS`, upgrade defs |
+| `js/state.js` | Save shape `def()` / `S` (localStorage `railhub-idle-v1`), formulas, globals, missions, rider spawning helpers |
+| `js/events.js` | Clock events (`clockEv`, `CEV`), train upgrades, achievements (`ACH`), royal story (`STORY`), realism systems (rider types, booking, rating `RTM()`, fares, costs `spend`, drivers, wear, cancellations, freight, litter, seasons, `opsTick`) |
+| `js/trains.js` | `reserve` (timetable scheduling) and `tickTrain` (state machine `away → in → stop → closing → out`) |
+| `js/sim.js` | `update(dt)`: spawning and the rider state machine |
+| `js/draw.js` | Canvas drawing (world width 400, y from -210 to 850), camera, `draw()` |
+| `js/audio.js` | Install prompt, music, SFX, train sounds |
+| `js/panel.js` | Right-panel tabs: `items(t)` cards and `renderPanel` |
+| `js/input.js` | Pointer, wheel, tap handling, HUD, `timetable()` |
+| `js/board.js` | Departures board views (Departures, Log, Today), announcements, platform changes, save/offline |
+| `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, frame loop and start-up |
 
 ## Rules of the game clock
 
@@ -36,7 +32,7 @@ Idle train-station tycoon game. Single static page, no build step, no dependenci
 
 ## Working conventions
 
-- Edit with small targeted replacements (Python `str.replace` with an exact-count assert worked well); the file is too large to rewrite.
+- Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
 - Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save) are taken.
 - Test on **one map (Ashford, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
 - Desktop-first (≥1100 px with a mouse); phones keep the touch layout.
