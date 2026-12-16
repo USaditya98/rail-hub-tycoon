@@ -1,9 +1,9 @@
 # Rail Hub Tycoon: notes for Claude
 
-Idle train-station tycoon game. Single static page, no build step, no dependencies except the Fredoka font from Google Fonts.
+Idle train-station tycoon game. Static site split into `style.css` and plain scripts in `js/`, no build step, no dependencies except the Fredoka font from Google Fonts.
 
 - Live: https://usaditya98.github.io/rail-hub-tycoon/ (GitHub Pages, deploys from `main`, root)
-- Claude artifact copy: slug `01ba407d-a85f-467e-9842-54e418181f35`. Republish `index.html` and `sw.js` with `publish_files` after each change so it matches.
+- Claude artifact copy: slug `01ba407d-a85f-467e-9842-54e418181f35`. Republish the changed files (and `sw.js`) with `publish_files` after each change so it matches.
 
 ## Files
 
