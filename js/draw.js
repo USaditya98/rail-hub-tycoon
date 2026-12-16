@@ -61,7 +61,7 @@ function floorImg(t){if(FLOOR[t.name])return FLOOR[t.name];const k=3,c=document.
  else if(t.fs==='marble'){for(let y=0;y<H;y+=40)for(let x=0;x<W;x+=40)if(((x+y)/40)%2)g.fillRect(x,y,40,40);g.strokeStyle='rgba(120,140,170,.22)';g.lineWidth=.8;for(let i=0;i<26;i++){const x=(i*97)%W,y=(i*61)%H;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+12,y+8,x+4,y+20,x+22,y+30);g.stroke()}}
  else if(t.fs==='hex'){g.lineWidth=1;g.beginPath();const r=11,hw=r*Math.sqrt(3);for(let row=0,y=0;y<H+r;row++,y+=r*1.5)for(let x=(row%2)*hw/2;x<W+hw;x+=hw){for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6,px=x+r*Math.cos(a),py=y+r*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py)}g.closePath()}g.stroke()}
  return FLOOR[t.name]=c}
-const OUT=[];for(const side of [-1,1])for(let y=225;y<690;y+=62)for(let j=0;j<3;j++)OUT.push([side<0?-28-j*52-((y*7)%20):428+j*52+((y*11)%20),y+((j*23)%30),.9+((y+j)%3)*.15]);
+const OUT=[];for(const side of [-1,1])for(let y=225;y<690;y+=62)for(let j=0;j<3;j++)OUT.push([side<0?-214-j*52-((y*7)%20):614+j*52+((y*11)%20),y+((j*23)%30),.9+((y+j)%3)*.15]);
 let WX=[];
 const wxKind=()=>CEV&&CEV.fx&&CEV.fx!=='fog'?CEV.fx:TH.wx;
 function weather(dt){const k=wxKind();if(!k||RM||SET().wx===0){WX=[];return}if(WX.k!==k){WX=[];WX.k=k}const n=(k==='rain'||k==='sand'?90:60)*(CEV&&CEV.k==='storm'?1.8:1),{L,R,T,B}=view;
@@ -121,7 +121,7 @@ function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return
 function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w*.55/W0)/s0,1,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
  view.ox=-cam.x*s;view.oy=top-cam.y*s;view.L=cam.x;view.R=cam.x+w/s;view.T=cam.y-top/s;view.B=cam.y+avail/s}
-function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=W0?-(visW-W0)/2:cam.x==null?(W0-visW)/2:cl(cam.x,-8,W0+8-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
+function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=FXR-FXL?(W0-visW)/2:cam.x==null?(W0-visW)/2:cl(cam.x,FXL,FXR-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
 function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;cam.z=cl(nz,1,2.4);view.s=view.s0*cam.z;cam.x=wx-sx/view.s;cam.y=wy-(sy-view.top)/view.s;clampCam()}
 const w2s=(x,y)=>[view.ox+x*view.s,view.oy+y*view.s];
 function flyCoins(x,y,n){const [sx,sy]=w2s(x,y),sr=stage.getBoundingClientRect(),cr=$('cIco').getBoundingClientRect(),tx=cr.left-sr.left+8,ty=cr.top-sr.top+8;for(let i=0;i<n;i++)flyc.push({sx:sx+(Math.random()*60-30),sy:sy+(Math.random()*20-10),tx,ty,t:0,d:i*.05})}
@@ -132,7 +132,7 @@ function draw(){
  ctx.setTransform(d*s,0,0,d*s,d*view.ox,d*view.oy);
  applyLayout(themeIdx());TH=theme();if(lastBg!==TH.ground){lastBg=TH.ground;stage.style.background=TH.ground}
  ctx.fillStyle=TH.ground;ctx.fillRect(L,Tp,cw,B-Tp);
- if(TH.water){ctx.fillStyle='#5cc3e6';for(const x0 of [L,404+70]){const x1=x0===L?-70:R;if(x1>x0)ctx.fillRect(x0,212,x1-x0,490)}ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;for(let y=230;y<690;y+=22)for(const [a,b2] of [[L,-74],[474,R]]){if(b2<=a)continue;ctx.beginPath();for(let x=a;x<b2;x+=6)ctx.lineTo(x,y+Math.sin(x*.15+simT*2+y)*2);ctx.stroke()}}
+ if(TH.water){ctx.fillStyle='#5cc3e6';for(const x0 of [L,FXR+8]){const x1=x0===L?FXL-8:R;if(x1>x0)ctx.fillRect(x0,212,x1-x0,490)}ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.5;for(let y=230;y<690;y+=22)for(const [a,b2] of [[L,FXL-12],[FXR+12,R]]){if(b2<=a)continue;ctx.beginPath();for(let x=a;x<b2;x+=6)ctx.lineTo(x,y+Math.sin(x*.15+simT*2+y)*2);ctx.stroke()}}
  ctx.fillStyle=TH.sky;ctx.fillRect(L,Tp,cw,-178-Tp);
  if(TH.aurora){for(let i=0;i<3;i++){ctx.beginPath();for(let x=L;x<=R;x+=8)ctx.lineTo(x,-14+i*6+Math.sin(x*.03+simT*.6+i)*6);ctx.strokeStyle=i===1?'rgba(180,120,255,.35)':'rgba(90,255,170,.4)';ctx.lineWidth=6;ctx.stroke()}}
  for(let x=Math.floor(L/22)*22;x<R;x+=22){const h=12+Math.abs(Math.sin(x*.37))*30;ctx.fillStyle=x%44?TH.b1:TH.b2;ctx.fillRect(x,-178-h,20,h);ctx.fillStyle='rgba(255,255,255,.35)';for(let wy=-178-h+4;wy<-182;wy+=6)ctx.fillRect(x+4,wy,3,2),ctx.fillRect(x+12,wy,3,2)}
@@ -185,7 +185,7 @@ function draw(){
  {const n=litterN();for(let i=0;i<n;i++){const [lx,ly,k]=LITTER[i];if(k===0)box(lx-2.5,ly-2,5,4,1,'#dfe6e9');else if(k===1)circ(lx,ly,2.2,'#b2bec3');else{ctx.fillStyle='#e17055';ctx.fillRect(lx-1,ly-3,2.5,5)}}}
  if(SEA&&SEA.xmas){for(let i=0,x=10;x<392;x+=13,i++){const on=(Math.floor(simT*2)+i)%3!==0;circ(x,214,1.8,on?MAG[i%6]:'#555')}}
  if(BUS){const bx=330;box(bx-44,838,88,22,5,'#fdcb6e','#c49a2c',1.5);for(let i=0;i<5;i++)box(bx-38+i*15,841,11,7,2,'#2d3436');txt('Rail replacement',bx,857,7,'#2d3436','center',700)}
- for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);
+ for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);drawFore();
  ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle='#5f6873';ctx.fillRect(L,830,cw,Math.max(40,B-830));
  ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);
  for(const c of cars){box(c.x-14,c.y-6,28,12,4,c.c);box(c.x+(c.d>0?-2:-10),c.y-4.5,12,9,2,'rgba(30,50,60,.55)')}
@@ -214,6 +214,6 @@ function draw(){
  if(!SPEED){const t='Paused · press Space or Play',wd=200;box(view.w/2-wd/2,view.top+10,wd,30,10,'rgba(19,35,43,.9)');txt(t,view.w/2,view.top+30,14,'#ffd23f','center',700)}
  for(const c of flyc){const k=cl((c.t-c.d)/.7,0,1);if(k<=0)continue;const e=k*k*(3-2*k),x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e-Math.sin(k*Math.PI)*40;coin(x,y,6)}
  const vis=view.avail/s;if(vis<FH){const bh=Math.max(30,view.avail*vis/FH),by=view.top+(view.avail-bh)*(cam.y-YMIN)/(FH-vis);box(view.w-6,by,3,bh,1.5,'rgba(20,40,48,.35)')}
- const visW=view.w/s;if(visW<W0){const bw=Math.max(30,view.w*visW/(W0+16)),bx=(view.w-bw)*cl((cam.x+8)/(W0+16-visW),0,1);box(bx,view.h-5,bw,3,1.5,'rgba(20,40,48,.35)')}
+ const visW=view.w/s;if(visW<FXR-FXL){const bw=Math.max(30,view.w*visW/(FXR-FXL)),bx=(view.w-bw)*cl((cam.x-FXL)/(FXR-FXL-visW),0,1);box(bx,view.h-5,bw,3,1.5,'rgba(20,40,48,.35)')}
 }
 

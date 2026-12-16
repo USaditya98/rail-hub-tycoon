@@ -43,7 +43,7 @@ function hitInfo(x,y){
   if(y>=T.y0-8&&y<=T.y0+52&&T.st==='away'&&T.nx)return ['Platform '+TNUM.get(T),'Next: '+T.nx.name+' to '+T.dest,'Due '+clk(T.sched)+(T.delay?' · expected '+clk(T.dep):''),T.crewWait?'Waiting for a driver':'Signal green']}
  let br=null,bd=8;for(const r of riders){const d=Math.hypot(r.x-x,r.y-y);if(d<bd){bd=d;br=r}}
  if(br){const t=RTYPES[br.type||'commuter'];return [br.vip?'VIP rider (click for a tip)':t.n,br.alight?'Arrived by train, heading out':br.dest?'Travelling to '+br.dest:'Buying a ticket',br.acc?(br.acc==='wheel'?'Wheelchair user':'With a pram'):'']}
- for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){const lv=S.rooms[o.k];return lv?[o.name,'Level '+lv+' · '+fmt(roomV(o,lv))+' a visit','Click to upgrade in Shops']:[o.name,'Locked · '+fmt(o.unlock)+' to open','Click to unlock']}
+ {const fh=foreHit(x,y);if(fh)return fh}for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){const lv=S.rooms[o.k];return lv?[o.name,'Level '+lv+' · '+fmt(roomV(o,lv))+' a visit','Click to upgrade in Shops']:[o.name,'Locked · '+fmt(o.unlock)+' to open','Click to unlock']}
  const d=LAY.d;if(Math.abs(x-d.x)<46&&y>=d.y-34&&y<=d.y+50)return ['Ticket desk',windows()+' window'+(windows()>1?'s':'')+' · '+(F.desk(S.lv.desk)/stf('master',.1)).toFixed(2)+'s a ticket','Queue '+deskQ.length+' / '+QN(),'Click to upgrade'];
  if(y>=212&&y<=262&&Math.abs(x-LAY.g)<75)return ['Ticket gates',gates()+' gates · '+(F.gate(S.lv.gate)/stf('master',.1)).toFixed(2)+'s a rider','Waiting '+gateQ.reduce((a,q)=>a+q.length,0),'Click to upgrade'];
  return null}
