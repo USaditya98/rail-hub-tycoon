@@ -187,7 +187,7 @@ function draw(){
  if(BUS){const bx=330;box(bx-44,838,88,22,5,'#fdcb6e','#c49a2c',1.5);for(let i=0;i<5;i++)box(bx-38+i*15,841,11,7,2,'#2d3436');txt('Rail replacement',bx,857,7,'#2d3436','center',700)}
  for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);drawFore();
  ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle='#5f6873';ctx.fillRect(L,830,cw,Math.max(40,B-830));
- ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);
+ ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);drawTraffic();
  for(const c of cars){box(c.x-14,c.y-6,28,12,4,c.c);box(c.x+(c.d>0?-2:-10),c.y-4.5,12,9,2,'rgba(30,50,60,.55)')}
  // bag
  if(bag){const b=Math.sin(simT*5)*1.5,a=bag.end-simT<4?.5+.5*Math.sin(simT*14):1;ctx.globalAlpha=a;circ(bag.x,bag.y+6,7,'rgba(0,0,0,.12)');box(bag.x-7,bag.y-6+b,14,11,3,'#8d5b3e');box(bag.x-3,bag.y-9+b,6,4,2,null,'#5d3b28',1.5);ctx.fillStyle='#ffd23f';ctx.fillRect(bag.x-7,bag.y-1+b,14,2);
