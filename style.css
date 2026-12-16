@@ -291,3 +291,34 @@ body:not(.desk) #prog .xpw small{display:none}
 .part{margin:-6px auto 6px;width:170px;max-width:100%}
 .part svg{width:100%;height:auto;display:block;border-radius:12px}
 .part[hidden]{display:none}
+/* train system dialogs */
+.dlg{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.sbox.wide{max-width:min(760px,96vw);width:100%}
+.tsys{display:inline-flex;gap:4px;margin-left:6px}
+.tsys button{border:0;border-radius:7px;padding:3px 7px;font:inherit;font-size:11px;font-weight:700;background:#ffd23f;color:#13232b;cursor:pointer}
+.tadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tadd select,.tadd input{font:inherit;font-size:13px;padding:4px 6px;border:1px solid #c9d6da;border-radius:8px;background:#fff;color:#163a44}
+.tadd button,#sigRows button{border:0;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;background:#2f80ed;color:#fff;cursor:pointer}
+#sigRows button:disabled{background:#9fb2c2;cursor:default}
+.ttscroll{max-height:46vh;overflow:auto;border:1px solid #e1e8eb;border-radius:10px}
+.ttt{width:100%;border-collapse:collapse;font-size:13px}
+.ttt th{position:sticky;top:0;background:#13232b;color:#ffd23f;text-align:left;padding:6px 8px;font-size:12px}
+.ttt td{padding:5px 8px;border-top:1px solid #eef2f4;white-space:nowrap}
+.ttt td.num{font-variant-numeric:tabular-nums}
+.ttt tr.off td{opacity:.45}
+.ttt .del{border:0;background:none;color:#d63031;cursor:pointer;font-size:14px}
+.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.netwrap{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:12px;align-items:start}
+#netSvg{width:100%;height:auto;background:#cfe8f3;border-radius:12px}
+#netList{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto;font-size:12.5px}
+#netList li{padding:6px 4px;border-bottom:1px solid #eef2f4}
+#netList li span{display:block;margin-left:15px}
+#netList li span{color:#56707a}#netList em{color:#d63031;font-style:normal;font-weight:700}
+@media(max-width:640px){.netwrap{grid-template-columns:1fr}}
+.sigrow{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f4}
+.sigrow small{display:block;color:#56707a;font-size:12px}
+.sigrow .sbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:0}
+.sigrow select{font:inherit;font-size:12px;padding:4px;border-radius:8px;border:1px solid #c9d6da}
+.asp{width:18px;height:18px;border-radius:50%;border:3px solid #263238;box-shadow:0 0 8px currentColor}
+.asp.red{background:#ef5350;color:#ef5350}.asp.yellow{background:#ffca28;color:#ffca28}.asp.green{background:#66bb6a;color:#66bb6a}

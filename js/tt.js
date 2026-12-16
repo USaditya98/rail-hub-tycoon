@@ -1,0 +1,92 @@
+// ---------- real train system: fixed daily timetable, live running map, signal box ----------
+// S.tt2 = {mode:'auto'|'custom', list:[{no,k,dep,pl,from,to}]}; dep = minute of day. Auto mode rebuilds from upgrades.
+const TT=()=>S.tt2||(S.tt2={mode:'auto',list:[]});
+let ttAuto=[],ttSig='',ttMap=new Map();
+const md=m=>((Math.round(m)%1440)+1440)%1440;
+function ttBuild(){const o=OPS(),f=fleet(),plats=TR.filter(opened),day=dayN()*1440;if(!f.length||!plats.length)return [];
+ const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440,raw=[];let n=0;
+ plats.forEach((T,pi)=>{let m=a+2+pi*4;while(m<a+span-3){const ty=f[n%f.length];n++;raw.push({k:ty.k,dep:md(m),pl:TNUM.get(T),o:m});m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait*period(day+m).hw))}});
+ raw.sort((x,y)=>x.o-y.o);const keep=o.day>0?raw.slice(0,o.day):raw,cnt={},here=cityName(S.city),cs=THEMES.map(t=>t.name).filter(c=>c!==here);
+ const near=cs.slice().sort((x,y)=>kmBetween(here,x)-kmBetween(here,y)).slice(0,3);return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=loc?near:cs,to=ty.to||pool[(i*3+1)%pool.length];let fr=ty.from||pool[(i*7+4)%pool.length];if(fr===to)fr=pool[(pool.indexOf(to)+1)%pool.length];
+  return {no:String((TNB[s.k]||11001)+2*(c-1)).padStart(5,'0'),k:s.k,dep:s.dep,pl:s.pl,from:fr,to}}).sort((x,y)=>x.dep-y.dep)}
+function ttList(){const t=TT();if(t.mode==='custom')return t.list;const o=OPS(),sig=[fleet().map(x=>x.k).join(),TR.filter(opened).length,Math.round(interval()*10),o.a,o.b,o.day,o.f,TF].join('|');
+ if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}return ttAuto}
+const svcAt=(ty,sched)=>{if(!ty||sched==null)return null;const l=ttList();if(TT().mode==='custom')return l.find(s=>s.k===ty.k&&s.dep===md(sched));return ttMap.get(ty.k+'@'+md(sched))};
+const tyOf=k=>allTrains().find(t=>t.k===k);
+const done=()=>S.ttDone||(S.ttDone={});
+function ttNext(p,now){let best=null;const d0=dayN();for(const s of ttList()){if(s.pl!==p)continue;const ty=tyOf(s.k);if(!ty)continue;const lead=ARR+ty.dwell*TF+.6;let D=d0*1440+s.dep;if(D<now+lead)D+=1440;if(done()[s.pl+'@'+D])D+=1440;if(!best||D<best.D)best={s,D}}return best}
+const _res0=reserve;
+reserve=function(T){const now=NOW(),st0=S.story;if(T===TA&&st0&&st0.ch===4&&!st0.arrived&&!st0.sent&&st0.at&&st0.at-now<=interval()*1.4+12)return _res0(T);
+ if((T.idleTill||0)>simT){T.nx=null;return}const p=TNUM.get(T),c=ttNext(p,now);if(!c){T.nx=null;T.idleTill=simT+2;return}const {s,D}=c,key=p+'@'+D,dn=done();dn[key]=1;
+ const ks=Object.keys(dn);if(ks.length>600)for(const k of ks.slice(0,300))delete dn[k];
+ const ty=tyOf(s.k);if(!ty||(ty.cost&&!S.fleet[ty.k])||tStat(ty.k)!=='run'){T.nx=null;return}
+ T.nx=ty;T.chgFrom=null;T.seq=G.n++;T.dest=s.to;T.svc=key;
+ const P=period(D),minDep=Math.max(now+ARR+ty.dwell*TF+.6,T.block||0);T.block=0;let late=D<minDep?Math.ceil(minDep-D):0;
+ if(Math.random()<P.dp*.35*evm('delay'))late+=CEV&&CEV.k==='storm'?2+Math.floor(Math.random()*7):1+Math.floor(Math.random()*3);
+ T.sched=D;T.delay=late;T.dep=D+late;const w=wear(ty.k);let why=null;if(Math.random()<Math.max(0,(w-55)/160))why='a train fault';else if(CEV&&CEV.k==='storm'&&Math.random()<.1)why='severe weather';
+ if(why){cancelTrain(T,ty,why);T.nx=null;return}if(late>0)announce(T,ty,late)};
+// upcoming services for the departures board
+function ttUpcoming(now,n,rows){const act=new Set();for(const T of TR){if(T.svc)act.add(T.svc);if(T.q2&&T.q2.svc)act.add(T.q2.svc)}const out=[],d0=dayN();
+ for(const s of ttList()){if(!TR.some(T=>opened(T)&&TNUM.get(T)===s.pl))continue;const ty=tyOf(s.k);if(!ty)continue;let D=d0*1440+s.dep;if(D<now)D+=1440;const key=s.pl+'@'+D;if(act.has(key)||done()[key])D+=1440;
+  if(tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))continue;out.push({pl:s.pl,ty,dest:s.to,sched:D,delay:0,dep:D,s:''})}
+ return out.sort((a,b)=>a.dep-b.dep).slice(0,n)}
+// ---------- timetable dialog ----------
+function openTTBox(){ttFillAdd();ttRender();$('ttbox').hidden=false;$('ttbX').focus()}
+function ttFillAdd(){const own=fleet(),here=cityName(S.city),cs=THEMES.map(t=>t.name).filter(c=>c!==here);
+ $('taTy').innerHTML=own.map(t=>'<option value="'+t.k+'">'+t.name.replace(/</g,'')+'</option>').join('');
+ $('taPl').innerHTML=TR.filter(opened).map(T=>'<option>'+TNUM.get(T)+'</option>').join('');
+ $('taFr').innerHTML=cs.map(c=>'<option>'+c+'</option>').join('');$('taTo').innerHTML=cs.map(c=>'<option>'+c+'</option>').join('');$('taTo').selectedIndex=Math.min(2,cs.length-1)}
+function ttRender(){const t=TT(),l=ttList();for(const b of document.querySelectorAll('#ttMode button'))b.setAttribute('aria-pressed',b.dataset.v===t.mode);
+ $('ttbN').textContent=l.length+' services a day'+(t.mode==='auto'?' · built from your upgrades':' · your own timetable');
+ $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';const off=tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]);return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'</td><td>'+s.from+' → '+s.to+'</td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
+function ttCustom(){const t=TT();if(t.mode!=='custom'){t.list=ttList().map(s=>({...s}));t.mode='custom'}return t.list}
+$('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const l=ttCustom();l.splice(+b.dataset.i,1);sfx('click');ttRender();sig=''});
+$('taAdd').addEventListener('click',()=>{const k=$('taTy').value,dep=toM($('taDep').value||'06:00'),pl=$('taPl').value,fr=$('taFr').value,to=$('taTo').value;if(!k||!pl)return;if(fr===to){toast('Origin and destination must differ');return}
+ const l=ttCustom();const ty=tyOf(k);if(l.some(s=>s.pl===pl&&Math.abs(((s.dep-dep+720)%1440+1440)%1440-720)<Math.ceil(ARR+ty.dwell*TF+OUTT))){toast('Platform '+pl+' is busy then. Pick another time or platform.');return}
+ const nums=l.filter(s=>s.k===k).map(s=>+s.no),no=String(nums.length?Math.max(...nums)+2:(TNB[k]||11001)).padStart(5,'0');l.push({no,k,dep,pl,from:fr,to});l.sort((a,b)=>a.dep-b.dep);sfx('buy');toast('Train '+no+' added at '+clk(dep));ttRender();sig=''});
+for(const b of document.querySelectorAll('#ttMode button'))b.addEventListener('click',()=>{const t=TT();if(b.dataset.v==='auto'){t.mode='auto';ttSig=''}else ttCustom();sfx('click');ttRender();sig=''});
+const closeTTB=()=>{$('ttbox').hidden=true;save()};$('ttbX').addEventListener('click',closeTTB);
+// ---------- live running map ----------
+const GEO={Mysuru:[12.3,76.64],Goa:[15.27,73.96],Shimla:[31.1,77.17],Jaisalmer:[26.92,70.9],Shillong:[25.57,91.88],Mumbai:[18.94,72.84],Amritsar:[31.63,74.87],Munnar:[10.09,77.06],Leh:[34.15,77.58],Bengaluru:[12.97,77.59]};
+const SPD={commuter:55,local:50,express:65,intercity:75,bullet:95,sleeper:90,double:75,maglev:110,heritage:25,royal:60};
+const INDIA=[[68.2,23.7],[70,20.8],[72.6,21],[72.9,19],[73.5,16],[74.8,12.8],[76.3,9.5],[77.5,8.1],[78.2,8.9],[79.9,10.3],[80.3,13],[80.1,15.5],[82.3,16.6],[84.8,19.3],[86.9,21.2],[88.2,21.6],[89,22],[88.9,24.3],[89.8,25.9],[92,24.9],[92.4,23.5],[93.4,24],[94.2,25.5],[95.2,26.6],[96.1,27.3],[97.3,28.2],[95.9,29.4],[94,28],[92.5,27.8],[91.6,27],[89.8,26.7],[88.1,27.9],[88,26.4],[86,27.4],[84.1,27.5],[81,28.9],[80.1,30.6],[78.9,31.3],[78.7,32.6],[80,35.5],[77.8,35.5],[76,36],[74.5,35],[73.8,34.4],[74.3,33],[75,32.5],[74.6,31],[73.9,30],[73.3,29],[71,27.9],[70,26.5],[69.5,25]];
+const PX=([lat,lon])=>[(lon-67.5)/30.5*300+10,(37-lat)/30*330+8];
+const kmBetween=(a,b)=>{const R=6371,r=Math.PI/180,[la1,lo1]=GEO[a]||[0,0],[la2,lo2]=GEO[b]||[0,0],x=Math.sin((la2-la1)*r/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin((lo2-lo1)*r/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(x))*1.25)};
+function running(){const now=NOW(),here=cityName(S.city),out=[],d0=dayN();
+ for(const s of ttList()){const ty=tyOf(s.k);if(!ty||tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))continue;const sp=SPD[s.k]||60;
+  for(const dd of [-1,0,1]){const D=(d0+dd)*1440+s.dep,T=TR.find(T=>T.svc===s.pl+'@'+D),late=T?T.delay||0:0,arr=D-ty.dwell*TF+late,dk=kmBetween(s.from,here),tin=dk/sp*60;
+   if(now>=arr-tin&&now<arr){const f=(now-(arr-tin))/tin;out.push({s,ty,dir:'in',city:s.from,f,km:Math.round(dk*(1-f)),eta:arr,late})}
+   const dep=D+late,dk2=kmBetween(here,s.to),tout=dk2/sp*60;if(now>=dep&&now<dep+tout){const f=(now-dep)/tout;out.push({s,ty,dir:'out',city:s.to,f,km:Math.round(dk2*f),eta:dep+tout,late})}}}
+ return out.sort((a,b)=>a.eta-b.eta)}
+function netRender(){const here=cityName(S.city),H=PX(GEO[here]||[20,78]),run=running();
+ let g='<path d="M'+INDIA.map(p=>PX([p[1],p[0]]).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z" fill="#e8f1e4" stroke="#b5c9ad" stroke-width="1.5"/>';
+ for(const c in GEO){if(c===here)continue;const P=PX(GEO[c]);g+='<path d="M'+H[0]+' '+H[1]+'L'+P[0]+' '+P[1]+'" stroke="#8d6e63" stroke-width="2.2" stroke-dasharray="1 0" opacity=".55"/><path d="M'+H[0]+' '+H[1]+'L'+P[0]+' '+P[1]+'" stroke="#fff" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>'}
+ for(const c in GEO){const P=PX(GEO[c]),me=c===here;g+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="'+(me?7:4.5)+'" fill="'+(me?'#ff5a3c':'#13232b')+'" stroke="#fff" stroke-width="1.5"/><text x="'+(P[0]+7)+'" y="'+(P[1]+4)+'" font-size="'+(me?11:9.5)+'" font-weight="700" fill="#13232b">'+c+'</text>'}
+ let lab=0;for(const r of run.slice(0,24)){const A=PX(GEO[r.dir==='in'?r.city:here]),B=PX(GEO[r.dir==='in'?here:r.city]),x=A[0]+(B[0]-A[0])*r.f,y=A[1]+(B[1]-A[1])*r.f;g+='<g><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="'+r.ty.col+'" stroke="#13232b" stroke-width="1.2"/>'+(Math.hypot(x-H[0],y-H[1])>28&&lab++<8?'<text x="'+(x+6).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" font-size="7.5" fill="#13232b">'+r.s.no+'</text>':'')+'</g>'}
+ $('netSvg').innerHTML=g;
+ $('netList').innerHTML=run.length?run.slice(0,14).map(r=>'<li><i class="tdot" style="background:'+r.ty.col+'"></i><b>'+r.s.no+' '+r.ty.name+'</b><span>'+(r.dir==='in'?'From '+r.city+' · '+fmt(r.km)+' km away · arrives '+clk(r.eta):'To '+r.city+' · '+fmt(r.km)+' km covered · reaches '+clk(r.eta))+(r.late?' · <em>'+r.late+' min late</em>':' · on time')+'</span></li>').join(''):'<li>No trains running right now.</li>'}
+let netIv=0;function openNet(){netRender();$('netbox').hidden=false;$('netX').focus();clearInterval(netIv);netIv=setInterval(()=>{if($('netbox').hidden){clearInterval(netIv);return}netRender()},1000)}
+$('netX').addEventListener('click',()=>{$('netbox').hidden=true});
+// ---------- signal box ----------
+function sigTick(){for(const T of TR){if(T.st!=='away')T.sigHold=0;if(T.st!=='stop')T.platHold=0;
+ if(T.st==='away'&&T.nx&&T.sigHold){const need=NOW()+ARR+T.nx.dwell*TF+1;if(T.dep<need){T.dep=need;T.delay=Math.max(0,Math.ceil(T.dep-T.sched))}}
+ if(T.st==='stop'&&T.platHold&&T.dep<NOW()+1){T.dep=NOW()+1;T.delay=Math.max(0,Math.ceil(T.dep-T.sched))}}}
+function aspect(T){if(T.sigHold)return ['red','Held at signal'];if(T.st==='away'&&T.nx&&T.dep-T.nx.dwell*TF-ARR-NOW()<6)return ['yellow','Route set, train approaching'];if(T.st==='away')return ['green','Line clear'];if(T.st==='in')return ['yellow','Train entering'];return ['red','Platform occupied']}
+function sigRender(){const rows=TR.filter(opened).map(T=>{const p=TNUM.get(T),[c,a]=aspect(T),ty=T.st==='away'?T.nx:T.ty,no=ty?trainNo(ty,T.sched):'';let info=ty?no+' '+ty.name+' · '+(T.st==='away'?'due '+clk(T.dep):T.st==='in'?'arriving':T.st==='stop'?'boarding, departs '+clk(T.dep):'departing')+(T.delay?' (+'+T.delay+')':''):'No train scheduled';
+  let btn='';if(T.st==='away'&&T.nx&&!T.nx.special){btn+='<button type="button" data-a="sig" data-p="'+p+'">'+(T.sigHold?'Clear signal':'Hold at signal')+'</button>';const others=TR.filter(U=>U!==T&&opened(U)&&U.st==='away');if(others.length)btn+='<select data-a="mv" data-p="'+p+'" aria-label="Move to platform"><option value="">Move to…</option>'+others.map(U=>'<option value="'+TNUM.get(U)+'">Platform '+TNUM.get(U)+'</option>').join('')+'</select>'}
+  if(T.st==='stop'){btn+='<button type="button" data-a="ph" data-p="'+p+'">'+(T.platHold?'Release':'Hold at platform')+'</button><button type="button" data-a="go" data-p="'+p+'"'+(NOW()<(T.arrAt||0)+1.5?' disabled':'')+'>Send now</button>'}
+  return '<div class="sigrow"><span class="asp '+c+'" title="'+a+'"></span><div><b>Platform '+p+'</b><small>'+info+'<br>'+a+'</small></div><div class="sbtns">'+btn+'</div></div>'}).join('');
+ if($('sigRows').dataset.h!==rows){$('sigRows').dataset.h=rows;$('sigRows').innerHTML=rows}}
+const TP=p=>TR.find(T=>TNUM.get(T)===String(p));
+$('sigRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=TP(b.dataset.p);if(!T)return;sfx('click');
+ if(b.dataset.a==='sig'){T.sigHold=T.sigHold?0:1;toast('Platform '+b.dataset.p+' signal '+(T.sigHold?'set to danger':'cleared'))}
+ else if(b.dataset.a==='ph'){T.platHold=T.platHold?0:1}
+ else if(b.dataset.a==='go'&&T.st==='stop'){T.dep=NOW()+.6;T.delay=Math.max(0,Math.ceil(T.dep-T.sched));toast('Right away! Train '+trainNo(T.ty,T.sched)+' is leaving')}sigRender()});
+$('sigRows').addEventListener('change',e=>{const s=e.target.closest('select');if(!s||!s.value)return;const A=TP(s.dataset.p),B=TP(s.value);if(!A||!B||!A.nx||A.st!=='away'||B.st!=='away')return;
+ if(B.nx)swapPlat(A,B,'ops');else{const K=['nx','seq','dest','sched','delay','dep','svc'];for(const k of K)B[k]=A[k];B.chgFrom=TNUM.get(A);A.nx=null;A.svc=null;A.idleTill=simT+3;const md0=NOW()+ARR+B.nx.dwell*TF+.6;if(B.dep<md0){const x=Math.ceil(md0-B.dep);B.delay+=x;B.dep+=x}announceChange(B,TNUM.get(A),'ops');if(A.isl!==B.isl)xferRiders(A.isl,B.isl,5);S.pchg=(S.pchg||0)+1}
+ sfx('buy');sigRender()});
+let sigIv=0;function openSig(){$('sigRows').dataset.h='';sigRender();$('sigbox').hidden=false;$('sigX').focus();clearInterval(sigIv);sigIv=setInterval(()=>{if($('sigbox').hidden){clearInterval(sigIv);return}sigRender()},500)}
+$('sigX').addEventListener('click',()=>{$('sigbox').hidden=true});
+for(const [b,f] of [['bTTb',openTTBox],['bNet',openNet],['bSig',openSig]])$(b).addEventListener('click',()=>{sfx('click');f()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['ttbox','netbox','sigbox'])if(!$(id).hidden){$(id).hidden=true;if(id==='ttbox')save();e.stopImmediatePropagation();return}},true);
+for(const id of ['ttbox','netbox','sigbox'])$(id).addEventListener('click',e=>{if(e.target.id===id){$(id).hidden=true;if(id==='ttbox')save()}});
