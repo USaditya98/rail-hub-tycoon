@@ -1,0 +1,29 @@
+// ---------- operations: service hours, frequency, trains per day, passenger limit, shop hours ----------
+// Times are minutes of the day; equal start and end means open 24 hours.
+const OPS=()=>S.ops||(S.ops={a:0,b:0,f:1,day:0,pax:340,sa:0,sb:0});
+const hod=()=>((NOW()%1440)+1440)%1440;
+const inWin=(m,a,b)=>a===b||(a<b?m>=a&&m<b:m>=a||m<b);
+const svcOpen=()=>inWin(hod(),OPS().a,OPS().b);
+const shopOpen=()=>inWin(hod(),OPS().sa,OPS().sb);
+const dayN=()=>Math.floor(NOW()/1440);
+const trToday=()=>OPS().dn===dayN()?OPS().dc||0:0;
+const dayFull=()=>OPS().day>0&&trToday()>=OPS().day;
+const canRun=()=>svcOpen()&&!dayFull();
+function countRun(){const o=OPS(),d=dayN();if(o.dn!==d){o.dn=d;o.dc=0}o.dc++}
+const paxMax=()=>OPS().pax||340;
+const freqM=()=>OPS().f||1;
+const hm=m=>(m=Math.floor(m),String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+const toM=v=>{const [h,m]=(v||'0:0').split(':').map(Number);return (h*60+(m||0))%1440};
+let opsWas=null;
+function opsTickUi(){if(!booted)return;const run=canRun(),sh=shopOpen(),k=run+'|'+sh;if(opsWas!=null&&k!==opsWas){const [r0,s0]=opsWas.split('|');
+  if(String(run)!==r0)toast(run?'Station open · first train is on its way':dayFull()?'Daily train limit reached · no more trains today':'Service closed · trains return at '+hm(OPS().a));
+  else if(String(sh)!==s0)toast(sh?'Shops are now open':'Shops closed · they open again at '+hm(OPS().sa))}opsWas=k;
+ if(!$('settings').hidden)opsNow()}
+function opsNow(){$('oNow').textContent='Today: '+trToday()+(OPS().day?' of '+OPS().day:'')+(trToday()===1&&!OPS().day?' train · ':' trains · ')+riders.length+' people in station · trains '+(canRun()?'running':'stopped')+' · shops '+(shopOpen()?'open':'closed')}
+function opsFill(){const o=OPS();$('oSvcA').value=hm(o.a);$('oSvcB').value=hm(o.b);$('oShopA').value=hm(o.sa);$('oShopB').value=hm(o.sb);$('oDay').value=o.day;$('oPax').value=o.pax;$('oPaxV').textContent=o.pax;
+ for(const b of document.querySelectorAll('#oFreq button'))b.setAttribute('aria-pressed',+b.dataset.v===o.f);opsNow()}
+for(const [id,k] of [['oSvcA','a'],['oSvcB','b'],['oShopA','sa'],['oShopB','sb']])$(id).addEventListener('change',e=>{OPS()[k]=toM(e.target.value);opsNow()});
+$('oDay').addEventListener('change',e=>{OPS().day=+e.target.value;opsNow()});
+$('oPax').addEventListener('input',e=>{OPS().pax=+e.target.value;$('oPaxV').textContent=e.target.value});
+for(const b of document.querySelectorAll('#oFreq button'))b.addEventListener('click',()=>{OPS().f=+b.dataset.v;opsFill()});
+$('oReal').addEventListener('click',()=>{Object.assign(OPS(),{a:300,b:30,sa:360,sb:1320});opsFill();toast('Real-world hours: trains 05:00 to 00:30, shops 06:00 to 22:00')});

@@ -254,3 +254,5 @@ body.desk #topbar #pCrate.ready{background:#ff7a59;color:#fff}
 body.desk #topbar #pCombo{background:#1f4d3c;color:#9ff0c6}
 @media(max-width:1500px){body.desk #topbar #prog .xpw small{display:none}}
 .rwd[hidden]{display:none}
+.srow .tm{display:flex;align-items:center;gap:6px;font-size:13px}
+.srow input[type=time],.srow select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid #c9d6da;border-radius:8px;background:#fff;color:#163a44}

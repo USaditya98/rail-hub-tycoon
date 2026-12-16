@@ -25,6 +25,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 | `js/input.js` | Pointer, wheel, tap handling, HUD, `timetable()` |
 | `js/board.js` | Departures board views (Departures, Log, Today), announcements, platform changes, save/offline |
 | `js/progress.js` | Progression hooks: station level/XP (`gainXP`, `lvM`, kept on relocate), on-time combo (`depDone`, `comboM`), daily login streak (`dailyCheck`), free crate every 30 min (`openCrate`), reward popup queue (`rewardQ`, `showReward`) |
+| `js/ops.js` | Operations settings in `S.ops`: train service hours (`svcOpen`, `canRun`), frequency (`freqM` in `interval`), trains-per-day cap (`countRun`, `dayFull`), passenger limit (`paxMax`), shop hours (`shopOpen`, closed shops drawn in `drawRoom`) |
 | `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, settings window (`#settings`, `S.set`), frame loop and start-up |
 
 ## Rules of the game clock

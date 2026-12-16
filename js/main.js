@@ -58,7 +58,7 @@ function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[[
  const g=$('glance');g.replaceChildren();const h=document.createElement('h3');h.textContent='Station at a glance';g.appendChild(h);for(const [a,b] of rows){const s1=document.createElement('span');s1.textContent=a;const b1=document.createElement('b');b1.textContent=b;if(a==='Profit'&&v<0)b1.style.color='#ff8a65';g.append(s1,b1)}}
 // ---------- settings ----------
 function applyScale(){const v=SET().scale||1;for(const id of ['panel','side'])$(id).style.zoom=v===1?'':v;document.querySelector('.hud').style.zoom=v===1?'':v;for(const b of document.querySelectorAll('#sScale button'))b.setAttribute('aria-pressed',+b.dataset.v===v)}
-function openSettings(){const t=SET();$('sMus').checked=S.mus!==0;$('sSfx').checked=S.sfx!==0;$('sMusV').value=t.musV??80;$('sSfxV').value=t.sfxV??80;$('sVoice').checked=S.voice!==0;$('sWx').checked=t.wx!==0;$('sNight').checked=t.night!==0;$('sTips').checked=t.tips!==0;$('sCode').value='';$('sMsg').textContent='';applyScale();$('settings').hidden=false;$('setX').focus()}
+function openSettings(){const t=SET();$('sMus').checked=S.mus!==0;$('sSfx').checked=S.sfx!==0;$('sMusV').value=t.musV??80;$('sSfxV').value=t.sfxV??80;$('sVoice').checked=S.voice!==0;$('sWx').checked=t.wx!==0;$('sNight').checked=t.night!==0;$('sTips').checked=t.tips!==0;$('sCode').value='';opsFill();$('sMsg').textContent='';applyScale();$('settings').hidden=false;$('setX').focus()}
 const closeSettings=()=>{$('settings').hidden=true;save()};
 $('bSet').addEventListener('click',()=>{audioInit();sfx('click');openSettings()});$('setX').addEventListener('click',closeSettings);
 $('settings').addEventListener('click',e=>{if(e.target.id==='settings')closeSettings()});
@@ -74,7 +74,7 @@ let rstArm=0;$('sReset').addEventListener('click',()=>{if(!rstArm){rstArm=1;$('s
 $('sKeys').addEventListener('click',()=>{closeSettings();showModal('Keyboard shortcuts',HELP,null,'Close')});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden){closeSettings();e.stopImmediatePropagation();return}if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key.toLowerCase()==='o'&&$('settings').hidden&&$('modal').hidden)openSettings()},true);
 let last=performance.now(),uiT=0,svT=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();renderProg();if(DESK){railDots();railSync()}if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();renderProg();opsTickUi();if(DESK){railDots();railSync()}if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
 setSnd('mus',S.mus!==0);setSnd('sfx',S.sfx!==0);setVoice(S.voice!==0);applyScale();applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;if(S.crateAt==null)S.crateAt=Date.now()+120e3;dailyCheck();renderProg();resize();renderHud();renderPanel();requestAnimationFrame(frame);
 setTimeout(()=>toast(DESK?'Scroll to zoom · drag or WASD to pan · press ? for shortcuts':'Drag to move around · pinch or +/− to zoom'),1200);
 if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});

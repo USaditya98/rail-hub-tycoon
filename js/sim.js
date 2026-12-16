@@ -1,6 +1,6 @@
 function update(dt){
  simT+=dt;spawnT-=dt;
- if(spawnT<=0){let pre=0;for(const r of riders)if(r.st==='pre'||r.st==='kio')pre++;if(deskQ.length<QN()&&pre<70+QN()&&riders.length<340){if(quick>0&&simT<1){while(quick>0){mkQueued();quick--}}if(Math.random()<Math.max(0,(45-(S.rating??70))/90))S.lost=(S.lost||0)+1;else mk(false);spawnT+=spawnI(S.lv.flow)/(ev('tour')?3:1)/period(NOW()).dm/evm('riders')/demandM()}else spawnT=.25}
+ if(spawnT<=0){let pre=0;for(const r of riders)if(r.st==='pre'||r.st==='kio')pre++;if(deskQ.length<QN()&&pre<70+QN()&&riders.length<paxMax()){if(quick>0&&simT<1){while(quick>0){mkQueued();quick--}}if(Math.random()<Math.max(0,(45-(S.rating??70))/90))S.lost=(S.lost||0)+1;else mk(false);spawnT+=spawnI(S.lv.flow)/(ev('tour')?3:1)/period(NOW()).dm/evm('riders')/demandM()}else spawnT=.25}
  vipT-=dt;if(vipT<=0){vipT=55+Math.random()*50;if(deskQ.length<QN())mk(true)}
  bagT-=dt;if(bagT<=0){bagT=45+Math.random()*45;let p=null;for(let k=0;k<60&&!p;k++){const c=Math.floor(Math.random()*GW),rr2=8+Math.floor(Math.random()*(GH-9));if(!grid[rr2*GW+c]){const q=ctr(c,rr2);if(Math.abs(q[0]-LAY.q.x)>16||LAY.q.dx)p=q}}if(p)bag={x:p[0],y:p[1],end:simT+20}}
  if(bag&&simT>bag.end)bag=null;
@@ -9,10 +9,10 @@ function update(dt){
  for(const r of riders){
   r.mv=0;r.age+=dt;
   switch(r.st){
-  case 'pre':{if(follow(r,dt)){if(r.kio&&!r.kd){r.st='kio';r.t=0}else if(r.type==='season'||r.etk){book(r);const open=ROOMS.filter(o=>S.rooms[o.k]);if(open.length&&Math.random()<RTYPES.season.shop){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,...appr());r.st='go'}}else if(deskQ.length<QN()){deskQ.push(r);const q=qpos(deskQ.length-1);r.path=route(r.x,r.y,q[0],q[1]);r.st='q'}}break}
+  case 'pre':{if(follow(r,dt)){if(r.kio&&!r.kd){r.st='kio';r.t=0}else if(r.type==='season'||r.etk){book(r);const open=ROOMS.filter(o=>S.rooms[o.k]&&shopOpen());if(open.length&&Math.random()<RTYPES.season.shop){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,...appr());r.st='go'}}else if(deskQ.length<QN()){deskQ.push(r);const q=qpos(deskQ.length-1);r.path=route(r.x,r.y,q[0],q[1]);r.st='q'}}break}
   case 'kio':{r.t+=dt;if(r.t>1.2){const o=r.kio;r.kd=1;if(S.rooms[o.k]){earn(roomV(o,S.rooms[o.k])*tempM()*(ev('spree')?3:1)*evm('kiosk')*(SEA?SEA.shop:1)*RTM()*(r.type==='tourist'?1.5:1),r.x,r.y-14,'#8ff0c8');sfx('shop',140);S.visits++}r.path=toDoor(r.x,r.ex);r.st='pre'}break}
   case 'q':{if(follow(r,dt)){const i=deskQ.indexOf(r),[qx,qy]=qpos(i),at=move(r,qx,qy,dt);if(i===0&&at){const n=windows();for(let w=0;w<n;w++)if(!winBusy[w]){winBusy[w]=r;deskQ.shift();r.st='buy';r.w=w;r.t=0;r.path=[[winX(w),spotY()]];break}}}break}
-  case 'buy':{if(follow(r,dt)){r.t+=dt;if(r.t>=F.desk(S.lv.desk)/stf('master',.1)){winBusy[r.w]=null;earn(ticket()*(RTYPES[r.type||'commuter'].pay),r.x,r.y-12);sfx('coin',110);S.served++;gainXP(1);book(r);dirt(.05);const open=ROOMS.filter(o=>S.rooms[o.k]);
+  case 'buy':{if(follow(r,dt)){r.t+=dt;if(r.t>=F.desk(S.lv.desk)/stf('master',.1)){winBusy[r.w]=null;earn(ticket()*(RTYPES[r.type||'commuter'].pay),r.x,r.y-12);sfx('coin',110);S.served++;gainXP(1);book(r);dirt(.05);const open=ROOMS.filter(o=>S.rooms[o.k]&&shopOpen());
    if(open.length&&Math.random()<RTYPES[r.type||'commuter'].shop){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}
    else{r.path=route(r.x,r.y,...appr());r.st='go'}}}break}
   case 'shop':{if(follow(r,dt)){r.st='in';r.t=0}break}
@@ -27,7 +27,7 @@ function update(dt){
   case 'xfer':{if(follow(r,dt)){const to=r.to;r.isl=to;r.x=pick(LAY.e)+Math.random()*12-6;r.y=to===2?-98:92;r.st='up';r.path=[[r.x,to===2?-64:122]]}break}
   case 'board':{if(follow(r,dt)){r.dead=1;r.tr.boarded++;if(r.fc)r.tr.bfc++}break}
   case 'al1':{if(follow(r,dt)){const e=pick(LAY.e),g=Math.floor(Math.random()*gates()),gx=gateX(g);r.x=e+Math.random()*10-5;r.y=216;r.st='al2';r.path=[[r.x,244],[gx,250],[gx,266]]}break}
-  case 'al2':{if(follow(r,dt)){const open=ROOMS.filter(o=>S.rooms[o.k]);if(open.length&&Math.random()<.35){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,LAY.ent,684);r.st='leave'}}break}
+  case 'al2':{if(follow(r,dt)){const open=ROOMS.filter(o=>S.rooms[o.k]&&shopOpen());if(open.length&&Math.random()<.35){const o=pick(open);r.room=o;r.path=route(r.x,r.y,o.out[0],o.out[1]).concat([o.door,inside(o)]);r.st='shop'}else{r.path=route(r.x,r.y,LAY.ent,684);r.st='leave'}}break}
   case 'leave':{if(follow(r,dt)){if(r.y<700){r.path=[[LAY.ent+Math.random()*20-10,700],[cl(LAY.ent+Math.random()*200-100,20,380),845]]}else r.dead=1}break}
   }
  }

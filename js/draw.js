@@ -100,7 +100,7 @@ const FURN={
 };
 function drawRoom(o){const lv=S.rooms[o.k],cx=o.x+o.w/2,cy=o.y+o.h/2;
  if(lv){box(o.x+2,o.y+3,o.w,o.h,6,'rgba(0,0,0,.08)');box(o.x,o.y,o.w,o.h,6,o.floor,TH.wall,3);ctx.fillStyle=o.floor;const [dx,dy]=o.door;if(o.side==='b'||o.side==='t')ctx.fillRect(dx-11,dy-3,22,6);else ctx.fillRect(dx-3,dy-11,6,22);
-  ctx.save();ctx.translate(o.x,o.y);ctx.scale(o.w/126,o.h/o.nh);FURN[o.k]({x:0,y:0,w:126,h:o.nh});ctx.restore();txt(o.name,o.x+8,o.y+14,10,TH.wall);box(o.x+o.w-34,o.y+5,28,13,6.5,TH.wall);txt('Lv '+lv,o.x+o.w-20,o.y+14.5,8.5,'#fff','center')}
+  ctx.save();ctx.translate(o.x,o.y);ctx.scale(o.w/126,o.h/o.nh);FURN[o.k]({x:0,y:0,w:126,h:o.nh});ctx.restore();txt(o.name,o.x+8,o.y+14,10,TH.wall);box(o.x+o.w-34,o.y+5,28,13,6.5,TH.wall);txt('Lv '+lv,o.x+o.w-20,o.y+14.5,8.5,'#fff','center');if(!shopOpen()){box(o.x,o.y,o.w,o.h,6,'rgba(20,35,45,.5)');txt('Closed',cx,cy-2,13,'#fff','center');txt('Opens '+hm(OPS().sa),cx,cy+13,9,'#dfe9ec','center')}}
  else{box(o.x,o.y,o.w,o.h,6,'rgba(255,255,255,.5)','#c3cfd2',2);txt(o.name,o.x+8,o.y+14,10,'#97aab0');lock(cx,cy-(o.h<100?8:14));const can=S.coins>=o.unlock,pw=78,py=cy+(o.h<100?6:10);
   box(cx-pw/2,py,pw,22,7,can?'#2f80ed':'#9fb2c2');if(can){box(cx-pw/2,py+19,pw,3,1.5,'#1d5fbf')}coin(cx-pw/2+13,py+11,6);txt(fmt(o.unlock),cx+7,py+15.5,12.5,'#fff','center',700)}}
 
