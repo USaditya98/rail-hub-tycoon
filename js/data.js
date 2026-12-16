@@ -2,16 +2,16 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
 const W0=400,KEY='railhub-idle-v1',YMIN=-210,YMAX=850,FH=YMAX-YMIN;
 const THEMES=[
- {name:'Ashford',tag:'Garden town',ground:'#a8d5a2',sky:'#9fd6ea',b1:'#7fbdd4',b2:'#8cc6da',wall:'#1f6f78',wallLt:'#47b3bc',floor:'#f7eedb',floor2:'#efe1c4',fs:'tile',plat:'#e2e6eb',plaza:'#ebe5d8',plaza2:'#e0d8c7',bal:'#9097a1',slp:'#7b6a58',deco:'round'},
- {name:'Brightwater',tag:'Seaside',ground:'#f1dfb0',sky:'#8fd8f0',b1:'#5fb8d6',b2:'#78c8e0',wall:'#1d4e89',wallLt:'#3f86d4',floor:'#f4f9fb',floor2:'#d9edf4',fs:'check',plat:'#e6eef2',plaza:'#f6ead0',plaza2:'#ead9b4',bal:'#a99f8e',slp:'#8a6f55',deco:'palm',water:1},
- {name:'Frostholm',tag:'Snowy mountains',ground:'#eef4f8',sky:'#c9dceb',b1:'#9fb8cc',b2:'#b3c8d8',wall:'#2c3e66',wallLt:'#5674b0',floor:'#e9d4b3',floor2:'#d9bd94',fs:'plank',plat:'#dfe6ed',plaza:'#f4f7fa',plaza2:'#e1e8ef',bal:'#8d96a3',slp:'#6b5a4a',deco:'pine',wx:'snow'},
- {name:'Sunreach',tag:'Desert oasis',ground:'#f0c98a',sky:'#ffd8a0',b1:'#e0a868',b2:'#eab97c',wall:'#b4532a',wallLt:'#e07a4a',floor:'#f8e7c8',floor2:'#e6c896',fs:'diamond',plat:'#efe1c8',plaza:'#f3d9aa',plaza2:'#e6c48b',bal:'#b59a78',slp:'#8a6a48',deco:'cactus'},
- {name:'Sakura Vale',tag:'Blossom valley',ground:'#b9dcae',sky:'#ffe0ec',b1:'#e8b3c8',b2:'#f0c4d4',wall:'#8e2b3a',wallLt:'#c94a5e',floor:'#eef0d8',floor2:'#cfd4a8',fs:'tatami',plat:'#ebe4e6',plaza:'#efe6e0',plaza2:'#e0d2c8',bal:'#958c94',slp:'#6b4a3a',deco:'blossom',wx:'petals'},
- {name:'Neon Harbor',tag:'City of lights',ground:'#25283d',sky:'#14162a',b1:'#2b2f55',b2:'#363b6b',wall:'#7b2ff7',wallLt:'#b26bff',floor:'#2e3148',floor2:'#41466a',fs:'grid',plat:'#3a3d55',plaza:'#2b2e45',plaza2:'#363a55',bal:'#4a4d63',slp:'#2f3142',deco:'neon',wx:'rain',night:.38},
- {name:'Maple Ridge',tag:'Autumn hills',ground:'#c9b26a',sky:'#f6d9b0',b1:'#d39a6a',b2:'#e0ad80',wall:'#7a3b1d',wallLt:'#b2602f',floor:'#f6e6cf',floor2:'#e9cfa9',fs:'check',plat:'#e6e0d8',plaza:'#ece0cc',plaza2:'#dccbb0',bal:'#9a9086',slp:'#6b4f3a',deco:'autumn',wx:'leaves'},
- {name:'Verdant Falls',tag:'Rainforest',ground:'#4f9a5a',sky:'#a6d4c0',b1:'#6aa88f',b2:'#7fb8a0',wall:'#2f5d3a',wallLt:'#4f8f5e',floor:'#e4e2d6',floor2:'#c4c0a8',fs:'stone',plat:'#d9ddd6',plaza:'#d8d6c8',plaza2:'#c4c1b0',bal:'#7d8579',slp:'#5a4a3a',deco:'jungle',wx:'rain'},
- {name:'Aurora Peak',tag:'Arctic night',ground:'#dfe8f2',sky:'#0e1a3a',b1:'#1c2b55',b2:'#24366a',wall:'#1b3a5c',wallLt:'#3d6ea3',floor:'#e8eef5',floor2:'#d0dbe8',fs:'marble',plat:'#d6dee8',plaza:'#eef3f8',plaza2:'#d9e2ec',bal:'#7d8796',slp:'#55606e',deco:'pine',wx:'snow',night:.24,aurora:1},
- {name:'Solara',tag:'City of tomorrow',ground:'#d7eef0',sky:'#bfe9f5',b1:'#9cd6e8',b2:'#b4e2f0',wall:'#0f8b9c',wallLt:'#2ec4d6',floor:'#fbfdfe',floor2:'#cfe6ee',fs:'hex',plat:'#eef4f7',plaza:'#f2f8fa',plaza2:'#dcebf0',bal:'#a3adb7',slp:'#8a96a3',deco:'holo'}
+ {name:'Mysuru',tag:'Garden city',ground:'#a8d5a2',sky:'#9fd6ea',b1:'#7fbdd4',b2:'#8cc6da',wall:'#1f6f78',wallLt:'#47b3bc',floor:'#f7eedb',floor2:'#efe1c4',fs:'tile',plat:'#e2e6eb',plaza:'#ebe5d8',plaza2:'#e0d8c7',bal:'#9097a1',slp:'#7b6a58',deco:'round'},
+ {name:'Goa',tag:'Seaside',ground:'#f1dfb0',sky:'#8fd8f0',b1:'#5fb8d6',b2:'#78c8e0',wall:'#1d4e89',wallLt:'#3f86d4',floor:'#f4f9fb',floor2:'#d9edf4',fs:'check',plat:'#e6eef2',plaza:'#f6ead0',plaza2:'#ead9b4',bal:'#a99f8e',slp:'#8a6f55',deco:'palm',water:1},
+ {name:'Shimla',tag:'Snowy mountains',ground:'#eef4f8',sky:'#c9dceb',b1:'#9fb8cc',b2:'#b3c8d8',wall:'#2c3e66',wallLt:'#5674b0',floor:'#e9d4b3',floor2:'#d9bd94',fs:'plank',plat:'#dfe6ed',plaza:'#f4f7fa',plaza2:'#e1e8ef',bal:'#8d96a3',slp:'#6b5a4a',deco:'pine',wx:'snow'},
+ {name:'Jaisalmer',tag:'Desert fort',ground:'#f0c98a',sky:'#ffd8a0',b1:'#e0a868',b2:'#eab97c',wall:'#b4532a',wallLt:'#e07a4a',floor:'#f8e7c8',floor2:'#e6c896',fs:'diamond',plat:'#efe1c8',plaza:'#f3d9aa',plaza2:'#e6c48b',bal:'#b59a78',slp:'#8a6a48',deco:'cactus'},
+ {name:'Shillong',tag:'Blossom hills',ground:'#b9dcae',sky:'#ffe0ec',b1:'#e8b3c8',b2:'#f0c4d4',wall:'#8e2b3a',wallLt:'#c94a5e',floor:'#eef0d8',floor2:'#cfd4a8',fs:'tatami',plat:'#ebe4e6',plaza:'#efe6e0',plaza2:'#e0d2c8',bal:'#958c94',slp:'#6b4a3a',deco:'blossom',wx:'petals'},
+ {name:'Mumbai',tag:'City of lights',ground:'#25283d',sky:'#14162a',b1:'#2b2f55',b2:'#363b6b',wall:'#7b2ff7',wallLt:'#b26bff',floor:'#2e3148',floor2:'#41466a',fs:'grid',plat:'#3a3d55',plaza:'#2b2e45',plaza2:'#363a55',bal:'#4a4d63',slp:'#2f3142',deco:'neon',wx:'rain',night:.38},
+ {name:'Amritsar',tag:'Harvest fields',ground:'#c9b26a',sky:'#f6d9b0',b1:'#d39a6a',b2:'#e0ad80',wall:'#7a3b1d',wallLt:'#b2602f',floor:'#f6e6cf',floor2:'#e9cfa9',fs:'check',plat:'#e6e0d8',plaza:'#ece0cc',plaza2:'#dccbb0',bal:'#9a9086',slp:'#6b4f3a',deco:'autumn',wx:'leaves'},
+ {name:'Munnar',tag:'Rainforest hills',ground:'#4f9a5a',sky:'#a6d4c0',b1:'#6aa88f',b2:'#7fb8a0',wall:'#2f5d3a',wallLt:'#4f8f5e',floor:'#e4e2d6',floor2:'#c4c0a8',fs:'stone',plat:'#d9ddd6',plaza:'#d8d6c8',plaza2:'#c4c1b0',bal:'#7d8579',slp:'#5a4a3a',deco:'jungle',wx:'rain'},
+ {name:'Leh',tag:'Himalayan night',ground:'#dfe8f2',sky:'#0e1a3a',b1:'#1c2b55',b2:'#24366a',wall:'#1b3a5c',wallLt:'#3d6ea3',floor:'#e8eef5',floor2:'#d0dbe8',fs:'marble',plat:'#d6dee8',plaza:'#eef3f8',plaza2:'#d9e2ec',bal:'#7d8796',slp:'#55606e',deco:'pine',wx:'snow',night:.24,aurora:1},
+ {name:'Bengaluru',tag:'City of tomorrow',ground:'#d7eef0',sky:'#bfe9f5',b1:'#9cd6e8',b2:'#b4e2f0',wall:'#0f8b9c',wallLt:'#2ec4d6',floor:'#fbfdfe',floor2:'#cfe6ee',fs:'hex',plat:'#eef4f7',plaza:'#f2f8fa',plaza2:'#dcebf0',bal:'#a3adb7',slp:'#8a96a3',deco:'holo'}
 ];
 const ROMAN=['','','II','III','IV','V','VI','VII','VIII','IX','X'];
 const cityName=i=>THEMES[i%THEMES.length].name+(i>=THEMES.length?' '+(ROMAN[Math.floor(i/THEMES.length)+1]||Math.floor(i/THEMES.length)+1):'');
@@ -22,14 +22,14 @@ const SHIRTS=['#ff5a3c','#2f80ed','#ffb703','#8e5bd6','#16a085','#e84393','#3449
 const SKIN=['#f6cfa4','#e0ac69','#c68642','#8d5524','#ffdbac'];
 const MAG=['#ff5a3c','#2f80ed','#ffb703','#16a085','#e84393','#8e5bd6'];
 const ROOMS=[
- {k:'news',name:'Newsstand',nh:110,base:3,unlock:60,floor:'#e8f0fd'},
- {k:'lounge',name:'Lounge',nh:110,base:10,unlock:500,floor:'#f2e9fd'},
- {k:'cafe',name:'Cafe',nh:120,base:32,unlock:4000,floor:'#fff0e2'},
- {k:'mart',name:'Mini-market',nh:120,base:110,unlock:32000,floor:'#e5f6ea'},
- {k:'bakery',name:'Bakery',nh:80,base:380,unlock:150000,floor:'#fff6d6'},
- {k:'gift',name:'Gift shop',nh:80,base:1300,unlock:1.2e6,floor:'#ffe8f1'},
- {k:'books',name:'Bookshop',nh:84,base:4500,unlock:9e6,floor:'#f3ece2'},
- {k:'arcade',name:'Arcade',nh:84,base:16000,unlock:7e7,floor:'#ebe7ff'}
+ {k:'news',name:'Newspaper stall',nh:110,base:3,unlock:60,floor:'#e8f0fd'},
+ {k:'lounge',name:'AC lounge',nh:110,base:10,unlock:500,floor:'#f2e9fd'},
+ {k:'cafe',name:'Chai cafe',nh:120,base:32,unlock:4000,floor:'#fff0e2'},
+ {k:'mart',name:'Kirana store',nh:120,base:110,unlock:32000,floor:'#e5f6ea'},
+ {k:'bakery',name:'Sweet shop',nh:80,base:380,unlock:150000,floor:'#fff6d6'},
+ {k:'gift',name:'Handicrafts',nh:80,base:1300,unlock:1.2e6,floor:'#ffe8f1'},
+ {k:'books',name:'Book stall',nh:84,base:4500,unlock:9e6,floor:'#f3ece2'},
+ {k:'arcade',name:'Game zone',nh:84,base:16000,unlock:7e7,floor:'#ebe7ff'}
 ];
 // station floor plans, one per city: g gate centre, e escalators, d desk (f: d faces down, u faces up), q queue lane, ent entrance x, o obstacles, r rooms [x,y,w,h,door side]
 const LAYOUTS=[
@@ -89,22 +89,22 @@ function validate(){const out=[];for(let i=0;i<LAYOUTS.length;i++){LI=-1;applyLa
  ok([LAY.ent,684],qpos(LAY.q.n-1),'entrance>queue');ok([LAY.ent,684],qpos(0),'entrance>queue0')}
  LI=-1;return out}
 const TRAINS=[
- {k:'commuter',wait:1,dwell:5,name:'Commuter',seat:1,fare:1,cost:0,col:'#ff5a3c',door:'#e8492a',dk:'#c43a20',stripe:'#ffffff',win:'#cfeefc'},
- {k:'express',wait:0.85,dwell:4,name:'Express',seat:1.5,fare:2,cost:2000,col:'#2f80ed',door:'#2a72d6',dk:'#1d5fbf',stripe:'#ffffff',win:'#cfeefc'},
- {k:'intercity',cars:4,wait:1.2,dwell:6,name:'Intercity',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
- {k:'bullet',cars:4,wait:0.7,dwell:4,name:'Bullet',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
- {k:'sleeper',cars:5,wait:1.6,dwell:8,name:'Night sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
- {k:'double',cars:4,wait:1.3,dwell:7,name:'Double-decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
- {k:'maglev',cars:4,wait:0.6,dwell:3.5,name:'Maglev',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
- {k:'heritage',cars:4,wait:1.8,dwell:9,name:'Heritage steam',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
- {k:'royal',cars:5,wait:2,dwell:9,name:'Royal express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
+ {k:'commuter',wait:1,dwell:5,name:'Suburban Local',seat:1,fare:1,cost:0,col:'#ff5a3c',door:'#e8492a',dk:'#c43a20',stripe:'#ffffff',win:'#cfeefc'},
+ {k:'express',wait:0.85,dwell:4,name:'Mail Express',seat:1.5,fare:2,cost:2000,col:'#2f80ed',door:'#2a72d6',dk:'#1d5fbf',stripe:'#ffffff',win:'#cfeefc'},
+ {k:'intercity',cars:4,wait:1.2,dwell:6,name:'Intercity Express',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
+ {k:'bullet',cars:4,wait:0.7,dwell:4,name:'Shatabdi',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
+ {k:'sleeper',cars:5,wait:1.6,dwell:8,name:'Rajdhani Sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
+ {k:'double',cars:4,wait:1.3,dwell:7,name:'Double Decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
+ {k:'maglev',cars:4,wait:0.6,dwell:3.5,name:'Vande Bharat',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
+ {k:'heritage',cars:4,wait:1.8,dwell:9,name:'Heritage Toy Train',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
+ {k:'royal',cars:5,wait:2,dwell:9,name:'Maharaja Express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
 ];
-const LOCALT=['Garden Shuttle','Coastal Liner','Snow Express','Desert Runner','Blossom Rapid','Neon Night Line','Harvest Special','Canopy Railcar','Aurora Sleeper','Solar Hyperlink'];
-const KSIG=['Tea garden','Surf shop','Hot cocoa hut','Spice bazaar','Tea house','Karaoke booth','Cider stand','Plant nursery','Mitten shop','Robot repair'];
+const LOCALT=['Mysuru MEMU','Konkan Coastal','Shimla Mountain Rail','Desert Queen','Shillong Passenger','Mumbai Fast Local','Golden Temple Mail','Munnar Hill Express','Ladakh Night Mail','Namma Metro Link'];
+const KSIG=['Mysore pak stall','Coconut water','Kahwa stall','Camel milk tea','Momo stall','Vada pav stall','Lassi stand','Banana chips','Butter tea stall','Filter coffee'];
 const KIOSKS=[
- {k:'icecream',name:'Ice cream cart',kind:'ice',base:6,unlock:250,floor:'#ffe3ec',col:'#ff8fb1'},
- {k:'flowers',name:'Flower stall',kind:'flower',base:20,unlock:2500,floor:'#ffe9e3',col:'#ff5a3c'},
- {k:'foodtruck',name:'Food truck',kind:'truck',base:70,unlock:20000,floor:'#fff3d6',col:'#ffb703'},
+ {k:'icecream',name:'Kulfi cart',kind:'ice',base:6,unlock:250,floor:'#ffe3ec',col:'#ff8fb1'},
+ {k:'flowers',name:'Garland stall',kind:'flower',base:20,unlock:2500,floor:'#ffe9e3',col:'#ff5a3c'},
+ {k:'foodtruck',name:'Chaat cart',kind:'truck',base:70,unlock:20000,floor:'#fff3d6',col:'#ffb703'},
  {k:'local',name:'Local shop',kind:'local',base:240,unlock:120000,floor:'#eef',col:'#1f6f78'}
 ];
 const KX=[6,72,138,204,270,336];

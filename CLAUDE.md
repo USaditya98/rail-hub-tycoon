@@ -37,7 +37,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
 - Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save) are taken.
-- Test on **one map (Ashford, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
+- Test on **one map (Mysuru, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
 - Desktop-first (≥1100 px with a mouse): full-width map with icon rails; `#side` (board) and `#panel` (tabs) are slide-out drawers (`drawer()`, `openTab2()` in main.js). Phones keep the touch layout.
 - Commit as `USaditya98`, push to `main`, bump `sw.js` VERSION, then republish the artifact.
 

@@ -1,5 +1,5 @@
 // ---------- clock events ----------
-const FEST=['Ashford Flower Festival','Brightwater Regatta','Frostholm Winter Fair','Sunreach Lantern Night','Sakura Hanami Festival','Neon Harbor Light Show','Maple Ridge Harvest Fair','Verdant Falls Rain Festival','Aurora Peak Ice Festival','Solara Tech Expo'];
+const FEST=['Mysuru Dasara','Goa Carnival','Shimla Winter Carnival','Jaisalmer Desert Festival','Shillong Cherry Blossom Festival','Mumbai Ganesh Utsav','Amritsar Baisakhi','Munnar Onam Festival','Leh Hemis Festival','Bengaluru Tech Summit'];
 const STORM=[null,{n:'Sea fog',fx:'fog'},{n:'Snowstorm',fx:'snow'},{n:'Sandstorm',fx:'sand'},null,{n:'Thunderstorm',fx:'rain'},{n:'Autumn gale',fx:'leaves'},{n:'Thunderstorm',fx:'rain'},{n:'Snowstorm',fx:'snow'},null];
 let CEV=null,lastEvK='';
 function clockEv(m){const day=Math.floor(m/1440),h=((m/60)%24+24)%24,w=dateOf(m).getDay(),ci=S.city%THEMES.length;
@@ -56,14 +56,14 @@ function achTick(){S.ach=S.ach||{};const p=period(NOW()).n,h=((NOW()/60)%24+24)%
 // ---------- royal visit story ----------
 const STORY=[null,
  {n:'Polish the station',d:'A letter from the palace! Royal guests are coming. Open 6 shops or kiosks in this city.',g:3,p:()=>[ROOMS.concat(KIOSKS).filter(r=>S.rooms[r.k]).length,6]},
- {n:'Room for royalty',d:'The Royal Express needs space. Have at least 2 platforms open.',g:3,p:()=>[1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0),2]},
+ {n:'Room for royalty',d:'The Maharaja Express needs space. Have at least 2 platforms open.',g:3,p:()=>[1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0),2]},
  {n:'Clockwork service',d:'Show the palace a punctual railway. Run 20 trains that leave exactly on time.',g:4,p:()=>[(S.ontime||0)-(S.story.b||0),20]},
- {n:'The Royal Express',d:'',g:15,p:()=>[S.story.arrived?1:0,1]}];
-const ROYAL={k:'royalsp',cars:5,name:'Royal Express',seat:3,fare:40,wait:1,dwell:10,cost:0,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0',special:1};
-function storyTick(){if(!S.story){if(S.city>=1||S.life>=5e4){S.story={ch:1,b:0};showModal('A letter from the palace','Royal guests will visit your station aboard the Royal Express. Get ready in four chapters: look for the Royal visit card in the Goals tab.',null,'Let’s get ready');sfx('event')}return}
+ {n:'The Maharaja Express',d:'',g:15,p:()=>[S.story.arrived?1:0,1]}];
+const ROYAL={k:'royalsp',cars:5,name:'Maharaja Express',seat:3,fare:40,wait:1,dwell:10,cost:0,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0',special:1};
+function storyTick(){if(!S.story){if(S.city>=1||S.life>=5e4){S.story={ch:1,b:0};showModal('A letter from the palace','Royal guests will visit your station aboard the Maharaja Express. Get ready in four chapters: look for the Royal visit card in the Goals tab.',null,'Let’s get ready');sfx('event')}return}
  const st=S.story;if(st.done||st.ch!==4)return;if(!st.at)st.at=Math.ceil((NOW()+45)/60)*60;if(!st.arrived&&NOW()>st.at+40){st.at=Math.ceil((NOW()+30)/60)*60;st.sent=0}}
 function storyItem(){const st=S.story;if(!st)return null;if(st.done)return {id:'story',wide:1,n:'Royal visit complete',lv:'Royal warrant',eff:'The royal guests loved your station. Royal warrant: every fare is 25% higher, in every city, forever.'};
- const c=STORY[st.ch],[a,t]=c.p(),ok=a>=t,d=st.ch===4?(st.arrived?'The Royal Express arrived! Claim your royal reward.':'The Royal Express is due at platform 1 at '+clk(st.at||NOW())+' on '+fmtDate(st.at||NOW())+'. Keep platform 1 running to welcome it.'):c.d;
+ const c=STORY[st.ch],[a,t]=c.p(),ok=a>=t,d=st.ch===4?(st.arrived?'The Maharaja Express arrived! Claim your royal reward.':'The Maharaja Express is due at platform 1 at '+clk(st.at||NOW())+' on '+fmtDate(st.at||NOW())+'. Keep platform 1 running to welcome it.'):c.d;
  return {id:'story',wide:1,n:'Royal visit · Chapter '+st.ch+' of 4: '+c.n,lv:'+'+c.g+' gems'+(st.ch===4?' + Royal warrant':''),eff:d,prog:Math.min(1,Math.max(0,a)/t),label:ok?'Claim':'In progress',claim:1,ready:ok,can:ok,act:()=>{if(!ok)return;S.gems+=c.g;sfx('claim');burst(200,cam.y+150);
   if(st.ch===4){st.done=true;S.warrant=1;const b=Math.max(500,incMin()*10);bonus(b);showModal('Royal warrant granted','The royal guests loved your station. Every fare is now 25% higher in every city.',null,'Wonderful')}else{st.ch++;if(st.ch===3)st.b=S.ontime||0;toast('Chapter '+st.ch+': '+STORY[st.ch].n)}}}}
 // ---------- realism: riders, rating, money, operations ----------

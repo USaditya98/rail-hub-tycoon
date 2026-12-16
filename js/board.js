@@ -57,7 +57,7 @@ function annTick(){const n=Date.now();if(annHide&&n>annHide){$('ann').classList.
  while(ANNQ.length&&ANNQ[0].T&&(ANNQ[0].T.sched!==ANNQ[0].sched||NOW()>ANNQ[0].dep-1))ANNQ.shift();if(!ANNQ.length||n<annUntil)return;const a=ANNQ.shift();$('ann').classList.toggle('chg',a.chg);$('annH').textContent=a.head;$('annT').textContent=a.short;$('ann').classList.add('show');
  lastAnn=a.short;$('ttAnn').innerHTML='';const sp=document.createElement('span');sp.textContent='Platform announcement: '+a.short;$('ttAnn').appendChild(sp);
  sfx('chime');let dur=6000;
- if(S.voice!==0&&S.sfx!==0&&window.speechSynthesis&&AU.ctx&&AU.ctx.state==='running'){try{const u=new SpeechSynthesisUtterance(a.speech);u.rate=.95;u.pitch=1;u.volume=.9;u.lang='en-GB';setTimeout(()=>{try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},1500);dur=Math.min(9000,Math.max(dur,1500+a.speech.length*45))}catch(e){}}
+ if(S.voice!==0&&S.sfx!==0&&window.speechSynthesis&&AU.ctx&&AU.ctx.state==='running'){try{const u=new SpeechSynthesisUtterance(a.speech);u.rate=.95;u.pitch=1;u.volume=.9;u.lang='en-IN';setTimeout(()=>{try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},1500);dur=Math.min(9000,Math.max(dur,1500+a.speech.length*45))}catch(e){}}
  annHide=n+dur;annUntil=n+dur+800}
 function setVoice(on){S.voice=on?1:0;$('ttV').setAttribute('aria-pressed',on);$('ttV').textContent=on?'Voice on':'Voice off';if(!on&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
 $('bInst').addEventListener('click',()=>{sfx('click');doInstall()});
