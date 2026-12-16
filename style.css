@@ -203,3 +203,24 @@ body.desk #cv{cursor:grab}
 @media(max-width:600px){.eff{font-size:12px}.card button{min-height:36px}.bar{padding:6px 2px}.tabs button{font-size:13px}}
 @media(max-width:380px){.pill{font-size:14px;padding:4px 8px}.city{font-size:13px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.card.flash{animation:none}.pill,#toast{transition:none}}
+
+#settings{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;padding:16px;z-index:9}
+#settings[hidden]{display:none}
+.sbox{background:var(--card);color:var(--ink);border-radius:18px;padding:16px 20px 18px;width:min(460px,100%);max-height:90dvh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.shead{display:flex;align-items:center;justify-content:space-between}
+.shead h2{margin:0;font-size:22px}
+.shead button{border:0;background:var(--soft);border-radius:10px;width:36px;height:36px;font-size:20px}
+.sbox section{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.sbox h3{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.srow{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px}
+.srow span{flex:1}
+.srow input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.srow input[type=range]{width:130px;accent-color:var(--blue)}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:0 10px;min-height:30px;font-weight:600;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.sbox textarea{width:100%;font:12px/1.3 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--soft);color:var(--ink);resize:vertical}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sbtns button{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;min-height:38px;padding:0 14px}
+.sbtns button.danger{background:#d63031}
+.snote{margin:4px 0;font-size:13px;color:var(--mute)}

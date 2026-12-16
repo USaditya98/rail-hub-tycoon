@@ -22,8 +22,8 @@ const mf=m=>440*2**((m-69)/12);
 function audioInit(){if(AU.ctx){if(AU.ctx.state==='suspended'&&!document.hidden)AU.ctx.resume().catch(()=>{});return}
  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AU.ctx=new C()}catch(e){return}
  const c=AU.ctx,comp=c.createDynamicsCompressor();AU.m=c.createGain();AU.m.gain.value=.9;AU.m.connect(comp);comp.connect(c.destination);
- AU.fx=c.createGain();AU.fx.gain.value=S.sfx===0?0:.55;AU.fx.connect(AU.m);
- AU.mu=c.createGain();AU.mu.gain.value=S.mus===0?0:.17;AU.mu.connect(AU.m);
+ AU.fx=c.createGain();AU.fx.gain.value=S.sfx===0?0:.55*volF('sfx');AU.fx.connect(AU.m);
+ AU.mu=c.createGain();AU.mu.gain.value=S.mus===0?0:.17*volF('mus');AU.mu.connect(AU.m);
  const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;AU.nb=nb;
  AU.nextT=c.currentTime+.1;AU.step=0;setInterval(musicTick,60)}
 function toneAt(t,f,d,type,v,dest,o){const c=AU.ctx;o=o||{};const os=c.createOscillator(),g=c.createGain();os.type=type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
@@ -84,7 +84,9 @@ function musicTick(){const c=AU.ctx;if(!c||c.state!=='running')return;if(S.mus==
   if(s===2||s===6)noiseAt(t,.12,.07,D,'bandpass',1800);
   noiseAt(t,.03,s%2?.05:.025,D,'highpass',7500);
   AU.nextT+=st;AU.step++}}
-function setSnd(k,on){S[k]=on?1:0;const b=$(k==='mus'?'bMus':'bSfx');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);if(AU.ctx){const g=k==='mus'?AU.mu:AU.fx;g.gain.setTargetAtTime(on?(k==='mus'?.17:.55):0,AU.ctx.currentTime,.05)}save()}
+const SET=()=>S.set||(S.set={});
+const volF=k=>(SET()[k+'V']??80)/80;
+function setSnd(k,on){S[k]=on?1:0;const b=$(k==='mus'?'bMus':'bSfx');b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);if(AU.ctx){const g=k==='mus'?AU.mu:AU.fx;g.gain.setTargetAtTime(on?(k==='mus'?.17:.55)*volF(k):0,AU.ctx.currentTime,.05)}save()}
 document.addEventListener('pointerdown',audioInit,true);document.addEventListener('keydown',audioInit,true);
 $('bMus').addEventListener('click',()=>{audioInit();setSnd('mus',S.mus===0)});
 $('bSfx').addEventListener('click',()=>{audioInit();setSnd('sfx',S.sfx===0);sfx('click')});
