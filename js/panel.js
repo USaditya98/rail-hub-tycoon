@@ -44,7 +44,7 @@ function items(t){
 function unlockRoom(r){if(S.coins>=r.unlock&&!S.rooms[r.k]){S.coins-=r.unlock;S.rooms[r.k]=1;burst(r.x+r.w/2,r.y+r.h/2);sfx('unlock');toast(r.name+' is open')}}
 function renderPanel(){
  const its=items(tab),el=$('cards'),ns=tab+its.map(i=>(i.sec||i.id)+(i.act?'a':'')+(i.prog!=null?'p':'')).join();
- if(ns!==sig){sig=ns;el.innerHTML=its.map(i=>i.sec?`<div class="sec">${i.sec}</div>`:`<div class="card${i.wide?' wide':''}" data-c="${i.id}"><div class="hd"><b></b><span class="lv"></span></div><p class="eff"></p>${i.prog!=null?'<div class="prog"><i></i></div>':''}${i.act?`<button type="button" data-id="${i.id}"><i></i><span></span><small></small></button>`:''}</div>`).join('')}
+ if(ns!==sig){sig=ns;el.innerHTML=its.map(i=>i.sec?`<div class="sec">${i.sec}</div>`:`<div class="card${i.wide?' wide':''}" data-c="${i.id}">${artFor(i)}<div class="hd"><b></b><span class="lv"></span></div><p class="eff"></p>${i.prog!=null?'<div class="prog"><i></i></div>':''}${i.act?`<button type="button" data-id="${i.id}"><i></i><span></span><small></small></button>`:''}</div>`).join('')}
  for(const i of its){if(i.sec)continue;const c=el.querySelector(`[data-c="${i.id}"]`);if(!c)continue;c.querySelector('b').textContent=i.n;c.querySelector('.lv').textContent=i.lv;const e=c.querySelector('.eff');if(e.innerHTML!==i.eff)e.innerHTML=i.eff;c.classList.toggle('ready',!!i.ready);
   const p=c.querySelector('.prog i');if(p)p.style.width=(i.prog*100)+'%';
   const b=c.querySelector('button[data-id]');if(b){b.disabled=!i.can;b.className=i.mx?'max':i.cur==='gem'?'gemb':i.claim?'claim':'';const ic=b.querySelector('i');

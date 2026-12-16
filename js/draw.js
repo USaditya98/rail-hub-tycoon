@@ -8,7 +8,7 @@ function txt(s,x,y,sz,c,al,wt){ctx.font=(wt||600)+' '+sz+'px Fredoka,system-ui,s
 function coin(x,y,r){circ(x,y,r,'#e9a300');circ(x,y,r*.72,'#ffc531')}
 function person(x,y,c,s,bag,a,vip){ctx.globalAlpha=a==null?1:a;ctx.beginPath();ctx.ellipse(x,y+3.6,4.2,2,0,0,7);ctx.fillStyle='rgba(0,0,0,.16)';ctx.fill();
  if(vip){const g=.5+.5*Math.sin(simT*5);ctx.globalAlpha*=.35+.3*g;circ(x,y-1,9,'#ffe27a');ctx.globalAlpha=a==null?1:a}
- if(bag==='p')box(x-4,y-3,8,5,2,'#e17055');else if(bag==='b')box(x+3,y,5,4,1,'#1d1d1d');else if(bag)box(x+3,y-1,4,5,1,'#6d4c41');circ(x,y,4.2,c);circ(x,y-4.4,2.8,s);
+ if(bag==='p')box(x-4,y-3,8,5,2,'#e17055');else if(bag==='b')box(x+3,y,5,4,1,'#1d1d1d');else if(bag)box(x+3,y-1,4,5,1,'#6d4c41');circ(x,y,4.2,c);attire(x,y,c,s);
  if(vip){ctx.fillStyle='#ffb703';ctx.beginPath();ctx.moveTo(x-3,y-6.5);ctx.lineTo(x-3,y-9.5);ctx.lineTo(x-1.5,y-8);ctx.lineTo(x,y-10);ctx.lineTo(x+1.5,y-8);ctx.lineTo(x+3,y-9.5);ctx.lineTo(x+3,y-6.5);ctx.fill()}
  ctx.globalAlpha=1}
 function tree(x,y,r){circ(x+1.5,y+2,r,'rgba(0,0,0,.12)');circ(x,y,r,'#3aa55d');circ(x-r*.3,y-r*.3,r*.55,'#5cc27a')}
@@ -140,7 +140,7 @@ function draw(){
  track(-180);drawTrain(TD);drawFreight(TD);track(-50);drawTrain(TC);drawFreight(TC);
  ctx.fillStyle=TH.plat;ctx.fillRect(L,-120,cw,70);ctx.fillStyle='#ffd23f';ctx.fillRect(L,-118,cw,3);ctx.fillRect(L,-55,cw,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=Math.floor(L/40)*40;x<R;x+=40)ctx.fillRect(x,-115,1,60);
- if(S.plat3){for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,-86)}
+ if(S.plat3){for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);pillars(-110,-62);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,-86)}
  for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(L,y0,cw,60);box(118,y0+17,164,26,8,'#13232b');txt(lab+' · build in Trains',200,y0+34,10,'#ffd23f','center')}
  if(!S.plat3){ctx.fillStyle='rgba(120,110,90,.25)';ctx.fillRect(L,-120,cw,70);for(let x=Math.floor(L/16)*16;x<R;x+=16){ctx.fillStyle=(x/16)%2?'#ffb703':'#2b2b2b';ctx.fillRect(x,-62,16,4);ctx.fillRect(x,-118,16,4)}for(const x of [80,200,320]){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.moveTo(x-6,-78);ctx.lineTo(x+6,-78);ctx.lineTo(x,-94);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x-3,-88,6,2)}box(126,-100,148,18,6,'#13232b');txt('Island 2 · coming soon',200,-87.5,9,'#ffd23f','center')}
  // track B
@@ -151,7 +151,7 @@ function draw(){
  ctx.fillStyle=TH.plat;ctx.fillRect(L,70,cw,70);ctx.fillStyle='#ffd23f';ctx.fillRect(L,72,cw,3);ctx.fillRect(L,135,cw,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=Math.floor(L/40)*40;x<R;x+=40)ctx.fillRect(x,75,1,60);
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
- bench(24,100,30);bench(346,100,30);nameBoard();for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,104);
+ bench(24,100,30);bench(346,100,30);pillars(80,128);nameBoard();for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36))lamp(x,104);
  // track A
  track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}
  // wall
@@ -185,7 +185,7 @@ function draw(){
  {const n=litterN();for(let i=0;i<n;i++){const [lx,ly,k]=LITTER[i];if(k===0)box(lx-2.5,ly-2,5,4,1,'#dfe6e9');else if(k===1)circ(lx,ly,2.2,'#b2bec3');else{ctx.fillStyle='#e17055';ctx.fillRect(lx-1,ly-3,2.5,5)}}}
  if(SEA&&SEA.xmas){for(let i=0,x=10;x<392;x+=13,i++){const on=(Math.floor(simT*2)+i)%3!==0;circ(x,214,1.8,on?MAG[i%6]:'#555')}}
  if(BUS){const bx=330;box(bx-44,838,88,22,5,'#fdcb6e','#c49a2c',1.5);for(let i=0;i<5;i++)box(bx-38+i*15,841,11,7,2,'#2d3436');txt('Rail replacement',bx,857,7,'#2d3436','center',700)}
- for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);drawFore();
+ for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);for(const x of [-40,-100,440,500])if(x>L-20&&x<R+20)deco(TH.deco,x,760,1.1);rangoli();drawFore();
  ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle='#5f6873';ctx.fillRect(L,830,cw,Math.max(40,B-830));
  ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);drawTraffic();
  for(const c of cars){box(c.x-14,c.y-6,28,12,4,c.c);box(c.x+(c.d>0?-2:-10),c.y-4.5,12,9,2,'rgba(30,50,60,.55)')}
