@@ -24,7 +24,8 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 | `js/panel.js` | Right-panel tabs: `items(t)` cards and `renderPanel` |
 | `js/input.js` | Pointer, wheel, tap handling, HUD, `timetable()` |
 | `js/board.js` | Departures board views (Departures, Log, Today), announcements, platform changes, save/offline |
-| `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, frame loop and start-up |
+| `js/progress.js` | Progression hooks: station level/XP (`gainXP`, `lvM`, kept on relocate), on-time combo (`depDone`, `comboM`), daily login streak (`dailyCheck`), free crate every 30 min (`openCrate`), reward popup queue (`rewardQ`, `showReward`) |
+| `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, settings window (`#settings`, `S.set`), frame loop and start-up |
 
 ## Rules of the game clock
 
@@ -42,4 +43,6 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 1. Test the other 9 cities with the realism systems and desktop layout.
 2. Realism ideas not built yet: engineering works, connections, express/stopping patterns, train length by demand, driver shifts, ticket checks, incidents.
-3. Tutorial, settings window, save export/import, minimap.
+3. Tutorial, minimap.
+
+When adding a new saved field that should survive relocation, add it to the `keep` object in the `move` card in `js/panel.js`.
