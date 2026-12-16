@@ -66,6 +66,7 @@ $('sMus').addEventListener('change',e=>setSnd('mus',e.target.checked));$('sSfx')
 for(const k of ['mus','sfx'])$('s'+k[0].toUpperCase()+k.slice(1)+'V').addEventListener('input',e=>{SET()[k+'V']=+e.target.value;setSnd(k,S[k]!==0)});
 $('sVoice').addEventListener('change',e=>setVoice(e.target.checked));
 for(const [id,key] of [['sWx','wx'],['sNight','night'],['sTips','tips']])$(id).addEventListener('change',e=>{SET()[key]=e.target.checked?1:0});
+for(const b of document.querySelectorAll('#sTheme button'))b.addEventListener('click',()=>{SET().min=b.dataset.v==='min'?1:0;setMinimal(SET().min===1);save()});
 for(const b of document.querySelectorAll('#sScale button'))b.addEventListener('click',()=>{SET().scale=+b.dataset.v;applyScale()});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
 $('sExport').addEventListener('click',async()=>{save();const c=enc(S);$('sCode').value=c;$('sCode').select();try{await navigator.clipboard.writeText(c);$('sMsg').textContent='Save code copied. Keep it somewhere safe.'}catch(e){$('sMsg').textContent='Select the code above and copy it.'}});
@@ -75,6 +76,6 @@ $('sKeys').addEventListener('click',()=>{closeSettings();showModal('Keyboard sho
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings').hidden){closeSettings();e.stopImmediatePropagation();return}if(e.ctrlKey||e.metaKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key.toLowerCase()==='o'&&$('settings').hidden&&$('modal').hidden)openSettings()},true);
 let last=performance.now(),uiT=0,svT=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<SPEED;i++)update(dt);keyPan(dt);draw();uiT+=dt;svT+=dt;if(uiT>.2){uiT=0;renderHud();renderPanel();renderGlance();renderProg();opsTickUi();if(DESK){railDots();railSync()}if(tipXY)showTip()}if(svT>5){svT=0;save()}requestAnimationFrame(frame)}
-setSnd('mus',S.mus!==0);setSnd('sfx',S.sfx!==0);setVoice(S.voice!==0);applyScale();applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;if(S.crateAt==null)S.crateAt=Date.now()+120e3;dailyCheck();renderProg();resize();renderHud();renderPanel();requestAnimationFrame(frame);
+setSnd('mus',S.mus!==0);setSnd('sfx',S.sfx!==0);setVoice(S.voice!==0);applyScale();setMinimal(SET().min===1);applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;if(S.crateAt==null)S.crateAt=Date.now()+120e3;dailyCheck();renderProg();resize();renderHud();renderPanel();requestAnimationFrame(frame);
 setTimeout(()=>toast(DESK?'Scroll to zoom · drag or WASD to pan · press ? for shortcuts':'Drag to move around · pinch or +/− to zoom'),1200);
 if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});

@@ -322,3 +322,57 @@ body:not(.desk) #prog .xpw small{display:none}
 .sigrow select{font:inherit;font-size:12px;padding:4px;border-radius:8px;border:1px solid #c9d6da}
 .asp{width:18px;height:18px;border-radius:50%;border:3px solid #263238;box-shadow:0 0 8px currentColor}
 .asp.red{background:#ef5350;color:#ef5350}.asp.yellow{background:#ffca28;color:#ffca28}.asp.green{background:#66bb6a;color:#66bb6a}
+/* ---------- Minimal style (Settings > Display > Style) ---------- */
+body.minimal{color-scheme:light;--bg:#f4f5f4;--card:#fff;--soft:#f4f5f4;--ink:#2f3a40;--mute:#7b8689;--line:#d5dbd9;--acc:#12808f;--blue:#12808f;--teal:#12808f;--gold:#d9b64e;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#f4f5f4;color:#2f3a40}
+body.minimal *{box-shadow:none!important;text-shadow:none!important}
+body.minimal button,body.minimal select,body.minimal input,body.minimal textarea{font-family:inherit!important}
+body.minimal .card{background:#fff;border:1.5px solid #d5dbd9;border-radius:8px}
+body.minimal .card .hd b,body.minimal .sec,body.minimal .tabs button,body.minimal h2,body.minimal h3{text-transform:uppercase;letter-spacing:.02em}
+body.minimal .card button{background:#12808f;color:#fff;border-radius:6px}
+body.minimal .card button:disabled{background:#c9d1cf;color:#fff}
+body.minimal .card button.gemb{background:#6f4fb8}
+body.minimal .card button.claim{background:#2fa86b}
+body.minimal .card .art{filter:grayscale(1) contrast(.9);opacity:.85;border-radius:6px}
+body.minimal .card.ready{border-color:#12808f}
+body.minimal .tabs{background:#f4f5f4;border:1px solid #d5dbd9;border-radius:8px}
+body.minimal .tabs button[aria-selected=true]{background:#fff;color:#12808f;border-radius:6px}
+body.minimal .pill,body.minimal #goal{background:#fff;border:1.5px solid #d5dbd9;border-radius:8px;color:#2f3a40}
+body.minimal #rush{background:#12808f;border-radius:8px}
+body.minimal #rush.on{background:#d9b64e;color:#2f3a40}
+body.minimal #zoom button,body.minimal #bSet{background:#fff;border:1.5px solid #d5dbd9;border-radius:8px;color:#2f3a40}
+body.minimal.desk #topbar{background:#fff;color:#2f3a40;border-bottom:1.5px solid #d5dbd9}
+body.minimal.desk #topbar .pill,body.minimal.desk #topbar #goal,body.minimal.desk #topbar #prog,body.minimal.desk #topbar .speed{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
+body.minimal.desk #topbar .pill small{color:#7b8689}
+body.minimal.desk #topbar .pill.inc b{color:#2fa86b}
+body.minimal.desk #topbar .speed button{color:#7b8689}
+body.minimal.desk #topbar .speed button[aria-pressed=true],body.minimal.desk #topbar .speed button.on{background:#12808f;color:#fff}
+body.minimal.desk #topbar button{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
+body.minimal.desk #topbar #rush{background:#12808f;color:#fff;border:0}
+body.minimal .rail,body.minimal.desk .rail{background:#fff;color:#2f3a40;border-color:#d5dbd9}
+body.minimal .rail button{color:#2f3a40}
+body.minimal.desk #panel,body.minimal.desk #side,body.minimal #panel{background:#fff;border-color:#d5dbd9}
+body.minimal #prog{background:#fff;border:1.5px solid #d5dbd9}
+body.minimal #prog .lvb{background:#12808f;color:#fff;border-radius:6px}
+body.minimal #prog .xpb i{background:#12808f}
+body.minimal #pCrate.ready{background:#12808f;animation:none}
+body.minimal #pCombo{background:#eaf5ef;color:#2fa86b}
+body.minimal #tt,body.minimal.desk #side #tt{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
+body.minimal #tt .tth b{color:#2f3a40}
+body.minimal #tt .tth span,body.minimal #tt .tth button,body.minimal #tt .ttv button{background:#f4f5f4;color:#2f3a40}
+body.minimal #tt .ttv button[aria-selected=true]{background:#12808f;color:#fff}
+body.minimal #tt td{color:#12808f;border-top-color:#e6eae8}
+body.minimal #tt td.tn,body.minimal #tt td.ev b,body.minimal #tt tr.tot td{color:#2f3a40}
+body.minimal #tt td.ev,body.minimal #tt td.num,body.minimal #tt p.ttsum,body.minimal #tt th{color:#7b8689}
+body.minimal .tsys button{background:#12808f;color:#fff}
+body.minimal #ann,body.minimal #toast{background:#2f3a40;border-radius:8px}
+body.minimal .mbox,body.minimal .sbox{border-radius:10px;border:1.5px solid #d5dbd9}
+body.minimal #mBtn,body.minimal #rwBtn{background:#12808f;border-radius:8px}
+body.minimal .part svg{filter:grayscale(.6)}
+body.minimal .ttt th{background:#2f3a40;color:#fff}
+body.minimal .coin{background:#d9b64e;box-shadow:none;color:#5a4a10}
+body.minimal.desk #topbar #zoom button,body.minimal.desk #topbar #bSet{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
+body.minimal.desk #topbar #zoom button#bInst{background:#12808f;color:#fff;border:0}
+body.minimal:not(.desk) .hud .pill{font-size:13px;letter-spacing:-.04em;padding-left:8px;padding-right:8px}
+body.minimal:not(.desk) .hud .pill small{font-size:10px}
+body.minimal:not(.desk) #goal b{font-size:14px;letter-spacing:-.03em}
+body.minimal:not(.desk) #rush{font-size:14px}
