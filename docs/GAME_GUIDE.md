@@ -47,7 +47,6 @@ The **Getting started** card walks you through three first steps, and gives a sm
 2. Open or upgrade a **shop stall**.
 3. Set **Priority** on a train in the **Signal Box**.
 
-The **Next goal** card always shows the next thing worth saving for.
 
 **Your first minutes:**
 - Open the Newspaper stall (₹60).
@@ -57,7 +56,7 @@ The **Next goal** card always shows the next thing worth saving for.
 ## 2. Screen layout and controls
 
 **Desktop** (1100 px or wider with a mouse):
-- **Top bar:** logo, date and clock, season, station level, money and gems, Profit / min, Mood, game speed, next goal, boost and tool buttons.
+- **Top bar:** logo, date and clock, season, station level, money and gems, Profit / min, Mood, game speed and tool buttons.
 - **Left rail:** the departures board drawer (Departures, Log, Today).
 - **Right rail:** the management tabs (Station, Trains, Shops, Staff, Goals).
 - **Middle:** the station map, which you can drag, scroll and zoom.
@@ -275,7 +274,7 @@ A hint appears underneath when something is draining your money.
 - Station level gives +1.5% per level, up to +40%.
 - The on-time streak gives +1% per train, up to +15%.
 - Each city multiplies all income by 3^city number.
-- Boosts: Boost ×2, and gem boosts (double income, time warp).
+- Boosts: gem boosts (double income, time warp).
 
 ## 12. Shops, kiosks and the forecourt
 
@@ -382,7 +381,6 @@ Seasons rotate every 3 game days, or you can fix one in Settings → Display →
 - **Station level:** XP comes from departures, passengers and upgrades. Each level gives gems, coins and a lasting income bonus, which carries over when you move city.
 - **On-time streak:** gives gems at 5, 10, 25, 50 and 100 on-time trains in a row.
 - **Daily login bonus:** a 7-day cycle, with a big reward on day 7.
-- **Free crate** every 30 minutes: coins, gems, a boost or a jackpot.
 - **Missions, achievements and milestones:** give gems.
 - **Royal visit story:** 4 chapters, ending with the Maharaja Express.
   - The game keeps platform 1 clear for 15 minutes around the royal arrival.

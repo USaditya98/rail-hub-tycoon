@@ -608,3 +608,6 @@ body:not(.desk) #ann b{font-size:11px}body:not(.desk) #ann p{font-size:12.5px;di
 body:not(.desk) #goal small{display:none}body:not(.desk) #goal{padding:5px 9px 6px;min-height:0}body:not(.desk) #goal b{font-size:12.5px}
 body:not(.desk) #rush{min-height:34px;font-size:13px;padding:0 10px}
 body:not(.desk) #hint:not(.ev){display:none}
+
+/* removed from the UI: Boost ×2, Next goal card, Free crate */
+#rush,#goal,#pCrate{display:none!important}
