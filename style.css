@@ -417,3 +417,22 @@ body.minimal #sigRows button.pri.on{background:#12808f;color:#fff;border-color:#
 body.minimal .pkup{background:#12808f;border-radius:6px}body.minimal .pkup:disabled{background:#c9d1cf}
 body.minimal .pkbar i{background:#12808f}body.minimal .pkbar i.a{background:#d9a441}body.minimal .pkbar i.r{background:#d63031}
 body.minimal .pkpill{background:#fff;border:1.5px solid #d5dbd9;color:#2f3a40}body.minimal .pkpill.a{border-color:#d9a441;color:#a66b00}body.minimal .pkpill.r{border-color:#d63031;color:#d63031}
+/* station mood badge */
+#moodB{position:absolute;left:8px;top:58px;display:flex;flex-direction:column;gap:2px;cursor:pointer;padding:4px 10px;min-width:74px}
+#moodB small{font-size:10px;opacity:.75}
+#moodB b{font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
+#moodB .mbar{display:block;width:100%;min-width:52px;height:4px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden}
+#moodB .mbar i{display:block;height:100%;width:75%;border-radius:2px;background:#ffb300;transition:width .4s}
+#moodB.mood-g b{color:#2fa86b}#moodB.mood-g .mbar i{background:#2fa86b}
+#moodB.mood-a b{color:#d18a00}#moodB.mood-a .mbar i{background:#ffb300}
+#moodB.mood-r b{color:#e53935}#moodB.mood-r .mbar i{background:#e53935}
+body.desk #topbar #moodB{position:static;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.1;min-width:70px}
+body.desk #topbar #moodB small{color:#9fb6c0}
+body.desk #topbar #moodB .mbar{width:56px;background:#2c4a59}
+body.desk #topbar #moodB.mood-g b{color:#5fe0a0}body.desk #topbar #moodB.mood-a b{color:#ffd23f}body.desk #topbar #moodB.mood-r b{color:#ff8a80}
+body.minimal.desk #topbar #moodB .mbar{background:#e6eae8}body.minimal.desk #topbar #moodB small{color:#7b8689}
+body.minimal.desk #topbar #moodB.mood-g b{color:#2fa86b}body.minimal.desk #topbar #moodB.mood-a b{color:#b7791f}body.minimal.desk #topbar #moodB.mood-r b{color:#d63031}
+#moodPop{position:fixed;z-index:8;max-width:230px;background:#13232b;color:#e8f1f4;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}
+#moodPop[hidden]{display:none}#moodPop .neg{color:#ff8a80}#moodPop .ok{color:#5fe0a0}
+body.minimal #moodPop{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}body.minimal #moodPop .neg{color:#d63031}body.minimal #moodPop .ok{color:#2fa86b}
+@media(max-width:1420px){body.desk #topbar #moodB .mbar{display:none}}
