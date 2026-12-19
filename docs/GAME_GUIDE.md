@@ -530,3 +530,18 @@ Timed challenges in the Goals tab. Start one, then meet every goal before the cl
 | 🕉️ Kumbh Mela Special | NSG-2 | 10 h | 3× passengers | 25 departures, 8,000 tickets, 80% on time, mood ≥ 60 |
 
 The first clear pays coins and gems; repeats pay 40% of the coins. Completed scenarios count towards your grade. You can give up at any time.
+
+
+## Railway realism
+
+**Non-stop expresses.** Rajdhani, Shatabdi, Vande Bharat, Duronto and others sometimes pass through without stopping. You get an announcement and a red card 5–8 minutes ahead naming the platform (usually P2 or P3, the main lines). Before it arrives:
+- the platform must be empty: send the train standing there (Send now) or let it leave first;
+- before you own Interlocking, tap **Clear main line** on the card.
+
+On time, it pays track charges. Every minute it is held costs a fine and some mood. After 20 minutes it is diverted with a big fine.
+
+**Connections.** Some passengers change trains. When a train is due to arrive 6–25 minutes before another departs from a different platform, a connection is planned. If the arriving train docks first, the connection is made (announcement and fare bonus). If the departing train leaves first, the passengers are left behind (mood drops, refund). Use **Hold at platform** in the signal box to wait for a late connection.
+
+**Coach position boards.** Amber LED boards on the platform edge show where each coach will stop (GEN, S1, S2, B1, A1, SLR, LADIES, FIRST…) for the arriving or standing train. Coach labels on the trains use the same composition.
+
+**Platform tickets.** Visitors seeing people off or meeting them buy a platform ticket at each departure. Set the price in the Station tab: Off, ₹10 (big crowds, mood drops when busy), ₹20, or ₹50 (few visitors, calm platforms).
