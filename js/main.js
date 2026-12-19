@@ -84,3 +84,8 @@ if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});
 (()=>{const z=$('zoom');if(!z)return;const b=document.createElement('button');b.type='button';b.id='bMore';b.setAttribute('aria-label','More');b.setAttribute('aria-expanded','false');b.textContent='⋯';z.appendChild(b);
  b.addEventListener('click',e=>{e.stopPropagation();const o=z.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'×':'⋯'});
  document.addEventListener('pointerdown',e=>{if(z.classList.contains('open')&&!z.contains(e.target)){z.classList.remove('open');b.textContent='⋯';b.setAttribute('aria-expanded','false')}})})();
+
+// phones: one simple top bar — wallet | city | mood | season | level | profit
+function hudOrder(){if(DESK)return;const h=document.querySelector('.hud');if(!h)return;for(const sel of ['#wallet','.pill.city','#moodB','#seaB','#prog','.pill.inc']){const el=document.querySelector(sel);if(el){h.appendChild(el);if(typeof HOME!=='undefined'&&HOME.has(el))HOME.set(el,[h,null])}}}
+{const _sd=setDesk;setDesk=function(on){_sd(on);hudOrder()}}
+hudOrder();

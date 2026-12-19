@@ -611,3 +611,22 @@ body:not(.desk) #hint:not(.ev){display:none}
 
 /* removed from the UI: Boost ×2, Next goal card, Free crate */
 #rush,#goal,#pCrate{display:none!important}
+
+/* phones: single top bar */
+body:not(.desk) .hud{top:0;left:0;right:0;gap:4px;align-items:center;justify-content:space-between;background:#fff;padding:5px 8px;border-radius:0 0 14px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);flex-wrap:nowrap}
+body:not(.desk) .hud>*{position:static!important;box-shadow:none!important;background:none!important;padding:2px 3px!important;margin:0!important;min-width:0;pointer-events:auto;flex:none}
+body:not(.desk) .hud .pill{font-size:15px;gap:4px;border-radius:8px}
+body:not(.desk) .hud .pill small{font-size:10px}
+body:not(.desk) .hud .pill.city{flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:0;overflow:hidden}
+body:not(.desk) .hud .pill.city span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body:not(.desk) .hud .pill.city small{white-space:nowrap}
+body:not(.desk) .hud .pill.inc small{display:none}body:not(.desk) .hud .pill.inc b{display:flex;align-items:center;gap:3px}
+body:not(.desk) .hud .pill.inc b::after{content:"/min";font-size:10px;color:#5b7a83;font-weight:600}
+body:not(.desk) .hud #moodB{font-size:13px}body:not(.desk) .hud #seaB{font-size:15px}
+body:not(.desk) .hud #prog{display:flex;gap:0;border-radius:50%}
+body:not(.desk) .hud #prog .xpw,body:not(.desk) .hud #prog #pCombo{display:none}
+body:not(.desk) .hud .sep{margin:0 1px}
+body:not(.desk) #obCard{top:58px}body:not(.desk) #toast{top:60px}
+@media(max-width:700px){body:not(.desk) #incCard{top:58px}}
+@media(max-width:370px){body:not(.desk) .hud .pill{font-size:13px}body:not(.desk) .hud .pill.city small{display:none}}
+body:not(.desk) .hud #prog .lvb{width:26px;height:26px;min-width:26px;font-size:13px;line-height:26px}
