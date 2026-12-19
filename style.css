@@ -476,3 +476,60 @@ body.minimal #obCard li button{border-color:#12808f;color:#12808f}body.minimal #
 body.minimal #tt td .pcb{background:#fff;border:1.5px solid #d9a441;color:#a66b00}
 body.minimal .crewb{background:#fff;border:1.5px solid #d63031;color:#d63031}
 body.minimal .tasug button{background:#12808f}
+/* operations dashboard */
+#opsDash{margin-top:6px;font-size:12.5px}
+.odhead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}
+.odadd{border:0;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer}
+.odpills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.odpills button{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;background:var(--card);color:var(--ink);cursor:pointer}
+.odpills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.odrow{border:1px solid var(--line);border-radius:10px;padding:7px 8px;margin-bottom:6px;display:grid;gap:5px}
+.odl1,.odl2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.odname{flex:1 1 90px;min-width:0;font:inherit;font-weight:700;font-size:13px;border:1px solid transparent;border-radius:6px;padding:2px 5px;background:transparent;color:var(--ink)}
+.odname:hover,.odname:focus{border-color:var(--line);background:var(--card)}
+#opsDash select,#opsDash input[type=number]{font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:118px}
+#opsDash input[type=number]{width:46px}
+.odcond{width:54px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.odcond i{display:block;height:100%;background:#2fa86b}.odcond i.a{background:#ffb300}.odcond i.r{background:#e53935}
+.odlim{display:inline-flex;align-items:center;gap:3px;color:var(--mute)}
+.odcars{display:inline-flex;align-items:center;gap:4px}
+.odcars button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.odcars button:disabled{opacity:.4;cursor:default}.odcars small{color:var(--mute)}
+.odl3{min-height:18px}
+.odlive{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:2px 0}
+.odctl{display:inline-flex;gap:4px;margin-left:auto}
+.odc{border:1px solid var(--line);border-radius:7px;padding:2px 7px;font:inherit;font-size:11.5px;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer}
+.odc.on{background:#ffb300;border-color:#ffb300;color:#3a2a00}
+.odb{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;line-height:17px}
+.odb.ok{background:#e8f5e9;color:#2e7d32}.odb.amb{background:#fff3cd;color:#a66b00}.odb.red{background:#fdecea;color:#c62828}.odb.xov{background:#e3f2fd;color:#1565c0}
+.odmute{color:var(--mute);font-size:12px}
+.odlane{border:1px solid var(--line);border-radius:10px;padding:7px 8px;margin-bottom:6px}
+.odlane.locked{opacity:.6}.odlane.busy{border-color:#ffb300}
+.odlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}.odlh span{font-size:11px;color:var(--mute)}.odlh .odbusy{color:#a66b00;font-weight:700}
+.odup{list-style:none;margin:4px 0 0;padding:0}
+.odup li{display:grid;grid-template-columns:42px 44px 1fr auto;gap:6px;align-items:center;padding:2px 4px;border-radius:6px}
+.odup li.cfa{background:#fff3cd}.odup li.cfr{background:#fdecea}.odup .odn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.odbuild{border:0;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.odbuild:disabled{background:#9fb2c2;cursor:default}.odbuild .coin{width:12px;height:12px;font-size:8px;line-height:12px}
+body.minimal .odadd,body.minimal .odbuild{background:#12808f;border-radius:6px}body.minimal .odc.on{background:#12808f;border-color:#12808f;color:#fff}
+body.minimal .odpills button[aria-pressed=true]{background:#2f3a40;border-color:#2f3a40;color:#fff}
+body.minimal .odb.ok{background:#fff;border:1px solid #2fa86b;color:#2fa86b}body.minimal .odb.amb{background:#fff;border:1px solid #d9a441;color:#a66b00}body.minimal .odb.red{background:#fff;border:1px solid #d63031;color:#d63031}body.minimal .odb.xov{background:#fff;border:1px solid #12808f;color:#12808f}
+body.minimal .odcond i{background:#12808f}
+/* dashboard buttons: reset the generic .card button look */
+.card #opsDash button{min-height:0;box-shadow:none;transform:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:3px 9px;line-height:1.2}
+.card #opsDash button:active{transform:translateY(1px);box-shadow:none}
+.card #opsDash button:disabled{background:var(--soft);color:var(--mute);box-shadow:none;opacity:.6}
+.card #opsDash .odview{background:var(--soft);border-radius:9px;padding:2px;display:inline-flex;gap:2px}
+.card #opsDash .odview button{border:0;background:transparent;color:var(--mute);padding:4px 12px}
+.card #opsDash .odview button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.card #opsDash .odadd,.card #opsDash .odbuild{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.card #opsDash .odbuild:disabled{background:#9fb2c2;border-color:#9fb2c2;color:#fff}
+.card #opsDash .odpills button{border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.card #opsDash .odpills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.card #opsDash .odcars button{width:22px;height:22px;padding:0;font-size:14px;border-radius:6px}
+.card #opsDash .odc{padding:2px 7px;font-size:11.5px;font-weight:700}
+.card #opsDash .odc.on{background:#ffb300;border-color:#ffb300;color:#3a2a00}
+body.minimal .card #opsDash .odadd,body.minimal .card #opsDash .odbuild{background:#12808f;border-color:#12808f}
+body.minimal .card #opsDash .odc.on{background:#12808f;border-color:#12808f;color:#fff}
+body.minimal .card #opsDash .odpills button[aria-pressed=true]{background:#2f3a40;border-color:#2f3a40;color:#fff}
+body.minimal .card #opsDash .odview button[aria-pressed=true]{color:#12808f}
