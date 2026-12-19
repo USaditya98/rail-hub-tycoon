@@ -36,6 +36,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 | `js/parking.js` | Module 3, parking & drop-off: `S.parking` {twoWheelers, autos, cars: slots, occupied, fee, upgradeCost, upgradeStep}; `PK()` fills defaults for old saves and repairs bad values; fees/costs × `cityM()`. `parkTick` each game minute during service hours (arrivals scale with `period().dm` and departure frequency; stays in `PK_INFO`), fees logged as income category 2 via `revLog` (Parking line in the Profit / min popover). ≥90% full → `parkSlow()` slows rider spawns by 15% and the card shows a Parking full badge. Card added to the Station tab after Finances (`pkCard`, upgrade buttons `.pkup`, ×1.5 cost). Live map pills `pkPills` (amber ≥75%, red 100%) |
 | `js/mood.js` | Module 4, station mood: `S.mood` 0–100 (default 75, `MOOD()` repairs bad values; kept on relocate). `moodTick` each game minute in service hours: drift to 70, −0.4 per late train (6+ min) waiting outside, −0.2 when no shop is open, −0.15 when parking is ≥90%; `moodDep` +0.5 per on-time departure. `moodM()` (×1.15 ≥80, ×0.8 <40) is applied in `earn()` to shop-tagged income, so it flows into the Shops line. Badge `#moodB` (top bar on desktop via `MOV`, top-left on phones) with popover `#moodPop` (multiplier and main problem from decaying `MNEG`) |
 | `js/season.js` | Module 5, four-season cycle: `S.season` (spring/summer/monsoon/winter, default spring), `S.isFoggy`, `S.seaDay`, `S.seaMode` (auto or fixed, Settings → Display → Season); rotates every `SEA_DAYS`=3 game days (`seasonTick`). `SM()` returns `SEA_MODS` (fog: entry 0.8, dwell 1.1; all 1.00 when Weather effects is off) used for dwell (boarding time in trains.js), entry speed (approach), wear, demand (`demandM`), and `shopSeaM(k)` (hot: cafe, bakery, food plaza; cold: icecream). Wraps the old `seasonOf` so `SEA` follows the cycle (Christmas/New Year still overlay). Monsoon rain via `seaWx` in `wxKind`, Colourful tint + fog haze `seaTint`, pill `#seaB` with popover |
+| `js/flow.js` | Module 6. (a) Station flow tab in the Live running window (`#netTabs`, canvas `#flowCv`): schematic platforms / concourse shops / entry, passenger dots `FD` (cap 50, scale with `riders.length`), ~40% visit an open shop, the rest go to a platform with a train due within 30 min and vanish when it departs; ticks only while visible (`flowTick` from sim, so it follows speed and pause; frozen outside service hours). (b) Onboarding checklist `S.onboarding` (new saves all false via `def()`, older saves loaded without it get everything done and dismissed in state.js), card `#obCard` (`obTick` auto-checks timetable open, any shop open, any `T.prio`), one-off reward 100×cityM coins + 25 XP |
 | `js/main.js` | Desktop mode, game speed, keyboard, tooltips, glance panel, settings window (`#settings`, `S.set`), frame loop and start-up |
 
 ## Rules of the game clock
@@ -45,7 +46,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 ## Working conventions
 
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
-- Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save), `STN` (train state labels in main.js), `person` (draw.js), `NB` (data.js), `.dot` CSS class (rail/tab badges) are taken.
+- Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save), `STN` (train state labels in main.js), `person` (draw.js), `NB` (data.js), `.dot` CSS class (rail/tab badges), `FH`/`W0` (data.js), `fx` (particles) are taken.
 - Test on **one map (Mysuru, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
 - Desktop-first (≥1100 px with a mouse): full-width map with icon rails; `#side` (board) and `#panel` (tabs) are slide-out drawers (`drawer()`, `openTab2()` in main.js). Phones keep the touch layout.
 - Commit as `USaditya98`, push to `main`, bump `sw.js` VERSION, then republish the artifact.
@@ -54,6 +55,6 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 1. Test the other 9 cities with the realism systems and desktop layout.
 2. Realism ideas not built yet: engineering works, connections, express/stopping patterns, train length by demand, driver shifts, ticket checks, incidents.
-3. Tutorial, minimap.
+3. A fuller tutorial beyond the 3-step checklist; an in-map minimap (the Station flow view is a schematic only).
 
 When adding a new saved field that should survive relocation, add it to the `keep` object in the `move` card in `js/panel.js`.

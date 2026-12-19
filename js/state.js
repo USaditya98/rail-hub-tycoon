@@ -1,8 +1,8 @@
 const def=()=>({coins:15,gems:5,city:0,earned:0,served:0,sent:0,visits:0,ups:0,vips:0,life:0,mDone:0,mid:0,missions:[],plat2:0,plat3:0,plat4:0,
  lv:{flow:0,desk:0,gate:0,walk:0,fare:0,cap:0,freq:0},rooms:Object.fromEntries(ROOMS.concat(KIOSKS).map(r=>[r.k,0])),fleet:{express:0,intercity:0,bullet:0,sleeper:0,double:0,maglev:0,heritage:0,royal:0,local:0},
- staff:{master:0,greet:0,shop:0,cond:0},rate:0,saved:Date.now(),rushEnd:0,rushCd:0,boostEnd:0});
+ staff:{master:0,greet:0,shop:0,cond:0},rate:0,saved:Date.now(),rushEnd:0,rushCd:0,boostEnd:0,onboarding:{checkedTimetable:false,openedShop:false,usedSignalPriority:false,dismissed:false}});
 let S=def();
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){const D=def();S={...D,...d,lv:{...D.lv,...d.lv},rooms:{...D.rooms,...d.rooms},fleet:{...D.fleet,...d.fleet},staff:{...D.staff,...d.staff},missions:Array.isArray(d.missions)?d.missions.filter(m=>MT[m.k]):[]}}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){const D=def();S={...D,...d,lv:{...D.lv,...d.lv},rooms:{...D.rooms,...d.rooms},fleet:{...D.fleet,...d.fleet},staff:{...D.staff,...d.staff},missions:Array.isArray(d.missions)?d.missions.filter(m=>MT[m.k]):[]};if(!d.onboarding)S.onboarding={checkedTimetable:true,openedShop:true,usedSignalPriority:true,dismissed:true}}}catch(e){}
 
 const fmt=n=>{if(!isFinite(n))return '∞';if(n<1000)return n<100&&n%1?(Math.floor(n*10)/10)+'':Math.floor(n)+'';const u=['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};

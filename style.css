@@ -446,3 +446,24 @@ body.minimal #seaPop{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}bo
 
 #seaB b{font-weight:700}
 @media(max-width:1600px){body.desk #topbar #seaB .st{display:none}}
+/* live map tabs + station flow canvas */
+.nettabs{display:flex;gap:4px;margin:0 0 8px}
+.nettabs button{border:0;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);cursor:pointer}
+.nettabs button[aria-selected=true]{background:var(--blue);color:#fff}
+#flowCv{width:100%;max-width:520px;aspect-ratio:330/300;display:block;margin:0 auto;border-radius:12px}
+#flowCv[hidden],.netwrap[hidden]{display:none}
+body.minimal .nettabs button[aria-selected=true]{background:#12808f}
+/* onboarding checklist */
+#obCard{position:absolute;left:8px;top:104px;z-index:3;width:228px;background:#fff;color:#163a44;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.14);font-size:12.5px;overflow:hidden}
+#obCard[hidden]{display:none}
+body.desk #obCard{top:12px}
+#obCard .obh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#13232b;color:#fff;padding:7px 10px;font:inherit;cursor:pointer;text-align:left}
+#obCard .obh span{margin-left:auto;font-size:11px;color:#ffd23f;font-weight:700}#obCard .obh i{font-style:normal}
+#obCard ol{list-style:none;margin:0;padding:6px 8px 2px}
+#obCard li{display:flex;align-items:center;gap:8px;padding:4px 0}
+#obCard li button{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #2f80ed;background:#fff;color:#2f80ed;font:inherit;font-weight:700;font-size:11px;cursor:pointer}
+#obCard li.done button{background:#2fa86b;border-color:#2fa86b;color:#fff}#obCard li.done span{text-decoration:line-through;opacity:.6}
+#obCard .obskip{border:0;background:none;color:#7b8a91;font:inherit;font-size:11px;padding:2px 10px 8px;cursor:pointer}
+#obCard .obdone{padding:4px 10px 9px;color:#2fa86b;font-weight:600}#obCard .obdone button{border:0;border-radius:7px;background:#2fa86b;color:#fff;font:inherit;font-size:11px;padding:3px 8px;margin-left:4px;cursor:pointer}
+body.minimal #obCard{border:1.5px solid #d5dbd9;border-radius:8px;color:#2f3a40}body.minimal #obCard .obh{background:#fff;color:#2f3a40;border-bottom:1.5px solid #d5dbd9}body.minimal #obCard .obh span{color:#12808f}
+body.minimal #obCard li button{border-color:#12808f;color:#12808f}body.minimal #obCard li.done button{background:#12808f;border-color:#12808f;color:#fff}
