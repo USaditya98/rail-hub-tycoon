@@ -28,7 +28,7 @@ $('oPax').addEventListener('input',e=>{OPS().pax=+e.target.value;$('oPaxV').text
 for(const b of document.querySelectorAll('#oFreq button'))b.addEventListener('click',()=>{OPS().f=+b.dataset.v;opsFill()});
 $('oReal').addEventListener('click',()=>{Object.assign(OPS(),{a:300,b:30,sa:360,sb:1320});opsFill();toast('Real-world hours: trains 05:00 to 00:30, shops 06:00 to 22:00')});
 // fare paid once, at the desk or gate: base by rider type plus a share that depends on the booked train
-function fareOf(r){const t=r.bty,f=t?t.fare*tierFare(t):1,base=r.type==='season'?.7:RTYPES[r.type||'commuter'].pay;return ticket()*(base+.6*f+(r.type==='business'&&t&&ncars(t)>=4?.9*f:0))}
+function fareOf(r){const t=r.bty,f=t?t.fare*tierFare(t):1,base=r.type==='season'?.7:RTYPES[r.type||'commuter'].pay;return ticket()*(base+.6*f+(r.type==='business'&&t&&ncars(t)>=4?.9*f:0))*(r.type==='business'&&loungeOpen()?1.1:1)}
 // next time a projected train may run: inside service hours and under today's train limit
 function svcNext(m,k){const o=OPS();let t=m;if(o.a!==o.b){const h=((t%1440)+1440)%1440;if(!inWin(h,o.a,o.b))t+=((o.a-h)%1440+1440)%1440}
  if(o.day>0&&Math.floor(t/1440)===dayN()&&trToday()+k>=o.day)t=(dayN()+1)*1440+(o.a!==o.b?o.a:0);return t}

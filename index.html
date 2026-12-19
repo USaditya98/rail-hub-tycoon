@@ -117,6 +117,7 @@
  <div class="shead"><h2 id="ttbH">Daily timetable</h2><button type="button" id="ttbX" aria-label="Close timetable">×</button></div>
  <div class="srow"><span id="ttbN"></span><div class="seg" id="ttMode"><button type="button" data-v="auto">Auto</button><button type="button" data-v="custom">Custom</button></div></div>
  <div class="tadd"><select id="taTy" aria-label="Train"></select><input type="time" id="taDep" value="06:00" aria-label="Departure time"><select id="taPl" aria-label="Platform"></select><select id="taFr" aria-label="From"></select><span>→</span><select id="taTo" aria-label="To"></select><button type="button" id="taAdd">Add train</button></div>
+ <div class="tasug" id="taSug" role="status"></div>
  <div class="ttscroll"><table class="ttt"><thead><tr><th>No.</th><th>Train</th><th>Route</th><th>Arr</th><th>Dep</th><th>Pf</th><th></th></tr></thead><tbody id="ttbRows"></tbody></table></div>
  <p class="snote">Auto builds the timetable from your fleet, upgrades and operations settings. Adding or removing a train switches to Custom. Trains that are parked or not owned are greyed out and don't run.</p>
 </div></div>
@@ -155,6 +156,7 @@
 <script src="js/mood.js"></script>
 <script src="js/season.js"></script>
 <script src="js/flow.js"></script>
+<script src="js/routing.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

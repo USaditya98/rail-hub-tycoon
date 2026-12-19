@@ -54,7 +54,7 @@ const toDoor=(x,ex)=>[[x,814],[ex,814],[ex,696],[ex,684]];
 let quick=3;
 function mkQueued(){const i=deskQ.length,[qx,qy]=qpos(i);const r={x:qx+Math.random()*4-2,y:qy,st:'q',ex:LAY.ent,path:[],t:0,c:pick(SHIRTS),s:pick(SKIN),bag:Math.random()<.3,ph:Math.random()*6,mv:0,age:1,vip:false,type:'commuter'};riders.push(r);deskQ.push(r)}
 function mk(vip){const ex=LAY.ent+Math.random()*28-14,near=quick>0||S.served<25;if(quick>0)quick--;const sx=near?cl(ex+Math.random()*80-40,20,380):20+Math.random()*360,open=KIOSKS.filter(o=>S.rooms[o.k]&&shopOpen()),ko=!near&&open.length&&Math.random()<.45?pick(open):null;const r={x:sx,y:near?716:842,st:'pre',ex,kio:ko,path:near?[[ex,696],[ex,684]]:ko?[[sx,814],[ko.front[0]+Math.random()*10-5,ko.front[1]]]:toDoor(sx,ex),t:0,c:vip?'#ffd23f':pick(SHIRTS),s:pick(SKIN),bag:!vip&&Math.random()<.3,ph:Math.random()*6,mv:0,age:0,vip:!!vip};if(!vip)dressRider(r,riderType());else r.type='business';riders.push(r)}
-function move(r,tx,ty,dt){const dx=tx-r.x,dy=ty-r.y,d=Math.hypot(dx,dy),st=46*F.walk(S.lv.walk)*dt;if(d<=st){r.x=tx;r.y=ty;return true}r.x+=dx/d*st;r.y+=dy/d*st;r.mv=1;return false}
+function move(r,tx,ty,dt){const dx=tx-r.x,dy=ty-r.y,d=Math.hypot(dx,dy),st=46*F.walk(S.lv.walk)*dt*(r.hurry?1.6:1);if(d<=st){r.x=tx;r.y=ty;return true}r.x+=dx/d*st;r.y+=dy/d*st;r.mv=1;return false}
 function follow(r,dt){while(r.path.length){const p=r.path[0];if(move(r,p[0],p[1],dt))r.path.shift();else return false}return true}
 const qpos=i=>[LAY.q.x+LAY.q.dx*i,LAY.q.y+LAY.q.dy*i];
 const inside=o=>[o.x+22+Math.random()*(o.w-44),o.y+32+Math.random()*(o.h-50)];

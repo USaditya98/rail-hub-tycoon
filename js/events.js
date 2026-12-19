@@ -131,5 +131,5 @@ function opsTick(){SEA=seasonOf(NOW());refreshDests();rateTick();
  CANC=CANC.filter(c=>c.until>NOW());if(BUS&&NOW()>BUS.until)BUS=null;
  const now=NOW();let xf=0;const cd=new Set(CANC.map(c=>c.dest));
  for(const r of riders){if(!r.dest||r.alight)continue;if(!DESTS.has(r.dest)){if((r.st==='plat'||r.st==='up')&&!cd.has(r.dest)){S.missed=(S.missed||0)+1;EVL.miss.push([now,1])}book(r);continue}
-  if(r.st==='plat'&&!r.path.length&&xf<6&&S.plat3){const i=destIsl(r.dest);if(i&&i!==(r.isl||1)){r.st='xfer';r.to=i;r.path=[[pick(LAY.e)+Math.random()*16-8,(r.isl||1)===2?-80:110]];xf++}}}
- const len0=110+10*70+60,frtOK=!TR.some(T=>T.frt)&&now-LASTFRT>45&&!/rush/.test(period(now).n);for(const T of TR){if(!frtOK||!opened(T)||T.st!=='away'||!T.nx||T.frt)continue;const ahead=T.dep-(T.nx.dwell*TF)-ARR-now;if(ahead>(W0+len0)/230+1.5&&Math.random()<.03){startFreight(T);break}}}
+  if(r.st==='plat'&&!r.path.length&&xf<6&&S.plat3){const i=destIsl(r.dest);if(i&&i!==(r.isl||1)){r.st='xfer';r.hurry=1;r.to=i;r.path=[[pick(LAY.e)+Math.random()*16-8,(r.isl||1)===2?-80:110]];xf++}}}
+ const len0=110+10*70+60,frtOK=!FRW&&!TR.some(T=>T.frt)&&now-LASTFRT>45&&!/rush/.test(period(now).n);for(const T of TR){if(!frtOK||!opened(T)||T.st!=='away'||!T.nx||T.frt)continue;const ahead=T.dep-(T.nx.dwell*TF)-ARR-now;if(ahead>(W0+len0)/230+8&&Math.random()<.03){warnFreight(T,now);break}}}

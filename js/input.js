@@ -44,7 +44,7 @@ function setTurn(){TF=turnF();ARR=5.7*TF;OUTT=4.3*TF}
 const tTime=tr=>'Waits <em>'+(interval()*tr.wait).toFixed(1)+'s</em> · stops '+(tr.dwell*TF).toFixed(1).replace('.0','')+'s'+(tr.wait<1?' · frequent':tr.wait>1.4?' · rare':'');
 function timetable(lim){const now=NOW(),f=fleet(),rows=[],fr=[];let n=G.n,pc=0;
  for(const T of TR){const pl=TNUM.get(T);if(!opened(T))continue;
-  if(T.st==='away'){if(!T.nx){fr.push({pl,sched:now,dep:now});continue}const ty=T.nx;rows.push({pl,ty,dest:T.dest,sched:T.sched,delay:T.delay,dep:T.dep,chg:T.chgFrom,s:T.dep-(ty.dwell*TF)-ARR-now<1.5?'due':''})}
+  if(T.st==='away'){if(!T.nx){fr.push({pl,sched:now,dep:now});continue}const ty=T.nx;rows.push({pl,ty,dest:T.dest,sched:T.sched,delay:T.delay,dep:T.dep,chg:T.chgFrom,crew:T.crewWait,s:T.dep-(ty.dwell*TF)-ARR-now<1.5?'due':''})}
   else rows.push({pl,ty:T.ty,dest:T.dest,sched:T.sched,delay:T.delay,dep:T.dep,chg:T.curChg,s:T.st==='in'?'a':T.st==='stop'?'b':T.st==='closing'?'c':'d'});
   if(T.q2){const q=T.q2;rows.push({pl,ty:q.nx,dest:q.dest,sched:q.sched,delay:q.delay,dep:q.dep,chg:q.chgFrom,s:''});fr.push({pl,sched:q.sched,dep:Math.max(q.dep,now)})}else fr.push({pl,sched:T.sched,dep:Math.max(T.dep,now),nxt:T.st==='away'})}
  for(const u of ttUpcoming(now,8,rows))rows.push(u);

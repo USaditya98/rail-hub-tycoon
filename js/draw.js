@@ -104,7 +104,7 @@ function drawRoom(o){const lv=S.rooms[o.k],cx=o.x+o.w/2,cy=o.y+o.h/2;
  else{box(o.x,o.y,o.w,o.h,6,'rgba(255,255,255,.5)','#c3cfd2',2);txt(o.name,o.x+8,o.y+14,10,'#97aab0');lock(cx,cy-(o.h<100?8:14));const can=S.coins>=o.unlock,pw=78,py=cy+(o.h<100?6:10);
   box(cx-pw/2,py,pw,22,7,can?'#2f80ed':'#9fb2c2');if(can){box(cx-pw/2,py+19,pw,3,1.5,'#1d5fbf')}coin(cx-pw/2+13,py+11,6);txt(fmt(o.unlock),cx+7,py+15.5,12.5,'#fff','center',700)}}
 
-function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0,dr=T.dir;
+function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y=T.y0+(T.yo||0),dr=T.dir;
  const NC=ncars(y);for(let k=0;k<NC;k++){const x=T.x+k*127,front=dr<0?k===0:k===NC-1;if(k<NC-1){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}
   box(x+2,Y+3,123,44,10,'rgba(0,0,0,.15)');
   rr(x,Y,123,44,front?16:8);ctx.fillStyle=y.col;ctx.fill();if(y.k==='bullet'||y.mag){ctx.strokeStyle='#c9d3de';ctx.lineWidth=1;ctx.stroke()}if(y.mag){ctx.globalAlpha=.5+.3*Math.sin(simT*8);ctx.fillStyle='#ff2e63';ctx.fillRect(x+6,Y+44,111,2.5);ctx.globalAlpha=1}

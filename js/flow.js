@@ -12,7 +12,7 @@ function flowTick(dt){if(!flowOn||!svcOpen())return;const want=Math.min(50,Math.
  while(flowAcc>.25){flowAcc-=.25;if(FD.length<want){const sh=flowShops().filter(s=>s.open),d={x:20+Math.random()*290,y:FLH-18,c:pick(['#8fa9b8','#a3b7a0','#c2a98f','#b0a3c9']),sp:55+Math.random()*25,st:'go'};
   if(sh.length&&Math.random()<.4){const s=pick(sh);d.tx=s.x+Math.random()*50;d.ty=s.y+10+Math.random()*12;d.st='shop';d.wait=.6+Math.random()*1.4}else if(!flowTarget(d)){d.tx=40+Math.random()*250;d.ty=230+Math.random()*12;d.st='lobby'}FD.push(d)}}
  for(let i=FD.length-1;i>=0;i--){const d=FD[i];if(d.st==='gone'){d.a=(d.a??1)-dt*2;if(d.a<=0)FD.splice(i,1);continue}
-  const dx=d.tx-d.x,dy=d.ty-d.y,L=Math.hypot(dx,dy),s=d.sp*dt;if(L>s){d.x+=dx/L*s;d.y+=dy/L*s;continue}d.x=d.tx;d.y=d.ty;
+  const dx=d.tx-d.x,dy=d.ty-d.y,L=Math.hypot(dx,dy),s=d.sp*dt*(d.T&&(d.T.chgFrom||d.T.curChg)?1.6:1);if(L>s){d.x+=dx/L*s;d.y+=dy/L*s;continue}d.x=d.tx;d.y=d.ty;
   if(d.st==='shop'){d.wait-=dt;if(d.wait<=0&&!flowTarget(d)){d.tx=40+Math.random()*250;d.ty=230+Math.random()*12;d.st='lobby'}}
   else if(d.st==='lobby'){flowTarget(d)}
   else if(d.st==='plat'&&(d.T.st==='out'||d.T.st==='away'&&!d.T.nx))d.st='gone'}}

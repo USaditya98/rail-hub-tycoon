@@ -467,3 +467,12 @@ body.desk #obCard{top:12px}
 #obCard .obdone{padding:4px 10px 9px;color:#2fa86b;font-weight:600}#obCard .obdone button{border:0;border-radius:7px;background:#2fa86b;color:#fff;font:inherit;font-size:11px;padding:3px 8px;margin-left:4px;cursor:pointer}
 body.minimal #obCard{border:1.5px solid #d5dbd9;border-radius:8px;color:#2f3a40}body.minimal #obCard .obh{background:#fff;color:#2f3a40;border-bottom:1.5px solid #d5dbd9}body.minimal #obCard .obh span{color:#12808f}
 body.minimal #obCard li button{border-color:#12808f;color:#12808f}body.minimal #obCard li.done button{background:#12808f;border-color:#12808f;color:#fff}
+/* routing upgrades */
+.tasug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin:-2px 0 8px;color:#c62828}
+.tasug:empty{display:none}
+.tasug button{border:0;border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;background:#2fa86b;color:#fff;cursor:pointer}
+#tt td .pcb{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:#ffb300;color:#3a2a00;font-size:10.5px;font-weight:700}
+.crewb{display:inline-block;padding:3px 8px;border-radius:7px;background:#fdecea;color:#c62828;font-size:11.5px;font-weight:700}
+body.minimal #tt td .pcb{background:#fff;border:1.5px solid #d9a441;color:#a66b00}
+body.minimal .crewb{background:#fff;border:1.5px solid #d63031;color:#d63031}
+body.minimal .tasug button{background:#12808f}

@@ -8,7 +8,7 @@ const lateHeld=()=>TR.filter(T=>opened(T)&&(T.delay||0)>=6&&(T.st==='in'||(T.st=
 function moodTick(dt){moodAcc+=dt;if(moodAcc<1)return;moodAcc-=1;let m=MOOD();for(const k in MNEG)MNEG[k]*=.9;if(!svcOpen()){S.mood=m;return}
  m+=(70-m)*.02;const d=lateHeld();if(d){m-=.4*d;MNEG.delay+=.4*d}
  if(!ROOMS.concat(KIOSKS).some(o=>S.rooms[o.k]&&shopOpen())){m-=.2;MNEG.shops+=.2}
- if(typeof pkFull==='function'&&pkFull()){m-=.15;MNEG.park+=.15}S.mood=cl(m,0,100)}
+ if(typeof pkFull==='function'&&pkFull()){m-=.15;MNEG.park+=.15}if(loungeOpen()&&riders.some(r=>r.type==='business'))m+=.05;S.mood=cl(m,0,100)}
 function moodDep(T){if(!T.delay&&!T.ty.special)S.mood=cl(MOOD()+.5,0,100)}
 function moodTop(){const k=Object.keys(MNEG).reduce((a,b)=>MNEG[b]>MNEG[a]?b:a);return MNEG[k]>.05?{delay:'Delayed trains',shops:'No open shops',park:'Parking full'}[k]:null}
 // badge + popover
