@@ -436,3 +436,13 @@ body.minimal.desk #topbar #moodB.mood-g b{color:#2fa86b}body.minimal.desk #topba
 #moodPop[hidden]{display:none}#moodPop .neg{color:#ff8a80}#moodPop .ok{color:#5fe0a0}
 body.minimal #moodPop{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}body.minimal #moodPop .neg{color:#d63031}body.minimal #moodPop .ok{color:#2fa86b}
 @media(max-width:1420px){body.desk #topbar #moodB .mbar{display:none}}
+/* season pill */
+#seaB{position:absolute;left:96px;top:58px;cursor:pointer;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+body.desk #topbar #seaB{position:static;font-size:12px;padding:4px 10px}
+#seaPop{position:fixed;z-index:8;min-width:200px;max-width:250px;background:#13232b;color:#e8f1f4;border-radius:12px;padding:8px 12px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}
+#seaPop[hidden]{display:none}#seaPop .fr{display:flex;justify-content:space-between;gap:14px;padding:1px 0}#seaPop .pos{color:#5fe0a0}#seaPop .neg{color:#ff8a80}#seaPop p{margin:5px 0 0;font-size:11.5px;color:#9fb6c0}
+body.minimal #seaPop{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}body.minimal #seaPop .pos{color:#2fa86b}body.minimal #seaPop .neg{color:#d63031}body.minimal #seaPop p{color:#7b8689}
+#sSeason{font:inherit;font-size:13px;padding:3px 6px;border:1px solid #c9d6da;border-radius:8px;background:#fff;color:#163a44}
+
+#seaB b{font-weight:700}
+@media(max-width:1600px){body.desk #topbar #seaB .st{display:none}}

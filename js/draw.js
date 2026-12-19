@@ -63,7 +63,7 @@ function floorImg(t){if(FLOOR[t.name])return FLOOR[t.name];const k=3,c=document.
  return FLOOR[t.name]=c}
 const OUT=[];for(const side of [-1,1])for(let y=225;y<690;y+=62)for(let j=0;j<3;j++)OUT.push([side<0?-214-j*52-((y*7)%20):614+j*52+((y*11)%20),y+((j*23)%30),.9+((y+j)%3)*.15]);
 let WX=[];
-const wxKind=()=>CEV&&CEV.fx&&CEV.fx!=='fog'?CEV.fx:TH.wx;
+const wxKind=()=>CEV&&CEV.fx&&CEV.fx!=='fog'?CEV.fx:(seaWx()||TH.wx);
 function weather(dt){const k=wxKind();if(!k||RM||SET().wx===0||MIN){WX=[];return}if(WX.k!==k){WX=[];WX.k=k}const n=(k==='rain'||k==='sand'?90:60)*(CEV&&CEV.k==='storm'?1.8:1),{L,R,T,B}=view;
  while(WX.length<n)WX.push({x:L+Math.random()*(R-L),y:T+Math.random()*(B-T),p:Math.random()*6,c:k==='leaves'?pick(['#e0702e','#f2a33a','#c9452a']):k==='petals'?pick(['#f7b3cc','#ffd6e5']):k==='sand'?pick(['#d9a35c','#e8bf7a']):'#fff'});
  for(const w of WX){if(k==='sand'){w.x+=220*dt;w.y+=25*dt}else if(k==='rain'){w.y+=300*dt;w.x-=40*dt}else{w.y+=(k==='snow'?24:30)*dt;w.x+=Math.sin(simT*1.5+w.p)*14*dt+(k==='snow'?0:10*dt)}if(w.y>B+10||w.x<L-20||w.x>R+20){w.y=T-10;w.x=L+Math.random()*(R-L+40)}}}
@@ -206,7 +206,7 @@ function draw(){
   if(CEV.k==='fest'){for(const yb of [216,702]){ctx.strokeStyle='rgba(60,60,60,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(8,yb);ctx.lineTo(392,yb);ctx.stroke();for(let i=0,x=10;x<390;x+=14,i++){ctx.fillStyle=MAG[i%6];ctx.beginPath();ctx.moveTo(x,yb);ctx.lineTo(x+10,yb);ctx.lineTo(x+5,yb+9);ctx.fill()}}}
   if(CEV.k==='market'){box(140,820,120,15,6,'#ff5a3c');txt('Weekend market today',200,831,9,'#fff','center')}}
  const hh=((NOW()/60)%24+24)%24,dk=hh<5?.4:hh<6.5?.4*(6.5-hh)/1.5:hh<18.5?0:hh<20.5?.4*(hh-18.5)/2:.4,NA=SET().night===0||MIN?0:Math.max(TH.night||0,dk);
- {const tw=Math.max(0,1-Math.abs(hh-6.2)/1.2,1-Math.abs(hh-18.8)/1.2);if(tw>0){ctx.fillStyle='rgba(255,140,60,'+(tw*.12)+')';ctx.fillRect(L,Tp,cw,B-Tp)}}
+ seaTint(L,Tp,cw,B-Tp);{const tw=Math.max(0,1-Math.abs(hh-6.2)/1.2,1-Math.abs(hh-18.8)/1.2);if(tw>0){ctx.fillStyle='rgba(255,140,60,'+(tw*.12)+')';ctx.fillRect(L,Tp,cw,B-Tp)}}
  if(NA>.02){ctx.fillStyle='rgba(12,14,48,'+NA+')';ctx.fillRect(L,Tp,cw,B-Tp);ctx.globalCompositeOperation='lighter';for(const [x,y] of [[60,104],[140,104],[260,104],[340,104]].concat(S.plat3?[[60,-86],[340,-86]]:[]))glow(x,y,30,'rgba(255,220,140,1)',.35);for(const o of ROOMS)if(S.rooms[o.k])glow(o.x+o.w/2,o.y+o.h/2,60,'rgba(255,214,150,1)',.18);if(TH.deco==='neon'){for(const [x,y,c] of [[60,712,'#ff4fd8'],[340,712,'#3ff0ff'],[200,205,'#b26bff']])glow(x,y,40,c,.35)}for(const T of TR)if(T.ty&&T.st!=='away'){const hx=T.dir<0?T.x:T.x+tlen(T.ty);glow(hx,T.y0+22,60,'rgba(255,240,180,1)',.4)}ctx.globalCompositeOperation='source-over'}
  if(rushOn()||boostOn()){ctx.fillStyle='rgba(255,183,3,.08)';ctx.fillRect(L,Tp,cw,B-Tp)}
  // screen space

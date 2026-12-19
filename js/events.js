@@ -97,7 +97,7 @@ const stars=()=>{const n=Math.round((S.rating??70)/20);return 'â˜…'.repeat(n)+'â
 const FP=[{n:'Budget',p:.8,d:1.2},{n:'Standard',p:1,d:1},{n:'Premium',p:1.3,d:.78}];
 const fpol=()=>FP[S.fp??1],offpk=()=>!!S.offpk&&!/rush/.test(period(NOW()).n);
 const priceM=()=>fpol().p*(offpk()?.7:1);
-const demandM=()=>(SEA?SEA.riders:1)*fpol().d*(offpk()?1.25:1)*(S.lifts?1.12:1)*(S.toilets?1.04:1);
+const demandM=()=>(SEA?SEA.riders:1)*(typeof SM==='function'?SM().demandMult:1)*fpol().d*(offpk()?1.25:1)*(S.lifts?1.12:1)*(S.toilets?1.04:1);
 // money out
 const costLog=[];const tb=()=>F.fare(S.lv.fare)*cityM();
 function spend(a,label){a=Math.min(a,S.coins);if(!(a>0))return;S.coins-=a;costLog.push([simT,a,label])}

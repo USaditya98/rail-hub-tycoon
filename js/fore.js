@@ -13,7 +13,7 @@ const foreV=(o,l)=>o.inc*1.15**(l-1)*ms(l)*cityM()*lvM();
 const foreCost=(o,l)=>Math.round(o.unlock*.4*1.19**(l-1));
 const foreRid=()=>1+Math.min(.6,FORE.reduce((a,o)=>a+(o.rid&&FL(o.k)?o.rid+.01*(FL(o.k)-1):0),0));
 let foreAcc=0;
-function foreTick(dt){foreAcc+=dt;if(foreAcc<1)return;foreAcc-=1;for(const o of FORE){const l=FL(o.k);if(l)earn(foreV(o,l),o.x+o.w/2,o.y+40,'#8ff0c8')}}
+function foreTick(dt){foreAcc+=dt;if(foreAcc<1)return;foreAcc-=1;for(const o of FORE){const l=FL(o.k);if(l)earn(foreV(o,l)*shopSeaM(o.k),o.x+o.w/2,o.y+40,'#8ff0c8')}}
 function buyFore(o,n,c){S.fore=S.fore||{};const l=FL(o.k);if(S.coins<c)return;S.coins-=c;if(!l){S.fore[o.k]=1;burst(o.x+o.w/2,o.y+o.h/2);sfx('unlock');toast(o.name+' is open')}else S.fore[o.k]=gainLv(o.name,l,l+n);sig=''}
 function foreItems(){return [{sec:'Station forecourt'}].concat(FORE.map(o=>{const l=FL(o.k);if(!l)return {id:'f_'+o.k,n:o.name,lv:'Locked',eff:o.d+'<br>Earns '+fmt(foreV(o,1))+'/min'+(o.rid?' · +'+Math.round(o.rid*100)+'% riders':''),cost:o.unlock,tag:'Build',can:S.coins>=o.unlock,act:()=>buyFore(o,1,o.unlock)};
  const [n,c]=bulk(q=>foreCost(o,q),l,60),mx=l>=60;return {id:'f_'+o.k,n:o.name,lv:mx?'Max':'Lv '+l,eff:fmt(foreV(o,l))+'/min'+(mx?'':' → <em>'+fmt(foreV(o,l+n))+'</em>')+(o.rid?'<br>+'+Math.round((o.rid+.01*(l-1))*100)+'% riders':'')+'<br>Doubles every 10 levels'+(mx?'':msTxt(l)),cost:mx?null:c,tag:n>1?'×'+n:'',can:!mx&&S.coins>=c,mx,act:()=>buyFore(o,n,c)}}))}
