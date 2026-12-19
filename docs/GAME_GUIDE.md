@@ -487,7 +487,7 @@ A new station starts a guided tutorial: a dark card at the bottom of the screen 
 
 ## Incidents
 
-Every hour or two of game time (during service hours) something happens and a card pops up on the right. You choose what to do before the red timer runs out. If you don't choose in time, the last (default) option happens.
+About once per game day (during service hours) something happens and a card pops up on the right. You choose what to do before the red timer runs out. If you don't choose in time, the last (default) option happens.
 
 | Incident | Choices |
 |---|---|

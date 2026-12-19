@@ -1,5 +1,5 @@
 // ---------- Incidents: random operational problems with a timed choice ----------
-// Every 50–110 game minutes in service hours (after the tutorial), one applicable incident pops up as a card (#incCard).
+// About once per game day (20–28 game h; first one 1–3 h after the tutorial) in service hours (after the tutorial), one applicable incident pops up as a card (#incCard).
 // Each option has a cost/reward/delay/mood effect; if the timer (45 real s while unpaused) runs out, the default (last) option runs.
 // Stats in S.inc {n, ok}; next due S.incNext (game minute). Settings toggle S.set.inc (default on).
 let INC=null;
@@ -43,8 +43,8 @@ function IS(){if(!S.inc)S.inc={n:0,ok:0};return S.inc}
 const incOn=()=>!S.set||S.set.inc!==0;
 function incTick(){if(INC){if(SPEED>0){INC.left-=.5;const b=document.querySelector('#incCard .ib i');if(b)b.style.width=Math.max(0,INC.left/45*100)+'%'}if(INC.left<=0)incPick(INC.opts.length-1,1);return}
  if(!incOn()||startOn||(typeof tutActive==='function'&&tutActive())||!svcOpen()||SPEED===0)return;
- const now=NOW();if(S.incNext==null||S.incNext-now>200){S.incNext=now+50+Math.random()*60;return}if(now<S.incNext)return;
- S.incNext=now+50+Math.random()*60;const pool=INCS.map(i=>[i,i.w()]).filter(([,c])=>c);if(!pool.length)return;
+ const now=NOW(),day=()=>now+1200+Math.random()*480;if(S.incNext==null||S.incNext-now>1800){S.incNext=S.incNext==null?now+60+Math.random()*120:day();return}if(now<S.incNext)return;
+ S.incNext=day();const pool=INCS.map(i=>[i,i.w()]).filter(([,c])=>c);if(!pool.length)return;
  const [i,c]=pool[Math.floor(Math.random()*pool.length)],T=c===true?null:c;incShow(i,T)}
 function incShow(i,T){const opts=i.o(T),el=incEl();INC={i,T,opts,left:45};sfx('event');
  el.innerHTML=`<div class="ih"><span>${i.ic}</span><b>${i.h}</b></div><p>${i.p(T)}</p>${opts.map((o,k)=>`<button data-k="${k}"><b>${o.t}</b><small>${o.d}</small></button>`).join('')}<div class="ib"><i></i></div><div class="id">Default if no choice: ${opts[opts.length-1].t}</div>`;el.hidden=false}
