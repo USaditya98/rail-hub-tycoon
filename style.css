@@ -388,3 +388,14 @@ body.minimal:not(.desk) #rush{font-size:14px}
 body.minimal #finPop{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
 body.minimal #finPop .fh,body.minimal #finPop p{color:#7b8689}
 body.minimal #finPop .pos{color:#2fa86b}body.minimal #finPop .neg{color:#d63031}
+/* delay colours on the departures board, priority toggle in the signal box */
+#tt td.st.warn{color:#ffb300;font-weight:700}
+#tt td.st .bdg{display:inline-block;border-radius:6px;padding:0 5px;margin-right:4px;font-size:11px;font-weight:700;background:rgba(255,179,0,.18);color:#ffb300}
+#tt td.st.late .bdg{background:rgba(255,82,82,.2);color:#ff6b6b}
+#tt td.st.late{color:#ff6b6b}
+body.minimal #tt td.st.warn{color:#b7791f}body.minimal #tt td.st.warn .bdg{background:#fdf1d8;color:#b7791f}
+body.minimal #tt td.st.late{color:#d63031}body.minimal #tt td.st.late .bdg{background:#fde3e3;color:#d63031}
+#sigRows button.pri{background:#eceff1;color:#455a64}
+#sigRows button.pri.on{background:#ffb300;color:#3a2a00}
+body.minimal #sigRows button.pri{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
+body.minimal #sigRows button.pri.on{background:#12808f;color:#fff;border-color:#12808f}

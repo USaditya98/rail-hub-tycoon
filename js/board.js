@@ -24,7 +24,7 @@ function setTTView(v){ttView=v;for(const b of document.querySelectorAll('#tt .tt
 for(const b of document.querySelectorAll('#tt .ttv button'))b.addEventListener('click',()=>{sfx('click');setTTView(b.dataset.v)});
 function renderTT(){if($('tt').hidden)return;const now=NOW();$('ttClock').textContent=clk(now);$('ttPer').textContent=fmtDate(now)+' · '+(CEV?CEV.n:period(now).n)+(SEA?' · '+SEA.n:'');
  if(ttView==='log'){renderLog();return}if(ttView==='day'){renderDay();return}
- $('ttRows').innerHTML=timetable().map(e=>{const st=e.s==='x'?['late','Cancelled']:e.s==='b'?['b','Boarding']:e.s==='a'?['a','Arriving']:e.s==='c'?['d','Departing']:e.s==='d'?['d','Departed']:e.delay?['late','Exp '+clk(e.dep)]:e.s==='due'?['a','Due']:['ok','On time'];
+ $('ttRows').innerHTML=timetable().map(e=>{const st=e.s==='x'?['late','Cancelled']:e.s==='b'?['b','Boarding']:e.s==='a'?['a','Arriving']:e.s==='c'?['d','Departing']:e.s==='d'?['d','Departed']:e.delay?[e.delay>=6?'late':'warn','<span class="bdg">+'+e.delay+'</span> Exp '+clk(e.dep)]:e.s==='due'?['a','Due']:['ok','On time'];
   return '<tr><td>'+clk(e.sched)+'</td><td class="tn"><i style="background:'+e.ty.col+'"></i><b class="tno">'+trainNo(e.ty,e.sched)+'</b> '+e.ty.name+'</td><td class="to">'+e.dest+'</td><td class="pl'+(e.chg?' chg':'')+'">'+e.pl+(e.chg?'<small>was '+e.chg+'</small>':'')+'</td><td class="st '+st[0]+'">'+st[1]+'</td></tr>'}).join('')}
 function setTT(on){$('tt').hidden=!on;$('bTT').classList.toggle('on',on);$('bTT').setAttribute('aria-pressed',on);S.tt=on?1:0;renderTT()}
 $('bTT').addEventListener('click',()=>{sfx('click');setTT($('tt').hidden)});
@@ -34,7 +34,7 @@ function xferRiders(from,to,n){for(const r of riders){if(n<=0)break;if(r.st==='p
 function platChange(){if(!S.plat2)return;const now=NOW(),open=TR.filter(T=>opened(T)&&T.st==='away'&&T.nx&&!T.nx.special&&T.sched!=null&&!T.q2&&!T.chgFrom&&T.dep-(T.nx.dwell*TF)-ARR>now+1.5);if(open.length<2)return;
  const late=open.filter(T=>T.delay>=2);if(late.length&&Math.random()<.3){const A=pick(late),B=pick(open.filter(T=>T!==A));swapPlat(A,B,'late');return}
  if(Math.random()<.035){const A=pick(open),B=pick(open.filter(T=>T!==A));swapPlat(A,B,'ops')}}
-function swapPlat(A,B,why){const pa=TNUM.get(A),pb=TNUM.get(B),K=['nx','seq','dest','sched','delay','dep','svc'],a={},b={};for(const k of K){a[k]=A[k];b[k]=B[k]}
+function swapPlat(A,B,why){const pa=TNUM.get(A),pb=TNUM.get(B),K=['nx','seq','dest','sched','delay','dep','svc','prio'],a={},b={};for(const k of K){a[k]=A[k];b[k]=B[k]}
  for(const k of K){A[k]=b[k];B[k]=a[k]}A.chgFrom=pb;B.chgFrom=pa;
  for(const T of [A,B]){const md=NOW()+ARR+(T.nx.dwell*TF)+.6;if(T.dep<md){const x=Math.ceil(md-T.dep);T.delay+=x;T.dep+=x}}
  logChg(A,B);logChg(B,A);announceChange(B,pa,why);announceChange(A,pb,why);if(A.isl!==B.isl)xferRiders(A.isl,B.isl,5);S.pchg=(S.pchg||0)+1}

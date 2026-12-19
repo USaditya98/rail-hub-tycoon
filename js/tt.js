@@ -68,18 +68,20 @@ function netRender(){const here=cityName(S.city),H=PX(GEO[here]||[20,78]),run=ru
 let netIv=0;function openNet(){netRender();$('netbox').hidden=false;$('netX').focus();clearInterval(netIv);netIv=setInterval(()=>{if($('netbox').hidden){clearInterval(netIv);return}netRender()},1000)}
 $('netX').addEventListener('click',()=>{$('netbox').hidden=true});
 // ---------- signal box ----------
-function sigTick(){for(const T of TR){if(T.st!=='away')T.sigHold=0;if(T.st!=='stop')T.platHold=0;
+function sigTick(){for(const d of [-1,1]){const side=TR.filter(T=>opened(T)&&T.dir===d&&T.st==='in'),wait=side.filter(T=>T.rw);if(!wait.length)continue;if(!side.some(T=>!T.rw)){wait.sort((a,b)=>(b.prio||0)-(a.prio||0)||(a.rwAt||0)-(b.rwAt||0));const g=wait.shift();g.rw=0;g.hold=0}for(const T of wait)T.hold=Math.max(T.hold,.05)}
+ for(const T of TR){if(T.st!=='in')T.rw=0;if(T.st==='out')T.prio=0;if(T.st!=='away')T.sigHold=0;if(T.st!=='stop')T.platHold=0;
  if(T.st==='away'&&T.nx&&T.sigHold){const need=NOW()+ARR+T.nx.dwell*TF+1;if(T.dep<need){T.dep=need;T.delay=Math.max(0,Math.ceil(T.dep-T.sched))}}
  if(T.st==='stop'&&T.platHold&&T.dep<NOW()+1){T.dep=NOW()+1;T.delay=Math.max(0,Math.ceil(T.dep-T.sched))}}}
-function aspect(T){if(T.sigHold)return ['red','Held at signal'];if(T.st==='away'&&T.nx&&T.dep-T.nx.dwell*TF-ARR-NOW()<6)return ['yellow','Route set, train approaching'];if(T.st==='away')return ['green','Line clear'];if(T.st==='in')return ['yellow','Train entering'];return ['red','Platform occupied']}
+function aspect(T){if(T.sigHold)return ['red','Held at signal'];if(T.rw)return ['red','Waiting for a clear route'+(T.prio?' · priority':'')];if(T.st==='away'&&T.nx&&T.dep-T.nx.dwell*TF-ARR-NOW()<6)return ['yellow','Route set, train approaching'];if(T.st==='away')return ['green','Line clear'];if(T.st==='in')return ['yellow','Train entering'];return ['red','Platform occupied']}
 function sigRender(){const rows=TR.filter(opened).map(T=>{const p=TNUM.get(T),[c,a]=aspect(T),ty=T.st==='away'?T.nx:T.ty,no=ty?trainNo(ty,T.sched):'';let info=ty?no+' '+ty.name+' · '+(T.st==='away'?'due '+clk(T.dep):T.st==='in'?'arriving':T.st==='stop'?'boarding, departs '+clk(T.dep):'departing')+(T.delay?' (+'+T.delay+')':''):'No train scheduled';
-  let btn='';if(T.st==='away'&&T.nx&&!T.nx.special){btn+='<button type="button" data-a="sig" data-p="'+p+'">'+(T.sigHold?'Clear signal':'Hold at signal')+'</button>';const others=TR.filter(U=>U!==T&&opened(U)&&U.st==='away');if(others.length)btn+='<select data-a="mv" data-p="'+p+'" aria-label="Move to platform"><option value="">Move to…</option>'+others.map(U=>'<option value="'+TNUM.get(U)+'">Platform '+TNUM.get(U)+'</option>').join('')+'</select>'}
+  let btn='';if(((T.st==='away'&&T.nx)||T.st==='in')&&!(T.nx||T.ty).special)btn+='<button type="button" class="pri'+(T.prio?' on':'')+'" data-a="pri" data-p="'+p+'" aria-pressed="'+!!T.prio+'" title="Priority: released first when the route clears">'+(T.prio?'★':'☆')+' Priority</button>';if(T.st==='away'&&T.nx&&!T.nx.special){btn+='<button type="button" data-a="sig" data-p="'+p+'">'+(T.sigHold?'Clear signal':'Hold at signal')+'</button>';const others=TR.filter(U=>U!==T&&opened(U)&&U.st==='away');if(others.length)btn+='<select data-a="mv" data-p="'+p+'" aria-label="Move to platform"><option value="">Move to…</option>'+others.map(U=>'<option value="'+TNUM.get(U)+'">Platform '+TNUM.get(U)+'</option>').join('')+'</select>'}
   if(T.st==='stop'){btn+='<button type="button" data-a="ph" data-p="'+p+'">'+(T.platHold?'Release':'Hold at platform')+'</button><button type="button" data-a="go" data-p="'+p+'"'+(NOW()<(T.arrAt||0)+1.5?' disabled':'')+'>Send now</button>'}
   return '<div class="sigrow"><span class="asp '+c+'" title="'+a+'"></span><div><b>Platform '+p+'</b><small>'+info+'<br>'+a+'</small></div><div class="sbtns">'+btn+'</div></div>'}).join('');
  if($('sigRows').dataset.h!==rows){$('sigRows').dataset.h=rows;$('sigRows').innerHTML=rows}}
 const TP=p=>TR.find(T=>TNUM.get(T)===String(p));
 $('sigRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=TP(b.dataset.p);if(!T)return;sfx('click');
- if(b.dataset.a==='sig'){T.sigHold=T.sigHold?0:1;toast('Platform '+b.dataset.p+' signal '+(T.sigHold?'set to danger':'cleared'))}
+ if(b.dataset.a==='pri'){T.prio=T.prio?0:1;toast('Platform '+b.dataset.p+(T.prio?' train has priority':' priority removed'))}
+ else if(b.dataset.a==='sig'){T.sigHold=T.sigHold?0:1;toast('Platform '+b.dataset.p+' signal '+(T.sigHold?'set to danger':'cleared'))}
  else if(b.dataset.a==='ph'){T.platHold=T.platHold?0:1}
  else if(b.dataset.a==='go'&&T.st==='stop'){T.dep=NOW()+.6;T.delay=Math.max(0,Math.ceil(T.dep-T.sched));toast('Right away! Train '+trainNo(T.ty,T.sched)+' is leaving')}sigRender()});
 $('sigRows').addEventListener('change',e=>{const s=e.target.closest('select');if(!s||!s.value)return;const A=TP(s.dataset.p),B=TP(s.value);if(!A||!B||!A.nx||A.st!=='away'||B.st!=='away')return;
@@ -90,3 +92,6 @@ $('sigX').addEventListener('click',()=>{$('sigbox').hidden=true});
 for(const [b,f] of [['bTTb',openTTBox],['bNet',openNet],['bSig',openSig]])$(b).addEventListener('click',()=>{sfx('click');f()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['ttbox','netbox','sigbox'])if(!$(id).hidden){$(id).hidden=true;if(id==='ttbox')save();e.stopImmediatePropagation();return}},true);
 for(const id of ['ttbox','netbox','sigbox'])$(id).addEventListener('click',e=>{if(e.target.id===id){$(id).hidden=true;if(id==='ttbox')save()}});
+// delay refund: 5 min grace, then 5% of the fares on board per extra minute, at most 50%; booked as negative ticket income
+function delayRefund(T){const late=T.delay||0,pct=Math.min(.5,Math.max(0,late-5)*.05),f=T.fares||0;T.fares=0;if(!pct||!f)return;const a=Math.min(S.coins,f*pct);if(!(a>0))return;
+ S.coins-=a;S.earned-=a;S.life-=a;log.push([simT,-a,0]);S.refunds=(S.refunds||0)+a;if(pops.length<40)pops.push({x:200,y:T.y0+24,s:'−'+fmt(a)+' delay refund ('+Math.round(pct*100)+'%)',t:0,c:'#ff8a65'})}
