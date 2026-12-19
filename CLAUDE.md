@@ -43,6 +43,34 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 1 real second = 1 game minute (`NOW()` in minutes). Durations like `ARR`, `OUTT`, `dwell` are in game minutes. The clock keeps running while the game is closed (`offline()`).
 
+## Platform, train and track logic
+
+**Layout.** Four tracks, two island platforms. Each track belongs to one platform and one train object; trains never change track (the C–B crossover and the footbridges are drawn only).
+
+| Track | Train | Platform | y | Enters from | Unlock |
+|---|---|---|---|---|---|
+| D | `TD` | 4 | −180 | left (`dir` 1) | `S.plat4` |
+| C | `TC` | 3 | −50 | right (`dir` −1) | `S.plat3` |
+| B | `TB` | 2 | 10 | left (`dir` 1) | `S.plat2` |
+| A | `TA` | 1 | 140 | right (`dir` −1) | always open |
+
+Island 1 (y 70–140) serves P1/P2, island 2 (y −120 to −50) serves P3/P4; passengers reach them by escalator from the hall (`LAY.e`). `TNUM` maps train → platform number (strings '1'..'4'), `opened(T)` checks the unlock.
+
+**Timetable (`tt.js`).** Each service has fixed number, type, platform, departure minute, origin and destination, repeated daily. Auto mode (`ttBuild`) spaces services per platform by a headway of about `interval() × ty.wait × period().hw`, never shorter than `ARR + dwell + OUTT + 1.5`, inside service hours and under the daily limit. Custom mode lets the player add/remove services (rejects clashes on a platform). `reserve(T)` books the next unrun service for that platform (`S.ttDone` keyed `pl@absMinute`); the royal train keeps the old `_res0` scheduler.
+
+**State machine (`tickTrain` in `trains.js`).** `away → in → stop → closing → out → away`.
+1. `away`: booking sets `sched`, `delay`, `dep = sched + delay` (random small delays, storms, late previous train; worn trains can be cancelled). Entry starts at `dep − dwell − ARR` (`ARR` = 5.7 min) unless crew is short (`inService() ≥ drivers()`), `T.sigHold` is set, or the route is busy.
+2. `in`: approach slows near the stop point; speed × season `entrySpeedMult`. A held train first stops at the signal (`T.hold`).
+3. `stop`: alighting riders spawn; waiting riders on that island board up to capacity = carriage capacity × seats × coaches × Train editor limit (`lim`); trains with 4+ coaches keep 25% first class for business riders. Dwell is at least ~1.2 min plus crowd time, × season `dwellMult`; overrunning `sched` makes the train late. `T.platHold` keeps doors open, Send now sets `dep` to now.
+4. `closing`: doors shut 0.5 min before `dep`; riders still walking miss the train.
+5. `out`: logs the departure, adds wear (× season, halved with a depot), charges running cost per coach (`spend(...,'Trains')`), `delayRefund`, on-time streak, mood; then books the next service.
+
+**Signals and routes.** One train enters from each side at a time (P1+P3 share the right entry, P2+P4 the left). A train arriving while another enters from its side waits at the signal (`T.rw`, `T.rwAt`, delay announced); `sigTick` releases the waiting train with `T.prio` first, then the longest wait. Map signal lights are red while a train is entering, docked, held, or a freight train passes. Random signal holds (1–3 min) are likelier in storms and signal-failure events.
+
+**Delays.** 0 min: normal row, mood +0.5 on departure. 1–5 min: amber `+N` (board class `warn`), no penalty. 6+ min: red `+N` (`late`), refund 5% per minute over 5 of the fares on board (`T.fares`), max 50%, logged as negative ticket income; mood −0.4 per tick while waiting outside. Late trains recover time during boarding when they can; very late ones can trigger a platform swap (`platChange`, `swapPlat`, `movePlat`) with an announcement and riders walking across.
+
+**Other track traffic.** Freight/through trains (`T.frt`, `freightTick`) pass without stopping and turn the signal red. Parked or unowned trains in the timetable are skipped.
+
 ## Working conventions
 
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
