@@ -36,7 +36,7 @@ const OB=()=>{const o=S.onboarding&&typeof S.onboarding==='object'?S.onboarding:
 const obCard=document.createElement('div');obCard.id='obCard';$('stage').appendChild(obCard);let obOpen=innerWidth>=600;
 function obTick(){const o=OB();if(o.dismissed){obCard.hidden=true;return}
  if(!o.checkedTimetable&&!$('ttbox').hidden)o.checkedTimetable=true;if(!o.openedShop&&ROOMS.concat(KIOSKS).some(r=>S.rooms[r.k]))o.openedShop=true;if(!o.usedSignalPriority&&TR.some(T=>T.prio))o.usedSignalPriority=true;
- const n=OB_STEPS.filter(([k])=>o[k]).length;if(n===3&&!o.rewarded){o.rewarded=true;bonus(100*cityM());gainXP(25);sfx('claim');toast('Getting started complete · +'+fmt(100*cityM())+' coins, +25 XP')}
+ const n=OB_STEPS.filter(([k])=>o[k]).length;if(n===3&&!o.rewarded){o.rewarded=true;bonus(20*cityM());gainXP(25);sfx('claim');toast('Getting started complete · +'+fmt(20*cityM())+' coins, +25 XP')}
  const h='<button type="button" class="obh" data-ob="toggle" aria-expanded="'+obOpen+'"><b>Getting started</b><span>'+n+'/3</span><i>'+(obOpen?'▾':'▸')+'</i></button>'+(obOpen?'<ol>'+OB_STEPS.map(([k,l],i)=>'<li class="'+(o[k]?'done':'')+'"><button type="button" data-ob="'+i+'">'+(o[k]?'✓':(i+1))+'</button><span>'+l+'</span></li>').join('')+'</ol>'+(n===3?'<div class="obdone">All done! You earned a bonus. <button type="button" data-ob="dismiss">Dismiss</button></div>':'<button type="button" class="obskip" data-ob="dismiss">Hide checklist</button>'):'');
  if(obCard.dataset.h!==h){obCard.dataset.h=h;obCard.innerHTML=h}obCard.hidden=false}
 obCard.addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(!b)return;const a=b.dataset.ob;sfx('click');

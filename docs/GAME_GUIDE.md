@@ -293,7 +293,7 @@ A hint appears underneath when something is draining your money.
 
 ## 13. Parking and drop-off
 
-The **Parking & Drop-Off** card in the Station tab tracks two-wheelers, autos/taxis and cars:
+The **Parking & Drop-Off** card in the Station tab: build it first (₹1,500 × city), then it tracks two-wheelers, autos/taxis and cars:
 
 | Type | Starting slots | Fee | First upgrade |
 |---|---|---|---|

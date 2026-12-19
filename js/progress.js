@@ -6,7 +6,7 @@ const comboM=()=>1+.01*Math.min(15,S.combo||0);
 const LVGIFT=l=>l%10===0?{g:25,t:'Milestone crate'}:l%5===0?{g:10,t:'Big crate'}:{g:2+Math.floor(l/4)};
 let xpFlash=0;
 function gainXP(n){if(!booted||!(n>0))return;S.xp=(S.xp||0)+n;S.slv=S.slv||1;xpFlash=.6;
- while(S.xp>=xpNeed(S.slv)){S.xp-=xpNeed(S.slv);S.slv++;const r=LVGIFT(S.slv),c=Math.max(100,incMin()*(5+S.slv));S.gems+=r.g;bonus(c);sfx('unlock');burst(200,cam.y+140);
+ while(S.xp>=xpNeed(S.slv)){S.xp-=xpNeed(S.slv);S.slv++;const r=LVGIFT(S.slv),c=Math.max(10*tb(),incMin()*(2+S.slv*.5));S.gems+=r.g;bonus(c);sfx('unlock');burst(200,cam.y+140);
   rewardQ.push({art:'level',h:'Station level '+S.slv+'!',p:'All income is now +'+Math.round((lvM()-1)*100)+'% for good, in every city.'+(r.t?' You opened a '+r.t.toLowerCase()+'.':''),c,g:r.g})}}
 // on-time combo: each on-time departure +2% fare income (max +50%); a late train resets it
 function depDone(T){const ok=!T.delay;if(ok){S.combo=(S.combo||0)+1;if([5,10,25,50,100].includes(S.combo)){sfx('gem');S.gems+=S.combo>=25?5:2;toast(S.combo+' on-time trains in a row · +'+(S.combo>=25?5:2)+' gems')}S.bestCombo=Math.max(S.bestCombo||0,S.combo)}else{if((S.combo||0)>=5)toast('Late train · on-time streak of '+S.combo+' lost');S.combo=0}
@@ -15,7 +15,7 @@ function depDone(T){const ok=!T.delay;if(ok){S.combo=(S.combo||0)+1;if([5,10,25,
 const DAILY=[[3,10],[4,15],[5,20],[6,30],[8,40],[10,50],[20,90]];
 const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function dailyCheck(){const today=dayKey(new Date());if(S.lastDay===today)return;const y=new Date();y.setDate(y.getDate()-1);
- S.streak=S.lastDay===dayKey(y)?(S.streak||0)+1:1;S.lastDay=today;const [g,m]=DAILY[(S.streak-1)%7],c=Math.max(150,incMin()*m);S.gems+=g;bonus(c);
+ S.streak=S.lastDay===dayKey(y)?(S.streak||0)+1:1;S.lastDay=today;const [g,m]=DAILY[(S.streak-1)%7],c=Math.max(15*tb(),incMin()*m*.3);S.gems+=g;bonus(c);
  rewardQ.push({art:'daily',h:'Day '+S.streak+' login bonus',p:(S.streak>1?S.streak+' days in a row. ':'')+'Come back tomorrow for a bigger one'+((S.streak%7)===6?': day 7 is the big one!':'.'),c,g,days:1})}
 // free crate every 30 real minutes
 const CRATE=30*60e3;
