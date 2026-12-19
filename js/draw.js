@@ -74,7 +74,7 @@ function bench(x,y,w){box(x,y,w,7,2,'#8d6e63');box(x+2,y+1.5,w-4,4,1.5,'#a1887f'
 function lock(x,y){ctx.strokeStyle='#bfcbce';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y-2,8,Math.PI,0);ctx.stroke();box(x-12,y-2,24,19,4,'#ccd7da');circ(x,y+5,2.6,'#a9b7bb');ctx.fillRect(x-1,y+5,2,6)}
 function lamp(x,y){const g=ctx.createRadialGradient(x,y,1,x,y,22);g.addColorStop(0,'rgba(255,236,160,.55)');g.addColorStop(1,'rgba(255,236,160,0)');ctx.fillStyle=g;ctx.fillRect(x-22,y-22,44,44);circ(x,y,3.2,'#5b6b75');circ(x,y,1.8,'#fff3c4')}
 function escal(x,y,w,h,dir){box(x-3,y,w+6,h,3,'#5b6b75');box(x,y,w,h,2,'#aab6bf');ctx.save();rr(x,y,w,h,2);ctx.clip();ctx.fillStyle='#8a97a1';const o=((simT*14*dir)%5+5)%5;for(let yy=y-5+o;yy<y+h;yy+=5)ctx.fillRect(x,yy,w,1.6);ctx.restore();ctx.fillStyle='#37474f';ctx.fillRect(x+w/2-1,y,2,h)}
-function track(y){ctx.fillStyle=TH.bal;ctx.fillRect(view.L,y,view.R-view.L,60);ctx.fillStyle=TH.slp;for(let x=Math.floor(view.L/11)*11;x<view.R;x+=11)ctx.fillRect(x,y+12,5,36);ctx.fillStyle='#dfe4ea';ctx.fillRect(view.L,y+16,view.R-view.L,2.5);ctx.fillRect(view.L,y+42,view.R-view.L,2.5)}
+function track(y){ctx.fillStyle=TH.bal;ctx.fillRect(view.L,y,view.R-view.L,60);ctx.fillStyle=TH.slp;for(let x=Math.floor(view.L/11)*11;x<view.R;x+=11)ctx.fillRect(x,y+12,5,36);ctx.fillStyle='#dfe4ea';ctx.fillRect(view.L,y+16,view.R-view.L,2.5);ctx.fillRect(view.L,y+42,view.R-view.L,2.5);if(typeof wireFor==='function')wireFor(y)}
 
 const FURN={
  news(o){for(let i=0;i<3;i++){const x=o.x+10+i*37,y=o.y+22;box(x,y,31,12,2,'#b9c9de');for(let j=0;j<5;j++){ctx.fillStyle=MAG[(i*2+j)%6];ctx.fillRect(x+2+j*5.6,y+2,4.4,8)}}
@@ -137,14 +137,14 @@ function draw(){
  if(TH.aurora){for(let i=0;i<3;i++){ctx.beginPath();for(let x=L;x<=R;x+=8)ctx.lineTo(x,-14+i*6+Math.sin(x*.03+simT*.6+i)*6);ctx.strokeStyle=i===1?'rgba(180,120,255,.35)':'rgba(90,255,170,.4)';ctx.lineWidth=6;ctx.stroke()}}
  for(let x=Math.floor(L/22)*22;x<R;x+=22){const h=12+Math.abs(Math.sin(x*.37))*30;ctx.fillStyle=x%44?TH.b1:TH.b2;ctx.fillRect(x,-178-h,20,h);ctx.fillStyle='rgba(255,255,255,.35)';for(let wy=-178-h+4;wy<-182;wy+=6)ctx.fillRect(x+4,wy,3,2),ctx.fillRect(x+12,wy,3,2)}
  // upper island: track D, island 2, track C
- track(-180);drawTrain(TD);drawFreight(TD);track(-50);drawTrain(TC);drawFreight(TC);
+ track(-180);drawTrain(TD);drawFreight(TD);track(-50);track(10);xover();drawTrain(TC);drawFreight(TC);
  ctx.fillStyle=TH.plat;ctx.fillRect(L,-120,cw,70);ctx.fillStyle='#ffd23f';ctx.fillRect(L,-118,cw,3);ctx.fillRect(L,-55,cw,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=Math.floor(L/40)*40;x<R;x+=40)ctx.fillRect(x,-115,1,60);
  if(S.plat3){canopy(-110,-60);for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);pillars(-110,-62);platKit(2);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,-86)}
  for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(L,y0,cw,60);box(118,y0+17,164,26,8,'#13232b');txt(lab+' · build in Trains',200,y0+34,10,'#ffd23f','center')}
  if(!S.plat3){ctx.fillStyle='rgba(120,110,90,.25)';ctx.fillRect(L,-120,cw,70);for(let x=Math.floor(L/16)*16;x<R;x+=16){ctx.fillStyle=(x/16)%2?'#ffb703':'#2b2b2b';ctx.fillRect(x,-62,16,4);ctx.fillRect(x,-118,16,4)}for(const x of [80,200,320]){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.moveTo(x-6,-78);ctx.lineTo(x+6,-78);ctx.lineTo(x,-94);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x-3,-88,6,2)}box(126,-100,148,18,6,'#13232b');txt('Island 2 · coming soon',200,-87.5,9,'#ffd23f','center')}
  // track B
- track(10);xover();drawTrain(TB);drawFreight(TB);
+ drawTrain(TB);drawFreight(TB);
  if(!S.plat2){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(L,10,cw,60);for(let x=Math.floor(L/16)*16;x<R;x+=16){ctx.fillStyle=(x/16)%2?'#ffd23f':'#2b2b2b';ctx.fillRect(x,64,16,4)}
   box(118,26,164,26,8,'#13232b');txt('Platform 2 · build in Trains',200,43,10,'#ffd23f','center')}
  // island
@@ -153,7 +153,7 @@ function draw(){
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
  bench(24,100,30);bench(346,100,30);pillars(80,128);nameBoard();platKit(1);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,104);
  // track A
- track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0||!!T.sigHold;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}overhead();footbridges();
+ track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0||!!T.sigHold;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}footbridges();
  // wall
  ctx.fillStyle=TH.wall;ctx.fillRect(0,200,400,12);ctx.fillRect(0,200,5,498);ctx.fillRect(395,200,5,498);facade();
  box(12,198,120,16,3,'#13232b');txt('P1 · '+status(TA),72,209.5,8.5,'#ffd23f','center');

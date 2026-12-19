@@ -31,17 +31,17 @@ $('bTT').addEventListener('click',()=>{sfx('click');setTT($('tt').hidden)});
 $('ttX').addEventListener('click',()=>setTT(false));
 const ANNQ=[];let annUntil=0,annHide=0,lastAnn='';
 function xferRiders(from,to,n){for(const r of riders){if(n<=0)break;if(r.st==='plat'&&(r.isl||1)===from&&Math.random()<.6){const e=pick(LAY.e);r.st='xfer';r.hurry=1;r.to=to;r.path=[[e+Math.random()*16-8,from===2?-80:110]];n--}}}
-function platChange(){if(!S.plat2)return;const now=NOW(),open=TR.filter(T=>opened(T)&&T.st==='away'&&T.nx&&!T.nx.special&&T.sched!=null&&!T.q2&&!T.chgFrom&&T.dep-(T.nx.dwell*TF)-ARR>now+1.5);if(open.length<2)return;
+function platChange(){return;if(!S.plat2)return;const now=NOW(),open=TR.filter(T=>opened(T)&&T.st==='away'&&T.nx&&!T.nx.special&&T.sched!=null&&!T.q2&&!T.chgFrom&&T.dep-(T.nx.dwell*TF)-ARR>now+1.5);if(open.length<2)return;
  const late=open.filter(T=>T.delay>=2);if(late.length&&Math.random()<.3){const A=pick(late),B=pick(open.filter(T=>T!==A));swapPlat(A,B,'late');return}
  if(Math.random()<.035){const A=pick(open),B=pick(open.filter(T=>T!==A));swapPlat(A,B,'ops')}}
 function swapPlat(A,B,why){const pa=TNUM.get(A),pb=TNUM.get(B),K=['nx','seq','dest','sched','delay','dep','svc','prio'],a={},b={};for(const k of K){a[k]=A[k];b[k]=B[k]}
  for(const k of K){A[k]=b[k];B[k]=a[k]}A.chgFrom=pb;B.chgFrom=pa;
  for(const T of [A,B]){const md=NOW()+ARR+(T.nx.dwell*TF)+.6;if(T.dep<md){const x=Math.ceil(md-T.dep);T.delay+=x;T.dep+=x}}
- logChg(A,B);logChg(B,A);announceChange(B,pa,why);announceChange(A,pb,why);if(A.isl!==B.isl)xferRiders(A.isl,B.isl,5);S.pchg=(S.pchg||0)+1}
+ logChg(A,B);logChg(B,A);announceChange(B,pa,why);announceChange(A,pb,why);followTrain(A);followTrain(B);S.pchg=(S.pchg||0)+1}
 function movePlat(A,B,why,kd){const pa=TNUM.get(A),bd=Math.max(B.delay,kd||0);B.q2={nx:B.nx,seq:B.seq,dest:B.dest,sched:B.sched,delay:bd,dep:B.sched+bd,chgFrom:B.chgFrom,svc:B.svc};
  Object.assign(B,{nx:A.nx,seq:A.seq,dest:A.dest,sched:A.sched,delay:0,dep:A.sched,chgFrom:pa,svc:A.svc});A.svc=null;
  A.block=A.dep;A.nx=null;announceChange(B,pa,why);
- if(A.isl!==B.isl)xferRiders(A.isl,B.isl,6);S.pchg=(S.pchg||0)+1}
+ followTrain(B);S.pchg=(S.pchg||0)+1}
 function announceChange(T,from,why){const ty=T.nx;if(!ty)return;const pl=TNUM.get(T);
  const head='Platform change · now Platform '+pl;
  const short='The '+clk(T.sched)+' '+trainNo(ty,T.sched)+' '+ty.name+' to '+T.dest+' will now depart from platform '+pl+', not platform '+from+(T.delay?'. Expected '+clk(T.dep)+'.':'.');

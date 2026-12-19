@@ -90,7 +90,7 @@ $('sigRows').addEventListener('click',e=>{const b=e.target.closest('button');if(
  else if(b.dataset.a==='ph'){T.platHold=T.platHold?0:1}
  else if(b.dataset.a==='go'&&T.st==='stop'){T.dep=NOW()+.6;T.delay=Math.max(0,Math.ceil(T.dep-T.sched));toast('Right away! Train '+trainNo(T.ty,T.sched)+' is leaving')}sigRender()});
 $('sigRows').addEventListener('change',e=>{const s=e.target.closest('select');if(!s||!s.value)return;const A=TP(s.dataset.p),B=TP(s.value);if(!A||!B||!A.nx||A.st!=='away'||B.st!=='away')return;
- if(B.nx)swapPlat(A,B,'ops');else{const K=['nx','seq','dest','sched','delay','dep','svc'];for(const k of K)B[k]=A[k];B.chgFrom=TNUM.get(A);A.nx=null;A.svc=null;A.idleTill=simT+3;const md0=NOW()+ARR+B.nx.dwell*TF+.6;if(B.dep<md0){const x=Math.ceil(md0-B.dep);B.delay+=x;B.dep+=x}announceChange(B,TNUM.get(A),'ops');if(A.isl!==B.isl)xferRiders(A.isl,B.isl,5);S.pchg=(S.pchg||0)+1}
+ if(B.nx)swapPlat(A,B,'ops');else{const K=['nx','seq','dest','sched','delay','dep','svc'];for(const k of K)B[k]=A[k];B.chgFrom=TNUM.get(A);A.nx=null;A.svc=null;A.idleTill=simT+3;const md0=NOW()+ARR+B.nx.dwell*TF+.6;if(B.dep<md0){const x=Math.ceil(md0-B.dep);B.delay+=x;B.dep+=x}announceChange(B,TNUM.get(A),'ops');followTrain(B);S.pchg=(S.pchg||0)+1}
  sfx('buy');sigRender()});
 let sigIv=0;function openSig(){$('sigRows').dataset.h='';sigRender();$('sigbox').hidden=false;$('sigX').focus();clearInterval(sigIv);sigIv=setInterval(()=>{if($('sigbox').hidden){clearInterval(sigIv);return}sigRender()},500)}
 $('sigX').addEventListener('click',()=>{$('sigbox').hidden=true});

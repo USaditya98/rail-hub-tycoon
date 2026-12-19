@@ -3,14 +3,20 @@
 //    the service is booked on B and enters from A's side, crossing over at 0.6x speed (T.xov, T.xdir, T.xdy, T.yo).
 let FRW=null;
 const occupied=T=>T.st==='in'||T.st==='stop'||T.st==='closing';
-function xovTick(){if(!S.plat2||!S.plat3)return;const now=NOW();
- for(const [A,B] of [[TC,TB],[TB,TC]]){if(!occupied(A)||B.st!=='away'||B.xov||B.frt||(FRW&&FRW.T===B)||!opened(B))continue;const pA=TNUM.get(A),c=ttNext(pA,now);if(!c)continue;
-  const ty=tyOf(c.s.k);if(!ty||tStat(ty.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))continue;const enter=c.D-ty.dwell*TF-ARR;if(enter-now>4||A.dep+OUTT<enter)continue;
-  if(B.nx&&B.dep-B.nx.dwell*TF-ARR<c.D+8)continue;
+// passengers booked on a train follow it to its new island, unless another train to the same place is due on theirs
+function followTrain(T){const dest=T.dest;if(!dest)return;for(const r of riders){if(r.dest!==dest||(r.isl||1)===T.isl||(r.st!=='plat'&&r.st!=='up'))continue;const from=r.isl||1;
+ if(TR.some(U=>U!==T&&opened(U)&&U.isl===from&&U.dest===dest&&(U.nx||U.st!=='away')))continue;const e=pick(LAY.e);r.st='xfer';r.hurry=1;r.to=T.isl;r.path=[[e+Math.random()*16-8,from===2?-80:110]]}}
+// platform change only when it helps: A is still occupied as its next service is due and B is free.
+// Same-island platforms are preferred (no walking); P3<->P2 use the visible crossover, other pairs change at the station approach.
+function xovTick(){if(!S.plat2)return;const now=NOW();
+ for(const A of TR){if(!opened(A)||!occupied(A))continue;const pA=TNUM.get(A),c=ttNext(pA,now);if(!c)continue;const ty=tyOf(c.s.k);if(!ty||tStat(ty.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))continue;
+  const enter=c.D-ty.dwell*TF-ARR;if(enter-now>4||A.dep+OUTT<enter)continue;
+  const free=TR.filter(B=>B!==A&&opened(B)&&B.st==='away'&&!B.xov&&!B.frt&&!(FRW&&FRW.T===B)&&!(B.nx&&B.dep-B.nx.dwell*TF-ARR<c.D+8)&&!(TNUM.get(B)==='1'&&royalWin(c.D)));if(!free.length)continue;
+  const xp=B=>(A===TC&&B===TB)||(A===TB&&B===TC),rank=B=>(B.isl===A.isl?0:2)+(xp(B)?0:1);free.sort((x,y)=>rank(x)-rank(y));const B=free[0],viaX=(A===TC&&B===TB)||(A===TB&&B===TC);
   done()[pA+'@'+c.D]=1;if(B.nx)B.q2={nx:B.nx,seq:B.seq,dest:B.dest,sched:B.sched,delay:B.delay,dep:B.dep,chgFrom:B.chgFrom,svc:B.svc};
-  const minDep=now+ARR*1.4+ty.dwell*TF+.6;B.nx=ty;B.seq=G.n++;B.dest=c.s.to;B.svc=pA+'@'+c.D;B.sched=c.D;B.delay=c.D<minDep?Math.ceil(minDep-c.D):0;B.dep=c.D+B.delay;
-  B.xov=1;B.xdir=A.dir;B.xdy=A.y0-B.y0;B.chgFrom=pA;announceChange(B,pA,'ops');if(A.isl!==B.isl)xferRiders(A.isl,B.isl,6);S.xovers=(S.xovers||0)+1;
-  toast('Crossover: train '+trainNo(ty,c.D)+' runs to platform '+TNUM.get(B)+' (platform '+pA+' is occupied)');break}}
+  const minDep=now+ARR*(viaX?1.4:1)+ty.dwell*TF+.6;B.nx=ty;B.seq=G.n++;B.dest=c.s.to;B.svc=pA+'@'+c.D;B.sched=c.D;B.delay=c.D<minDep?Math.ceil(minDep-c.D):0;B.dep=c.D+B.delay;B.chgFrom=pA;
+  if(viaX){B.xov=1;B.xdir=A.dir;B.xdy=A.y0-B.y0;S.xovers=(S.xovers||0)+1}announceChange(B,pA,'ops');followTrain(B);S.pchg=(S.pchg||0)+1;
+  toast((viaX?'Crossover: ':'Platform change: ')+'train '+trainNo(ty,c.D)+' now at platform '+TNUM.get(B)+' (platform '+pA+' is occupied)');break}}
 function xovY(T){if(!T.xov)return;let p;if(T.dir<0)p=cl((540-T.x)/120,0,1);else p=cl((T.x+tlen(T.ty)+170)/130,0,1);T.yo=T.xdy*(1-p)}
 // 2. Freight warning: freight is announced 3-6 min ahead; the signal box shows a countdown
 function warnFreight(T,now){if(FRW)return;FRW={T,at:now+3+Math.random()*3};const p=TNUM.get(T);pushAnn(null,'Freight warning · Platform '+p,'A through freight train will pass platform '+p+' in about '+Math.round(FRW.at-now)+' minutes. Hold or move trains due on platform '+p+'.','Attention please. A through freight train will pass platform '+p+' shortly. Please stand well back from the platform edge.')}
