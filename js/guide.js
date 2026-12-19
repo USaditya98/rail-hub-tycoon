@@ -15,12 +15,12 @@ const TSTEP=[
  {h:'Earn more',p:()=>'Open the Shops tab and open a stall. Shops earn from every passenger walking past, and a happy station (mood badge) earns more.',ok:()=>S.onboarding&&S.onboarding.openedShop,skip:'Later'},
  {h:'Incidents',p:()=>'Things will go wrong: loco failures, chain pulling, cattle on the line, VIP specials. A card pops up with choices. Decide before the timer runs out, or the default happens.',next:1},
  {h:'You are ready',p:()=>`Buy Interlocking in the Trains tab to automate routes. Grow the station, keep trains on time and level up. Reward: ${Math.round(30*tb())} coins.`,next:1,end:1}];
-function tutRender(){const t=TU();let el=$('tutCard');if(t.done||startOn){if(el)el.hidden=true;return}
+function tutRender(){const t=TU();let el=$('tutCard');if(t.done||startOn){if(el)el.hidden=true;document.body.classList.remove('tutOn');return}
  if(!el){el=document.createElement('div');el.id='tutCard';$('stage').appendChild(el);el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();tutAct(b.dataset.a)})}
  const st=TSTEP[t.s];if(!st){t.done=true;el.hidden=true;return}
  const btn=(st.next?`<button data-a="next" class="tp">${st.end?'Finish':'Next'}</button>`:'')+(st.skip?`<button data-a="next">${st.skip}</button>`:'')+(st.look?'<button data-a="look">Show me</button>':'')+(st.fast&&SPEED<3?'<button data-a="fast">Fast forward</button>':'');
  const h=`<div class="th"><b>${st.h}</b><span>${t.s+1}/${TSTEP.length}</span></div><p>${st.p()}</p><div class="tb">${btn}<button data-a="skip" class="tx">Skip tutorial</button></div>`;
- if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.hidden=false}
+ if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.hidden=false;document.body.classList.add('tutOn')}
 function tutAct(a){const t=TU();sfx('click');if(a==='skip'){t.done=true;setSpeed(1);toast('Tutorial skipped. Settings → How to play has the tips.')}
  else if(a==='look')tutLook();else if(a==='fast')setSpeed(3);
  else if(a==='next'){if(TSTEP[t.s]&&TSTEP[t.s].end){t.done=true;earn(30*tb());gainXP(30);toast('Tutorial complete: +'+Math.round(30*tb())+' coins');setSpeed(1)}else t.s++}

@@ -79,3 +79,8 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i
 setSnd('mus',S.mus!==0);setSnd('sfx',S.sfx!==0);setVoice(S.voice!==0);applyScale();setMinimal(SET().min===1);applyLayout(themeIdx());setTT(S.tt!=null?!!S.tt:innerWidth>=860);setSpeed(1);if(DESKQ.matches)setDesk(true);fillMissions();offline();booted=true;if(S.crateAt==null)S.crateAt=Date.now()+120e3;dailyCheck();renderProg();resize();renderHud();renderPanel();requestAnimationFrame(frame);showStart();
 setTimeout(()=>toast(DESK?'Scroll to zoom · drag or WASD to pan · press ? for shortcuts':'Drag to move around · pinch or +/− to zoom'),1200);
 if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});
+
+// phones: right-hand rail collapses to Timetable + a ⋯ menu
+(()=>{const z=$('zoom');if(!z)return;const b=document.createElement('button');b.type='button';b.id='bMore';b.setAttribute('aria-label','More');b.setAttribute('aria-expanded','false');b.textContent='⋯';z.appendChild(b);
+ b.addEventListener('click',e=>{e.stopPropagation();const o=z.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'×':'⋯'});
+ document.addEventListener('pointerdown',e=>{if(z.classList.contains('open')&&!z.contains(e.target)){z.classList.remove('open');b.textContent='⋯';b.setAttribute('aria-expanded','false')}})})();

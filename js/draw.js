@@ -141,7 +141,7 @@ function draw(){
  ctx.fillStyle=TH.plat;ctx.fillRect(IL,-120,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,-118,IR-IL,3);ctx.fillRect(IL,-55,IR-IL,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=IL;x<IR;x+=40)ctx.fillRect(x,-115,1,60);
  if(S.plat3){canopy(-110,-60);for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);pillars(-110,-62);platKit(2);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,-86)}
- for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(IL,y0,IR-IL,60);box(118,y0+17,164,26,8,'#13232b');txt(lab+' · build in Trains',200,y0+34,10,'#ffd23f','center')}
+ for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(IL,y0,IR-IL,60);box(150,y0+21,100,18,9,'rgba(19,35,43,.55)');txt(lab+' · locked',200,y0+33.5,7.5,'#fff','center')}
  if(!S.plat3){ctx.fillStyle='rgba(120,110,90,.25)';ctx.fillRect(IL,-120,IR-IL,70);for(let x=Math.floor(IL/16)*16;x<IR;x+=16){ctx.fillStyle=(x/16)%2?'#ffb703':'#2b2b2b';ctx.fillRect(x,-62,16,4);ctx.fillRect(x,-118,16,4)}for(const x of [80,200,320]){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.moveTo(x-6,-78);ctx.lineTo(x+6,-78);ctx.lineTo(x,-94);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x-3,-88,6,2)}box(126,-100,148,18,6,'#13232b');txt('Island 2 · coming soon',200,-87.5,9,'#ffd23f','center')}
  // track B
 
