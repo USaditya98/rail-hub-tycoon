@@ -14,3 +14,27 @@ function xover(){if(!S.plat2||!S.plat3)return;const ux=.759,uy=.651,nx=-uy,ny=ux
 function footbridges(){const xs=FB();if(!xs.length)return;const top=S.plat3?-112:84;
  for(const x of xs){const l=x-FBW/2;box(l+2,top+3,FBW,206-top,3,'rgba(0,0,0,.18)');box(l,top,FBW,206-top,3,'#90a4ae','#455a64',1.4);box(l+3,top+2,FBW-6,202-top,2,'rgba(190,225,240,.85)');ctx.fillStyle='rgba(69,90,100,.45)';for(let y=top+10;y<204;y+=12)ctx.fillRect(l+3,y,FBW-6,1);
   for(const [y0,h] of S.plat3?[[-114,30],[82,30]]:[[82,30]]){const sx=x<200?x+FBW/2+1:x-FBW/2-11;box(sx,y0,10,h,2,'#b0bec5','#607d8b',1);ctx.fillStyle='#78909c';for(let y=y0+3;y<y0+h;y+=3.5)ctx.fillRect(sx+1,y,8,1)}}}
+// ---------- step 2: brick facade, storefront awnings, waiting area and toilets ----------
+function facade(){const y0=192,y1=214;box(0,y0,400,y1-y0,0,'#a65a3c');ctx.fillStyle='rgba(255,232,205,.35)';for(let y=y0+4;y<y1;y+=4)ctx.fillRect(0,y,400,1);for(let y=y0,r=0;y<y1;y+=4,r++)for(let x=(r%2)*5;x<400;x+=10)ctx.fillRect(x,y,1,4);
+ box(0,y0-2,400,3,0,'#7b3f25');box(0,y1-2,400,3,0,'#7b3f25');
+ const doors=LAY.e.slice();for(let x=24;x<390;x+=30){if(doors.some(e=>Math.abs(e-x)<30))continue;arch(x,y0+4,9,14,'#cfe6f0','#5d3a24')}
+ for(const e of doors)arch(e,y0+2,30,20,'#3b2a2a','#5d3a24');
+ ctx.fillStyle='#a65a3c';ctx.fillRect(0,214,5,476);ctx.fillRect(395,214,5,476);ctx.fillStyle='rgba(255,232,205,.3)';for(let y=218;y<690;y+=5){ctx.fillRect(0,y,5,1);ctx.fillRect(395,y,5,1)}}
+function arch(cx,y,w,h,fill,frame){const r=w/2;ctx.beginPath();ctx.moveTo(cx-r,y+h);ctx.lineTo(cx-r,y+r);ctx.arc(cx,y+r,r,Math.PI,0);ctx.lineTo(cx+r,y+h);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=frame;ctx.lineWidth=1.4;ctx.stroke()}
+const AWN=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00897b','#f4511e','#3949ab'];
+function storefront(o){const c=AWN[ROOMS.indexOf(o)%AWN.length]||'#e53935',s=o.side,d=6,n=8;ctx.save();
+ if(s==='b'||s==='t'){const L=o.w*.7,x0=o.x+(o.w-L)/2,y=s==='b'?o.y+o.h:o.y-d;for(let i=0;i<n;i++){ctx.fillStyle=i%2?'#fff':c;ctx.fillRect(x0+i*L/n,y,L/n+.5,d)}for(let i=0;i<n;i++)circ(x0+(i+.5)*L/n,s==='b'?y+d:y,L/n/2,i%2?'#fff':c)}
+ else{const L=o.h*.6,y0=o.y+(o.h-L)/2,x=s==='r'?o.x+o.w:o.x-d;for(let i=0;i<n;i++){ctx.fillStyle=i%2?'#fff':c;ctx.fillRect(x,y0+i*L/n,d,L/n+.5)}for(let i=0;i<n;i++)circ(s==='r'?x+d:x,y0+(i+.5)*L/n,L/n/2,i%2?'#fff':c)}
+ ctx.restore()}
+// free floor for the waiting area and toilets, worked out once per layout
+let amenK=null,amen=[];
+function amenities(){const k=themeIdx();if(amenK===k)return amen;amenK=k;amen=[];const occ=[];const add=(x,y,w,h)=>occ.push([x,y,w,h]);
+ for(const o of ROOMS)add(o.x-8,o.y-10,o.w+16,o.h+20);for(const o of LAY.o||[])add(o[1]-6,o[2]-6,o[3]+12,o[4]+12);
+ add(LAY.d.x-48,LAY.d.y-28,96,60);const q=LAY.q;for(let i=0;i<q.n;i++)add(q.x+q.dx*i-16,q.y+q.dy*i-16,32,32);add(LAY.g-75,230,150,40);for(const e of LAY.e)add(e-24,212,48,44);
+ add(LAY.ent-26,600,52,92);if(LAY.ap)add(LAY.ap[0]-22,LAY.ap[1]-22,44,44);
+ const hit=(x,y,w,h)=>occ.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]);
+ add(LAY.g-60,226,120,Math.max(0,LAY.d.y+40-226));for(const [w,h,kind] of [[31,28,'seats'],[34,30,'wc']]){let got=null;for(let y=LAY.d.y+40;y<=650&&!got;y+=4)for(let x=140;x<=260-w&&!got;x+=4)if(!hit(x,y,w,h))got=[x,y];
+  for(let y=240;y<=650&&!got;y+=6)for(let x=10;x<=390-w&&!got;x+=6)if(!hit(x,y,w,h))got=[x,y];if(got){amen.push({kind,x:got[0],y:got[1],w,h});add(got[0]-8,got[1]-8,w+16,h+16)}}
+ return amen}
+function drawAmenities(){for(const a of amenities()){if(a.kind==='seats'){box(a.x,a.y,a.w,a.h,3,'rgba(0,0,0,.05)');for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=a.x+2+c*7.2,y=a.y+3+r*9;box(x,y,6,6,1.5,'#1e88e5');box(x,y,6,2,1,'#1565c0')}}
+ else{box(a.x,a.y,a.w,a.h,3,'#eceff1','#90a4ae',1.4);ctx.fillStyle='#90a4ae';ctx.fillRect(a.x+a.w/2-.5,a.y+2,1,a.h-10);box(a.x+a.w/2-11,a.y+a.h-4,8,4,0,'#fff');box(a.x+a.w/2+3,a.y+a.h-4,8,4,0,'#fff');box(a.x+a.w/2-9,a.y+5,18,10,2,'#1f6f78');txt('WC',a.x+a.w/2,a.y+12.6,6.5,'#fff','center',700);circ(a.x+8,a.y+a.h/2+2,2.6,'#1e88e5');circ(a.x+a.w-8,a.y+a.h/2+2,2.6,'#ec407a')}}}
