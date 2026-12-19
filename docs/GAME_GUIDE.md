@@ -130,7 +130,7 @@ Every service has a fixed **5-digit train number, type, platform, time, origin a
 `away → in (entering) → stop (boarding) → closing (doors) → out (departing)`
 
 - A train appears on the long line about a minute before it arrives.
-- It **enters** past the home signal, then **boards** for at least 2.5 minutes, longer with crowds. Season and coach type change this.
+- It **enters** past the home signal, then stays at the platform for its scheduled stop: Vande Bharat 6 min, Suburban Local and Shatabdi 8, Mail Express 10, Intercity and Double Decker 12, Rajdhani and Toy Train 15, Maharaja Express 20. Boarding takes at least 4 minutes, longer with crowds. Season and coach type change this.
 - Doors close half a minute before departure. People still walking to the train miss it.
 - At departure, the game charges running costs, adds wear, makes any delay refunds and updates mood.
 

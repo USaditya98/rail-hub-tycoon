@@ -89,15 +89,15 @@ function validate(){const out=[];for(let i=0;i<LAYOUTS.length;i++){LI=-1;applyLa
  ok([LAY.ent,684],qpos(LAY.q.n-1),'entrance>queue');ok([LAY.ent,684],qpos(0),'entrance>queue0')}
  LI=-1;return out}
 const TRAINS=[
- {k:'commuter',wait:1,dwell:5,name:'Suburban Local',seat:1,fare:1,cost:0,col:'#ff5a3c',door:'#e8492a',dk:'#c43a20',stripe:'#ffffff',win:'#cfeefc'},
- {k:'express',wait:0.85,dwell:4,name:'Mail Express',seat:1.5,fare:2,cost:2000,col:'#2f80ed',door:'#2a72d6',dk:'#1d5fbf',stripe:'#ffffff',win:'#cfeefc'},
- {k:'intercity',cars:4,wait:1.2,dwell:6,name:'Intercity Express',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
- {k:'bullet',cars:4,wait:0.7,dwell:4,name:'Shatabdi',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
- {k:'sleeper',cars:5,wait:1.6,dwell:8,name:'Rajdhani Sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
- {k:'double',cars:4,wait:1.3,dwell:7,name:'Double Decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
- {k:'maglev',cars:4,wait:0.6,dwell:3.5,name:'Vande Bharat',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
- {k:'heritage',cars:4,wait:1.8,dwell:9,name:'Heritage Toy Train',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
- {k:'royal',cars:5,wait:2,dwell:9,name:'Maharaja Express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
+ {k:'commuter',wait:1,dwell:8,name:'Suburban Local',seat:1,fare:1,cost:0,col:'#ff5a3c',door:'#e8492a',dk:'#c43a20',stripe:'#ffffff',win:'#cfeefc'},
+ {k:'express',wait:0.85,dwell:10,name:'Mail Express',seat:1.5,fare:2,cost:2000,col:'#2f80ed',door:'#2a72d6',dk:'#1d5fbf',stripe:'#ffffff',win:'#cfeefc'},
+ {k:'intercity',cars:4,wait:1.2,dwell:12,name:'Intercity Express',seat:2,fare:3,cost:40000,col:'#16a085',door:'#13917a',dk:'#0e7a63',stripe:'#ffd23f',win:'#d4f5ee'},
+ {k:'bullet',cars:4,wait:0.7,dwell:8,name:'Shatabdi',seat:2.5,fare:5,cost:600000,col:'#f4f7fb',door:'#dfe6ee',dk:'#2f80ed',stripe:'#2f80ed',win:'#2b3f55'},
+ {k:'sleeper',cars:5,wait:1.6,dwell:15,name:'Rajdhani Sleeper',seat:3,fare:8,cost:8e6,col:'#6c4fc4',door:'#6045b0',dk:'#4b3591',stripe:'#ffd23f',win:'#e3dbff'},
+ {k:'double',cars:4,wait:1.3,dwell:12,name:'Double Decker',seat:4,fare:12,cost:1.2e8,col:'#ffb703',door:'#f0a500',dk:'#b07800',stripe:'#ffffff',win:'#cfeefc',deck:1},
+ {k:'maglev',cars:4,wait:0.6,dwell:6,name:'Vande Bharat',seat:5,fare:18,cost:2e9,col:'#e8edf2',door:'#d5dde5',dk:'#ff2e63',stripe:'#ff2e63',win:'#1d2b3a',mag:1},
+ {k:'heritage',cars:4,wait:1.8,dwell:15,name:'Heritage Toy Train',seat:4,fare:30,cost:3e10,col:'#2d4a35',door:'#25402c',dk:'#c9a227',stripe:'#c9a227',win:'#f3e3b5',steam:1},
+ {k:'royal',cars:5,wait:2,dwell:20,name:'Maharaja Express',seat:6,fare:50,cost:5e11,col:'#5a1e3a',door:'#4a1830',dk:'#ffd23f',stripe:'#ffd23f',win:'#ffe9b0'}
 ];
 const LOCALT=['Mysuru MEMU','Konkan Coastal','Shimla Mountain Rail','Desert Queen','Shillong Passenger','Mumbai Fast Local','Golden Temple Mail','Munnar Hill Express','Ladakh Night Mail','Namma Metro Link'];
 const KSIG=['Mysore pak stall','Coconut water','Kahwa stall','Camel milk tea','Momo stall','Vada pav stall','Lassi stand','Banana chips','Butter tea stall','Filter coffee'];

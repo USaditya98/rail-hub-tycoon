@@ -27,7 +27,7 @@ const spotY=()=>LAY.d.f==='u'?LAY.d.y-10:LAY.d.y+22;
 const appr=()=>LAY.ap||[LAY.g,344];
 const QN=()=>LAY.q.n;
 const goal=()=>1e5*40**S.city;
-const localTrain=()=>{const i=S.city%THEMES.length,t=THEMES[i];return {k:'local',wait:.9,dwell:5,name:LOCALT[i],seat:2.5,fare:6,cost:300000,col:t.wallLt,door:t.wall,dk:t.wall,stripe:'#ffffff',win:'#cfeefc',local:1}};
+const localTrain=()=>{const i=S.city%THEMES.length,t=THEMES[i];return {k:'local',wait:.9,dwell:8,name:LOCALT[i],seat:2.5,fare:6,cost:300000,col:t.wallLt,door:t.wall,dk:t.wall,stripe:'#ffffff',win:'#cfeefc',local:1}};
 const allTrains=()=>TRAINS.concat([localTrain()]).map(tcfgApply);
 const fleet=()=>{const f=allTrains().filter(t=>(!t.cost||S.fleet[t.k])&&tStat(t.k)==='run');return f.length?f:[allTrains()[0]]};
 const G={n:0};
