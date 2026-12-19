@@ -412,7 +412,7 @@ Seasons rotate every 3 game days, or you can fix one in Settings → Display →
 Open with the gear button or **O**.
 
 - **Operations:** service hours, frequency, trains per day, passenger limit, shop hours.
-- **Sound:** music, effects, volumes and spoken announcements.
+- **Sound:** music, effects, volumes and spoken announcements. Trains sound like their locomotive: diesels throb and notch up when pulling away, electrics whine with speed, steam engines chuff. You hear wheels clicking over rail joints in bogie pairs, rail roar, brake squeal on arrival, the air-brake hiss when a train stops, the compressor while it stands, and Indian-style two-tone horns. Sound pans left and right with the train's position on screen.
 - **Display:**
   - Weather effects, day/night lighting and tooltips.
   - **Season** (Auto or fixed).

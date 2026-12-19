@@ -21,7 +21,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 | `js/trains.js` | `reserve` (timetable scheduling) and `tickTrain` (state machine `away → in → stop → closing → out`) |
 | `js/sim.js` | `update(dt)`: spawning and the rider state machine |
 | `js/draw.js` | Canvas drawing (world width 400, y from -210 to 850), camera, `draw()` |
-| `js/audio.js` | Install prompt, music, SFX, train sounds |
+| `js/audio.js` | Install prompt, music, SFX, train sounds. Per-train synth `mkTAudio` (stereo pan by screen x; rumble, rail roar, diesel prime mover `dsl` notching with throttle, electric motor whine, standby hum, brake squeal) picked by loco category `lcat` (d/e/s, from locos.js); `bogies` = wheel-pair clicks per coach; air-brake hiss on stop and compressor chugs while standing (in `trainAudio`); two-tone horns by loco type |
 | `js/panel.js` | Right-panel tabs: `items(t)` cards and `renderPanel` |
 | `js/input.js` | Pointer, wheel, tap handling, HUD, `timetable()` |
 | `js/board.js` | Departures board views (Departures, Log, Today), announcements, platform changes, save/offline |
