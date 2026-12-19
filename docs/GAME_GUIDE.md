@@ -77,7 +77,7 @@ The **Next goal** card always shows the next thing worth saving for.
 
 **Touch:** drag to move, pinch to zoom, tap shops, trains, VIP passengers and lost bags.
 
-**Time:** one real second is one game minute. A game day lasts 24 real minutes at 1×. The station keeps running while the game is closed, and you collect the earnings when you return.
+**Time:** one real second is one game minute. A game day lasts 24 real minutes at 1×. The clock keeps running while the game is closed. Offline earnings are small: without Interlocking only shops and parking earn (20%, up to 1 h); with Interlocking trains run unattended at 25% of your profit rate (up to 2 h), or 35% (up to 3 h) with Auto platform control.
 
 ## 3. The station
 

@@ -48,7 +48,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 ## Rules of the game clock
 
-1 real second = 1 game minute (`NOW()` in minutes). Durations like `ARR`, `OUTT`, `dwell` are in game minutes. The clock keeps running while the game is closed (`offline()`).
+1 real second = 1 game minute (`NOW()` in minutes). Durations like `ARR`, `OUTT`, `dwell` are in game minutes. The clock keeps running while the game is closed (`offline()`). Offline pay (`pending` in board.js): without `S.interlock` only shops+parking (`S.rateShop`) at 20% for up to 1 h; with Interlocking `S.rate` at 25% up to 2 h, or 35% up to 3 h with `S.autoPlat`.
 
 ## Platform, train and track logic
 
