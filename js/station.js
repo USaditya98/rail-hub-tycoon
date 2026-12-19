@@ -38,3 +38,17 @@ function amenities(){const k=themeIdx();if(amenK===k)return amen;amenK=k;amen=[]
  return amen}
 function drawAmenities(){for(const a of amenities()){if(a.kind==='seats'){box(a.x,a.y,a.w,a.h,3,'rgba(0,0,0,.05)');for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=a.x+2+c*7.2,y=a.y+3+r*9;box(x,y,6,6,1.5,'#1e88e5');box(x,y,6,2,1,'#1565c0')}}
  else{box(a.x,a.y,a.w,a.h,3,'#eceff1','#90a4ae',1.4);ctx.fillStyle='#90a4ae';ctx.fillRect(a.x+a.w/2-.5,a.y+2,1,a.h-10);box(a.x+a.w/2-11,a.y+a.h-4,8,4,0,'#fff');box(a.x+a.w/2+3,a.y+a.h-4,8,4,0,'#fff');box(a.x+a.w/2-9,a.y+5,18,10,2,'#1f6f78');txt('WC',a.x+a.w/2,a.y+12.6,6.5,'#fff','center',700);circ(a.x+8,a.y+a.h/2+2,2.6,'#1e88e5');circ(a.x+a.w-8,a.y+a.h/2+2,2.6,'#ec407a')}}}
+// ---------- step 3: plaza (fountain, benches, bike racks), crossings, traffic lights, street lamps ----------
+function fountain(x,y){circ(x,y+2,25,'rgba(0,0,0,.08)');circ(x,y,24,'#b0bec5');circ(x,y,20,'#81d4fa');circ(x,y,13,'rgba(255,255,255,.25)');circ(x,y,5,'#90a4ae');
+ for(let i=0;i<10;i++){const a=i*Math.PI/5+simT*.4,k=(simT*1.3+i/10)%1,r=4+k*13;ctx.globalAlpha=1-k;circ(x+Math.cos(a)*r,y+Math.sin(a)*r,1.6,'#ffffff');ctx.globalAlpha=1}}
+function bike(x,y,c){ctx.strokeStyle='#37474f';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y-5,3.2,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y+5,3.2,0,7);ctx.stroke();ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()}
+function outsideDecor(){if(MIN)return;const dl=TH.deco;deco(dl,-40,760,1.1);deco(dl,440,760,1.1);
+ fountain(-100,758);bench(-152,724,28);bench(-152,790,28);bench(-76,724,28);bench(-76,790,28);
+ box(458,744,86,4,2,'#607d8b');for(let i=0;i<7;i++)bike(464+i*12.5,754,['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00897b','#fdd835'][i]);bench(466,792,28);bench(510,792,28)}
+function zebraV(x0,x1,y0,y1){ctx.fillStyle='rgba(255,255,255,.92)';for(let x=x0;x<x1;x+=7)ctx.fillRect(x,y0,4,y1-y0)}
+function zebraH(x0,x1,y0,y1){ctx.fillStyle='rgba(255,255,255,.92)';for(let y=y0;y<y1;y+=6)ctx.fillRect(x0,y,x1-x0,3.5)}
+function tlight(x,y,green){box(x-1,y,2,12,1,'#455a64');box(x-3.5,y-12,7,14,2,'#263238');circ(x,y-8,2,green?'#3a1010':'#ff3b30');circ(x,y-3,2,green?'#39d98a':'#103a10')}
+function streetDecor(){const EN=LAY.ent,go=(simT%8)<4;
+ zebraH(EN-22,EN+22,832,870);tlight(EN-28,822,!go);tlight(EN+28,880,!go);
+ if(S.fore&&(FL('auto')||FL('bus')||FL('park')))zebraV(RX-13,RX+13,808,824);if(S.fore&&(FL('food')||FL('cloak')||FL('ads')))zebraV(RX2-13,RX2+13,808,824);
+ for(let x=Math.floor(view.L/90)*90+45;x<view.R;x+=90){if(Math.abs(x-EN)<40||Math.abs(x-RX)<24||Math.abs(x-RX2)<24)continue;box(x-1.5,812,3,12,1,'#546e7a');lamp(x,812)}}
