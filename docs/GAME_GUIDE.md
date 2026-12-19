@@ -155,7 +155,7 @@ A platform changes **only when it helps**: a platform is still occupied when its
 
 ## 6. Signals and route setting
 
-- **Home signal (H1–H4):** on the main line before the points, one per platform. It's red until the train's route is set, and held trains wait here.
+- **Home signal (H1–H4):** on the main line before the points, one per platform. It's red until the train's route is set, and held trains wait here. Trains for two platforms that share a main line queue one behind the other, keeping a safe gap.
 - **Distant signal (D):** one per main line, further out. It shows yellow when no route ahead is set, and green when a train is cleared in.
 - **Platform-end signals:** show red while a platform is occupied.
 - **One train per side at a time:** platforms 1 and 2 share the right-hand (westbound) entry, and platforms 3 and 4 share the left-hand (eastbound) entry. If a train is already entering from that side, the next one waits at the signal. When the route clears, the waiting train with **★ Priority** goes first. If both or neither have priority, the one waiting longest goes first.

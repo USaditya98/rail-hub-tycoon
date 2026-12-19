@@ -2,11 +2,17 @@
 // Timetable timing is unchanged: trains become real (st 'in') at the home signal; before that an approach image runs
 // along the line (T.gx), and after leaving a departure image (DEPG) runs out to the end of the map.
 const LINE=1400,MXL=-1500,MXR=1900,LHOME=400,DIST=900,APPW=1.3;
-const DEPG=[];
+const DEPG=[],GAP=40;
 const homeX=d=>d<0?W0+LHOME-10:-LHOME+10,distX=d=>d<0?W0+DIST:-DIST;
 function lineTick(dt){const now=NOW();
- for(const T of TR){if(!opened(T)||T.st!=='away'||!T.nx||T.frt||T.xov){T.gx=null;continue}const d=T.dir,L=tlen(T.nx),E=d<0?W0+LHOME:-L-LHOME,F=d<0?W0+LINE+60:-L-LINE-60,tE=T.dep-T.nx.dwell*TF-ARR;
-  if(T.gx==null){if(now<tE-APPW)continue;T.gx=F}const v=Math.abs(E-F)/APPW*dt;T.gx=d<0?Math.max(E,T.gx-v):Math.min(E,T.gx+v);T.gd=d}
+ for(const T of TR){if(!opened(T)||T.st!=='away'||!T.nx||T.frt||T.xov){T.gx=null;continue}const d=T.dir,L=tlen(T.nx),F=d<0?W0+LINE+60:-L-LINE-60,tE=T.dep-T.nx.dwell*TF-ARR;
+  if(T.gx==null){if(now<tE-APPW)continue;T.gx=F}T.gd=d}
+ // keep spacing on each main line: approach images queue behind trains (and images) ahead of them
+ for(const d of [-1,1]){const ahead=[];for(const U of TR){if(!opened(U)||U.dir!==d)continue;if(U.st==='in'&&U.ty)ahead.push({x:U.x,L:tlen(U.ty)});if(U.frt)ahead.push({x:U.frt.x,L:U.frt.len})}
+  const gs=TR.filter(T=>T.gx!=null&&T.dir===d&&T.nx).sort((a,b)=>d<0?a.gx-b.gx:b.gx-a.gx);
+  for(const T of gs){const L=tlen(T.nx),E=d<0?W0+LHOME:-L-LHOME,F=d<0?W0+LINE+60:-L-LINE-60,v=Math.abs(E-F)/APPW*dt;let lim=E;
+   for(const o of ahead){if(d<0){if(o.x<=T.gx+1)lim=Math.max(lim,o.x+o.L+GAP)}else{if(o.x>=T.gx-1)lim=Math.min(lim,o.x-GAP-L)}}
+   T.gx=d<0?Math.max(lim,T.gx-v):Math.min(lim,T.gx+v);ahead.push({x:T.gx,L})}}
  for(let i=DEPG.length-1;i>=0;i--){const g=DEPG[i];g.v=Math.min(700,g.v+dt*45/(TF*TF));g.x+=g.dir*g.v*dt;if(g.dir<0?g.x<-tlen(g.ty)-LINE-80:g.x>W0+LINE+80)DEPG.splice(i,1)}}
 function lineDepart(T){if(T.ty)DEPG.push({T,ty:T.ty,x:T.x,v:Math.max(T.v||0,40),dir:T.dir,y0:T.y0,sched:T.sched})}
 {const _dt=drawTrain;drawTrain=function(T){
@@ -19,3 +25,7 @@ function lineSignals(){const busy=d=>TR.some(U=>opened(U)&&U.dir===d&&U.st==='in
  for(const s of [-1,1])for(let k=1;k<=5;k++){const x=s<0?IL-k*250:IR+k*250;box(x-6,74,12,8,1.5,'#f5f5f5','#90a4ae',.8);txt(k*.5+'',x,80.5,5.5,'#37474f','center',700)}}
 // scenery along the long line
 for(const side of [-1,1])for(let x=side<0?-340:740;side<0?x>-1500:x<1900;x+=side*58)for(let y=240;y<690;y+=74)if(((x*7+y*3)>>>0)%5<3)OUT.push([x+((y*13)%20),y+((x*3)%26),.85+((x+y)%3)*.12]);
+
+// where a train held in 'in' state waits: at the home signal, or behind the train ahead on the same main
+function holdX(T){const L=tlen(T.ty),d=T.dir;let lim=d<0?W0+LHOME:-L-LHOME;for(const U of TR){if(U===T||!opened(U)||U.dir!==d||U.st!=='in'||!U.ty)continue;if(d<0&&U.x<T.x)lim=Math.max(lim,U.x+tlen(U.ty)+GAP);if(d>0&&U.x>T.x)lim=Math.min(lim,U.x-GAP-L)}return lim}
+const mainClear=d=>!TR.some(U=>opened(U)&&U.dir===d&&(U.gx!=null||(U.st==='in'&&(d<0?U.x>IR:U.x+tlen(U.ty)<IL))||U.frt));
