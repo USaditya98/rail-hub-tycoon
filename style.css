@@ -399,3 +399,21 @@ body.minimal #tt td.st.late{color:#d63031}body.minimal #tt td.st.late .bdg{backg
 #sigRows button.pri.on{background:#ffb300;color:#3a2a00}
 body.minimal #sigRows button.pri{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}
 body.minimal #sigRows button.pri.on{background:#12808f;color:#fff;border-color:#12808f}
+/* parking & drop-off card */
+.pkrow{display:grid;grid-template-columns:92px 1fr 44px auto;gap:8px;align-items:center;margin:5px 0}
+.pkn{font-weight:600;font-size:12.5px}
+.pkbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pkbar i{display:block;height:100%;background:#2fa86b;border-radius:4px;transition:width .3s}
+.pkbar i.a{background:#ffb300}.pkbar i.r{background:#e53935}
+.pkc{font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
+.pkup{border:0;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.pkup .coin{width:12px;height:12px;font-size:8px;line-height:12px}
+.pkup:disabled{background:#9fb2c2;cursor:default}
+.pkfull{display:inline-block;margin-bottom:4px;padding:2px 8px;border-radius:6px;background:#fdecea;color:#c62828;font-size:11.5px;font-weight:700}
+.pkfee{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.pkpills{display:flex;gap:6px;margin:0 0 8px}
+.pkpill{padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e8f5e9;color:#2e7d32;font-variant-numeric:tabular-nums}
+.pkpill.a{background:#fff3cd;color:#a66b00}.pkpill.r{background:#fdecea;color:#c62828}
+body.minimal .pkup{background:#12808f;border-radius:6px}body.minimal .pkup:disabled{background:#c9d1cf}
+body.minimal .pkbar i{background:#12808f}body.minimal .pkbar i.a{background:#d9a441}body.minimal .pkbar i.r{background:#d63031}
+body.minimal .pkpill{background:#fff;border:1.5px solid #d5dbd9;color:#2f3a40}body.minimal .pkpill.a{border-color:#d9a441;color:#a66b00}body.minimal .pkpill.r{border-color:#d63031;color:#d63031}
