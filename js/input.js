@@ -38,9 +38,9 @@ const incMin=()=>revMin()-costMin();
 const fmtS=n=>(n<0?'−':'')+fmt(Math.abs(n));
 const destFor=n=>{const c=S.city%THEMES.length;let d=(n*3+1+c)%THEMES.length;if(d===c)d=(d+1)%THEMES.length;return THEMES[d].name};
 const clk=m=>{m=((Math.floor(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-let TF=1,ARR=5.7,OUTT=4.3;const DWELL=5;
+let TF=1,ARR=6.4,OUTT=4.3;const DWELL=5;
 const turnF=()=>Math.max(.6,1-.01*S.lv.freq);
-function setTurn(){TF=turnF();ARR=5.7*TF;OUTT=4.3*TF}
+function setTurn(){TF=turnF();ARR=6.4*TF;OUTT=4.3*TF}
 const tTime=tr=>'Waits <em>'+(interval()*tr.wait).toFixed(1)+'s</em> · stops '+(tr.dwell*TF).toFixed(1).replace('.0','')+'s'+(tr.wait<1?' · frequent':tr.wait>1.4?' · rare':'');
 function timetable(lim){const now=NOW(),f=fleet(),rows=[],fr=[];let n=G.n,pc=0;
  for(const T of TR){const pl=TNUM.get(T);if(!opened(T))continue;

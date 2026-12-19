@@ -38,7 +38,7 @@ const PLATMAX=80;
 let riders=[],deskQ=[],winBusy=[null,null,null],gateQ=[[],[],[],[],[]],gateBusy=[0,0,0,0,0],pops=[],cars=[],log=[],fx=[],flyc=[];
 let pcT=3,spawnT=0,carT=1,simT=0,platN=0,vipT=40,bagT=30,evT=70,bag=null;
 const mkT=(dir,y0,bY,iY,t)=>({st:'away',nx:null,sched:null,delay:0,dep:0,off:t,t,x:0,v:0,boarded:0,assigned:0,ty:null,door:0,dir,y0,bY,iY});
-const TA=mkT(-1,148,138,156,4),TB=mkT(1,18,72,56,9),TC=mkT(-1,-42,-52,-34,6),TD=mkT(1,-172,-118,-134,12);
+const TA=mkT(-1,148,138,156,4),TB=mkT(-1,18,72,56,9),TC=mkT(1,-42,-52,-34,6),TD=mkT(1,-172,-118,-134,12);
 TA.isl=TB.isl=1;TC.isl=TD.isl=2;TB.req='plat2';TC.req='plat3';TD.req='plat4';const TR=[TA,TB,TC,TD],TNUM=new Map([[TA,'1'],[TB,'2'],[TC,'3'],[TD,'4']]);
 const opened=T=>!T.req||!!S[T.req];
 const PLATS=[{k:'plat2',n:'Platform 2',cost:15000,eff:'Opens the second track on the first island.'},{k:'plat3',n:'Platform 3',cost:6e5,eff:'Builds a second island with its own escalators and a third track.'},{k:'plat4',n:'Platform 4',cost:2.5e7,eff:'Opens the fourth track on the second island.'}];

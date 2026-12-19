@@ -84,20 +84,22 @@ The **Next goal** card always shows the next thing worth saving for.
 From top to bottom:
 
 ```
-Track D ── Platform 4 ── trains enter from the left
-═══ Island 2 (platforms 3 and 4) ═══
-Track C ── Platform 3 ── trains enter from the right
-Track B ── Platform 2 ── trains enter from the left
-═══ Island 1 (platforms 1 and 2) ═══
-Track A ── Platform 1 ── trains enter from the right
-▓▓ Brick station building: hall, ticket desk, gates, shops ▓▓
-Plaza, kiosks, street
+                  ┌─ Track D ── Platform 4 ─┐
+ eastbound main ══╪═ Track C ── Platform 3 ═╪══ eastbound main
+                  ═══ Island 2 (platforms 3, 4) ═══
+                  ═══ Island 1 (platforms 1, 2) ═══
+ westbound main ══╪═ Track B ── Platform 2 ═╪══ westbound main
+                  └─ Track A ── Platform 1 ─┘
+ ▓▓ Brick station building: hall, ticket desk, gates, shops ▓▓
+ Plaza, kiosks, street
 ```
+
+Outside the station the line is **double track**: one main line each way. At each end of the station, points fan the two mains out to the four platform tracks. Platforms 1 and 2 take trains from the right (westbound), and platforms 3 and 4 take trains from the left (eastbound).
 
 - **Platforms:** platform 1 is open from the start. Build platforms 2, 3 and 4 in the Trains tab, or with the dashboard's Build buttons.
 - **Getting to the platforms:** passengers use escalators from the hall to the islands. The covered footbridges are decoration.
 - **Platform furniture:** each island has a canopy, pillars, benches, a vending machine, an enquiry or TTE booth and yellow nameboards (Hindi, English and station code).
-- **Long line:** the tracks run about 1,000 units beyond each side of the station. They carry home and distant signals, overhead wires, kilometre posts, and a crossover between tracks 3 and 2.
+- **Long line:** the double-track main line runs about 1,400 units beyond each side of the station, with home and distant signals, overhead wires, kilometre posts, and crossovers between the two mains.
 - **Forecourt (beside the hall):**
   - Left: auto-rickshaw stand, bus stop and parking, each with real traffic on a left-hand service road.
   - Right: food plaza, cloak room and ad hoardings.
@@ -153,10 +155,10 @@ A platform changes **only when it helps**: a platform is still occupied when its
 
 ## 6. Signals and route setting
 
-- **Home signal (H):** just outside the station on every open track. It's red until the train's route is set.
-- **Distant signal (D):** about 450 units further out. It shows yellow when the home signal ahead is red, and green when it's clear.
+- **Home signal (H1–H4):** on the main line before the points, one per platform. It's red until the train's route is set, and held trains wait here.
+- **Distant signal (D):** one per main line, further out. It shows yellow when no route ahead is set, and green when a train is cleared in.
 - **Platform-end signals:** show red while a platform is occupied.
-- **One train per side at a time:** platforms 1 and 3 share the right-hand entry, and platforms 2 and 4 share the left. If a train is already entering from that side, the next one waits at the signal. When the route clears, the waiting train with **★ Priority** goes first. If both or neither have priority, the one waiting longest goes first.
+- **One train per side at a time:** platforms 1 and 2 share the right-hand (westbound) entry, and platforms 3 and 4 share the left-hand (eastbound) entry. If a train is already entering from that side, the next one waits at the signal. When the route clears, the waiting train with **★ Priority** goes first. If both or neither have priority, the one waiting longest goes first.
 
 ### Manual route setting (default)
 Until you buy **Interlocking**, every arriving train stops at its home signal and waits for you. Clear its route in any of these ways:
@@ -471,7 +473,7 @@ Open with the gear button or **O**.
 
 | Platform | Track | Enters from | Shares its entry with |
 |---|---|---|---|
-| 1 | A | right | 3 |
-| 2 | B | left | 4 |
-| 3 | C | right | 1 |
-| 4 | D | left | 2 |
+| 1 | A (curves onto the westbound main) | right | 2 |
+| 2 | B (westbound main) | right | 1 |
+| 3 | C (eastbound main) | left | 4 |
+| 4 | D (curves onto the eastbound main) | left | 3 |

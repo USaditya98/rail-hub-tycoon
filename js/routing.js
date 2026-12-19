@@ -14,7 +14,7 @@ function xovTick(){if(!S.plat2)return;const now=NOW();
   const free=TR.filter(B=>B!==A&&opened(B)&&B.st==='away'&&!B.xov&&!B.frt&&!(FRW&&FRW.T===B)&&!(B.nx&&B.dep-B.nx.dwell*TF-ARR<c.D+8)&&!(TNUM.get(B)==='1'&&royalWin(c.D)));if(!free.length)continue;
   const xp=B=>(A===TC&&B===TB)||(A===TB&&B===TC),rank=B=>(B.isl===A.isl?0:2)+(xp(B)?0:1);free.sort((x,y)=>rank(x)-rank(y));const B=free[0],viaX=(A===TC&&B===TB)||(A===TB&&B===TC);
   if(!S.autoPlat){blockedAlert(A,c);continue}doMove(A,B,c);break}}
-function xovY(T){if(!T.xov)return;let p;if(T.dir<0)p=cl((540-T.x)/120,0,1);else p=cl((T.x+tlen(T.ty)+170)/130,0,1);T.yo=T.xdy*(1-p)}
+function xovY(T){if(!T.xov)return;let p;if(T.dir<0)p=cl((W0+210-T.x)/70,0,1);else p=cl((T.x+tlen(T.ty)+210)/70,0,1);T.yo=T.xdy*(1-p)}
 // 2. Freight warning: freight is announced 3-6 min ahead; the signal box shows a countdown
 function warnFreight(T,now){if(FRW)return;const cons=pick(FREIGHT_SPECS);FRW={T,at:now+3+Math.random()*3,cons,loco:LOCOS.find(l=>l.c===cons.loco)||pick(LOCO_GOODS)};const p=TNUM.get(T);pushAnn(null,'Freight warning · Platform '+p,'A '+cons.name+' hauled by '+cons.loco+' will pass platform '+p+' in about '+Math.round(FRW.at-now)+' minutes. Hold or move trains due on platform '+p+'.','Attention please. A through freight train will pass platform '+p+' shortly. Please stand well back from the platform edge.')}
 function frwTick(){if(!FRW)return;const T=FRW.T,now=NOW();if(now<FRW.at)return;if(opened(T)&&T.st==='away'&&!T.frt){startFreight(T);if(T.frt)frtConsist(T,FRW.cons);FRW=null}else if(now>FRW.at+8)FRW=null}

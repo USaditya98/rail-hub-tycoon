@@ -1,7 +1,7 @@
 // ---------- long line: extended map, approach/departure along the line, home + distant signals ----------
 // Timetable timing is unchanged: trains become real (st 'in') at the home signal; before that an approach image runs
 // along the line (T.gx), and after leaving a departure image (DEPG) runs out to the end of the map.
-const LINE=1000,MXL=-1150,MXR=1550,LHOME=80,DIST=520,APPW=1.3;
+const LINE=1400,MXL=-1500,MXR=1900,LHOME=400,DIST=900,APPW=1.3;
 const DEPG=[];
 const homeX=d=>d<0?W0+LHOME-10:-LHOME+10,distX=d=>d<0?W0+DIST:-DIST;
 function lineTick(dt){const now=NOW();
@@ -13,8 +13,9 @@ function lineDepart(T){if(T.ty)DEPG.push({T,ty:T.ty,x:T.x,v:Math.max(T.v||0,40),
   if(T.st==='away'&&T.gx!=null&&T.nx){const d=T.gd||T.dir;_dt({st:'in',ty:T.nx,x:T.gx,y0:T.y0,yo:T.xov?T.xdy:0,dir:d,door:0,boarded:0,sched:T.sched})}
   for(const g of DEPG)if(g.T===T)_dt({st:'out',ty:g.ty,x:g.x,y0:g.y0,dir:g.dir,door:0,boarded:0,sched:g.sched});_dt(T)}}
 function sigHead(x,y,a,lab){box(x-1,y+6,2,10,1,'#455a64');box(x-4,y-9,8,16,2,'#1b1b1b');circ(x,y-5,2.3,a==='red'?'#ff3b30':'#3a1010');circ(x,y,2.3,a==='yellow'?'#ffca28':'#3a3010');circ(x,y+5,2.3,a==='green'?'#39d98a':'#103a10');if(lab)txt(lab,x+6,y-4,6,'#e8f1f4','left',700)}
-function lineSignals(){for(const T of TR){if(!opened(T))continue;const d=T.dir,y=T.y0-2,clear=T.st==='in'&&!(T.hold>0)&&!T.xov&&!sigFailed(T),home=sigFailed(T)&&Math.floor(simT*2)%2?'yellow':clear?'green':'red',dist=clear?'green':'yellow';
-  sigHead(homeX(d),y,home,'H');sigHead(distX(d),y,dist,'D')}
- const code=STCODE[cityName(S.city)]||'';for(const s of [-1,1])for(let k=1;k<=4;k++){const x=s<0?-k*250:W0+k*250;box(x-6,190,12,8,1.5,'#f5f5f5','#90a4ae',.8);txt(k*.5+'',x,196.5,5.5,'#37474f','center',700)}}
+function lineSignals(){const busy=d=>TR.some(U=>opened(U)&&U.dir===d&&U.st==='in'&&!(U.hold>0)&&!U.xov);
+ for(const T of TR){if(!opened(T))continue;const d=T.dir,y=sigLineY(T)-2,off=(T===TA||T===TD)?(d<0?16:-16):0,clear=T.st==='in'&&!(T.hold>0)&&!T.xov&&!sigFailed(T),home=sigFailed(T)&&Math.floor(simT*2)%2?'yellow':clear?'green':'red';sigHead(homeX(d)+off,y,home,'H'+TNUM.get(T))}
+ for(const T of [TB,TC]){if(!opened(T)&&!(T===TC&&opened(TD)))continue;const d=T.dir;sigHead(distX(d),T.y0-2,busy(d)?'green':'yellow','D')}
+ for(const s of [-1,1])for(let k=1;k<=5;k++){const x=s<0?IL-k*250:IR+k*250;box(x-6,74,12,8,1.5,'#f5f5f5','#90a4ae',.8);txt(k*.5+'',x,80.5,5.5,'#37474f','center',700)}}
 // scenery along the long line
-for(const side of [-1,1])for(let x=side<0?-340:740;side<0?x>-1150:x<1550;x+=side*58)for(let y=240;y<690;y+=74)if(((x*7+y*3)>>>0)%5<3)OUT.push([x+((y*13)%20),y+((x*3)%26),.85+((x+y)%3)*.12]);
+for(const side of [-1,1])for(let x=side<0?-340:740;side<0?x>-1500:x<1900;x+=side*58)for(let y=240;y<690;y+=74)if(((x*7+y*3)>>>0)%5<3)OUT.push([x+((y*13)%20),y+((x*3)%26),.85+((x+y)%3)*.12]);
