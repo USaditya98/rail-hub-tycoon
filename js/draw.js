@@ -105,7 +105,7 @@ function drawRoom(o){const lv=S.rooms[o.k],cx=o.x+o.w/2,cy=o.y+o.h/2;
   box(cx-pw/2,py,pw,22,7,can?'#2f80ed':'#9fb2c2');if(can){box(cx-pw/2,py+19,pw,3,1.5,'#1d5fbf')}coin(cx-pw/2+13,py+11,6);txt(fmt(o.unlock),cx+7,py+15.5,12.5,'#fff','center',700)}}
 
 function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y0=T.y0+(T.yo||0),dr=T.dir;
- const NC=ncars(y);for(let k=0;k<NC;k++){const x=T.x+k*127,Y=Y0+yardOff(T.y0,x+61),front=dr<0?k===0:k===NC-1;if(k<NC-1){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}
+ const NC=ncars(y);for(let k=0;k<NC;k++){const x=T.x+k*127,Y=Y0,yA=yardOff(T.y0,x),yB=yardOff(T.y0,x+123);ctx.save();ctx.translate(x+61.5,Y0+22+(yA+yB)/2);ctx.rotate(Math.atan2(yB-yA,123));ctx.translate(-(x+61.5),-(Y0+22));const front=dr<0?k===0:k===NC-1;if(k<NC-1){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}
   box(x+2,Y+3,123,44,10,'rgba(0,0,0,.15)');
   rr(x,Y,123,44,front?16:8);ctx.fillStyle=y.col;ctx.fill();if(y.k==='bullet'||y.mag){ctx.strokeStyle='#c9d3de';ctx.lineWidth=1;ctx.stroke()}if(y.mag){ctx.globalAlpha=.5+.3*Math.sin(simT*8);ctx.fillStyle='#ff2e63';ctx.fillRect(x+6,Y+44,111,2.5);ctx.globalAlpha=1}
   if(front){const cx=dr<0?x+3:x+108;box(cx,Y+5,12,34,6,'#1f2d35');const hx=dr<0?x+1:x+122;circ(hx,Y+9,2.4,'#fff6b0');circ(hx,Y+35,2.4,'#fff6b0');const g=ctx.createRadialGradient(hx,Y+22,1,hx,Y+22,30);g.addColorStop(0,'rgba(255,246,176,.35)');g.addColorStop(1,'rgba(255,246,176,0)');ctx.fillStyle=g;ctx.fillRect(hx-30,Y-8,60,60)}
@@ -114,7 +114,7 @@ function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y0=T.y0+(T.yo|
   if(y.steam&&front){const cx2=dr<0?x+20:x+103;box(cx2-4,Y-6,8,10,2,'#1b1b1b');if(T.st!=='stop')for(let i=0;i<3;i++){const k=((simT*1.6+i/3)%1);ctx.globalAlpha=.6*(1-k);circ(cx2-dr*k*30,Y-8-k*16,4+k*8,'#eeeeee')}ctx.globalAlpha=1}
   for(const dx of [x+30,x+93]){box(dx-6,Y+4,12,38,2,y.door);const o=T.door*5.5;if(o>.2)ctx.fillStyle='#3b2a2a',ctx.fillRect(dx-o,Y+5,o*2,36);ctx.fillStyle=y.dk;ctx.fillRect(dx-.5-o,Y+5,1,36);ctx.fillRect(dx-.5+o,Y+5,1,36)}
   if(y.special&&k===1){ctx.fillStyle='#ffd23f';ctx.beginPath();const cx3=x+61,cy3=Y+22;ctx.moveTo(cx3-12,cy3+6);ctx.lineTo(cx3-12,cy3-6);ctx.lineTo(cx3-6,cy3);ctx.lineTo(cx3,cy3-9);ctx.lineTo(cx3+6,cy3);ctx.lineTo(cx3+12,cy3-6);ctx.lineTo(cx3+12,cy3+6);ctx.fill()}
-  coachTag(T,y,k,NC,x,Y);const cap=Math.max(1,F.cap(S.lv.cap)*y.seat),seated=Math.min(6,Math.floor(T.boarded/cap*6+(T.boarded?1:0))-k*2);for(let j=0;j<Math.max(0,Math.min(2,seated));j++)circ(x+43+j*24,Y+13,2.6,'#f6cfa4')}
+  coachTag(T,y,k,NC,x,Y);const cap=Math.max(1,F.cap(S.lv.cap)*y.seat),seated=Math.min(6,Math.floor(T.boarded/cap*6+(T.boarded?1:0))-k*2);for(let j=0;j<Math.max(0,Math.min(2,seated));j++)circ(x+43+j*24,Y+13,2.6,'#f6cfa4');ctx.restore()}
 }
 function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return T.st==='away'?(T.nx?T.nx.name+' '+clk(T.sched)+(T.delay?' +'+T.delay:''):'—'):(T.st==='stop'||T.st==='closing')?T.ty.name+' boarding':T.st==='in'?T.ty.name+' arriving':'Departing'}
 
