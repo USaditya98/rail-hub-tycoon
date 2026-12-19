@@ -32,3 +32,17 @@ function fareOf(r){const t=r.bty,f=t?t.fare*tierFare(t):1,base=r.type==='season'
 // next time a projected train may run: inside service hours and under today's train limit
 function svcNext(m,k){const o=OPS();let t=m;if(o.a!==o.b){const h=((t%1440)+1440)%1440;if(!inWin(h,o.a,o.b))t+=((o.a-h)%1440+1440)%1440}
  if(o.day>0&&Math.floor(t/1440)===dayN()&&trToday()+k>=o.day)t=(dayN()+1)*1440+(o.a!==o.b?o.a:0);return t}
+// profit breakdown popover under Profit / min: Tickets + Shops - Coaches - Staff
+const revBy=k=>{let s=0;for(const l of log)if((l[2]||0)===k)s+=l[1];return s*winS()};
+const finPop=document.createElement('div');finPop.id='finPop';finPop.hidden=true;finPop.setAttribute('role','tooltip');document.body.appendChild(finPop);
+let finPin=false;
+function finRender(){if(finPop.hidden)return;const t=revBy(0),sh=revBy(1),co=costMin('Trains'),st=costMin('Wages'),p=t+sh-co-st,row=(l,v,c)=>'<div class="fr"><span>'+l+'</span><b class="'+c+'">'+(c==='neg'?'−':'+')+fmt(Math.abs(v))+'</b></div>';
+ let tip='';if(p<0)tip=co>t+sh?'Coaches cost more than you earn. Run fewer or shorter trains, or raise ticket prices.':st>t*.5?'Staff wages are high for your income. Cut drivers or cleaners you don\'t need.':'Grow ticket sales and open more shops.';else if(co>t*.6)tip='Coaches eat most of your ticket money. Fuller trains pay better.';
+ finPop.innerHTML='<div class="fh">Per minute</div>'+row('Tickets',t,'pos')+row('Shops',sh,'pos')+row('Coaches',-co,'neg')+row('Staff',-st,'neg')+'<div class="fr tot"><span>Profit</span><b class="'+(p<0?'neg':'pos')+'">'+(p<0?'−':'+')+fmt(Math.abs(p))+'</b></div>'+(tip?'<p>'+tip+'</p>':'');
+ const pill=document.querySelector('.pill.inc'),r=pill.getBoundingClientRect(),w=finPop.offsetWidth;finPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';finPop.style.top=(r.bottom+6)+'px'}
+function finShow(on){finPop.hidden=!on;finRender()}
+{const pill=document.querySelector('.pill.inc');pill.style.cursor='pointer';pill.setAttribute('tabindex','0');pill.setAttribute('aria-label','Profit per minute. Show breakdown');
+ pill.addEventListener('mouseenter',()=>{if(!finPin)finShow(true)});pill.addEventListener('mouseleave',()=>{if(!finPin)finShow(false)});
+ pill.addEventListener('click',e=>{e.stopPropagation();finPin=!finPin||finPop.hidden;finShow(finPin)});
+ pill.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finPin=finPop.hidden;finShow(finPin)}});
+ document.addEventListener('click',()=>{if(finPin){finPin=false;finShow(false)}});addEventListener('keydown',e=>{if(e.key==='Escape'&&!finPop.hidden){finPin=false;finShow(false)}})}

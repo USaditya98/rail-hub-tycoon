@@ -45,7 +45,7 @@ const PLATS=[{k:'plat2',n:'Platform 2',cost:15000,eff:'Opens the second track on
 
 function resetSim(){riders=[];deskQ=[];winBusy=[null,null,null];gateQ=[[],[],[],[],[]];gateBusy=[0,0,0,0,0];pops=[];fx=[];for(const T of TR){T.st='away';T.ty=null;T.nx=null;T.sched=null;T.q2=null;T.block=0;T.door=0}log=[];bag=null;E=null}
 
-function earn(a,x,y,col){S.coins+=a;S.earned+=a;S.life+=a;log.push([simT,a]);if(x!=null&&pops.length<40)pops.push({x,y,s:'+'+fmt(a),t:0,c:col||'#ffd23f'})}
+function earn(a,x,y,col){S.coins+=a;S.earned+=a;S.life+=a;log.push([simT,a,col==='#8ff0c8'?1:0]);if(x!=null&&pops.length<40)pops.push({x,y,s:'+'+fmt(a),t:0,c:col||'#ffd23f'})}
 function bonus(a,x,y,col){S.coins+=a;S.earned+=a;S.life+=a;if(x!=null)pops.push({x,y,s:'+'+fmt(a),t:0,c:col||'#ffd23f'})}
 function burst(x,y){for(let i=0;i<26;i++){const a=Math.random()*7,v=40+Math.random()*80;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,t:0,c:pick(MAG)})}}
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
