@@ -500,3 +500,33 @@ About once per game day (during service hours) something happens and a card pops
 | Water-logging (monsoon) | Run pumps (coins) or wait (mood drops, trains +2 min) |
 
 You can turn incidents off under Settings → Incidents.
+
+
+## Station grades
+
+Your station climbs the real Indian Railways categories, from **NSG-6** (halt station) to **NSG-1** (premier station). The grade card at the top of the Goals tab shows what the next grade needs.
+
+| Grade | Needs |
+|---|---|
+| NSG-5 | 400 tickets, 15 departures, 70% on time |
+| NSG-4 | 2,500 tickets, 60 departures, 75% on time, mood 60, Platform 2 |
+| NSG-3 | 10,000 tickets, 160 departures, 80% on time, mood 62, 1 scenario |
+| NSG-2 | 35,000 tickets, 400 departures, 84% on time, mood 65, Platform 3, Interlocking, 2 scenarios |
+| NSG-1 | 100,000 tickets, 1,000 departures, 88% on time, mood 70, Platform 4, 4 scenarios |
+
+Each promotion pays coins, gems and XP, and adds +2% to all income at the station.
+
+## Scenarios
+
+Timed challenges in the Goals tab. Start one, then meet every goal before the clock runs out. A box on the map shows the time left and your progress.
+
+| Scenario | Unlocks | Length | What happens | Goals |
+|---|---|---|---|---|
+| 🌅 Morning Rush | NSG-6 | 3 h | 1.6× passengers | 5 departures, 80% on time, 250 tickets |
+| 🌧️ Monsoon Day | NSG-5 | 5 h | fog all day | 8 departures, 70% on time, mood ≥ 55 |
+| 🪔 Diwali Homecoming | NSG-4 | 7 h | 2.2× passengers | 12 departures, 1,500 tickets, 75% on time |
+| 🎖️ Railway Board Inspection | NSG-4 | 4 h | no late trains allowed | 6 departures, 100% on time, mood ≥ 72 |
+| 🏏 Cricket Final | NSG-3 | 5 h | 2.6× passengers | 10 departures, 3,000 tickets, mood ≥ 60 |
+| 🕉️ Kumbh Mela Special | NSG-2 | 10 h | 3× passengers | 25 departures, 8,000 tickets, 80% on time, mood ≥ 60 |
+
+The first clear pays coins and gems; repeats pay 40% of the coins. Completed scenarios count towards your grade. You can give up at any time.

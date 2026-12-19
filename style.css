@@ -630,3 +630,10 @@ body:not(.desk) #obCard{top:58px}body:not(.desk) #toast{top:60px}
 @media(max-width:700px){body:not(.desk) #incCard{top:58px}}
 @media(max-width:370px){body:not(.desk) .hud .pill{font-size:13px}body:not(.desk) .hud .pill.city small{display:none}}
 body:not(.desk) .hud #prog .lvb{width:26px;height:26px;min-width:26px;font-size:13px;line-height:26px}
+
+.greq{display:inline-block;margin:2px 8px 0 0;font-size:12px;color:#5d7178}.greq.ok{color:#2fa86b}.greq .ok{font-weight:700}
+#scnBar{position:absolute;right:8px;top:58px;z-index:4;background:#13232b;color:#fff;border-radius:12px;padding:7px 10px;font-size:12px;display:grid;gap:1px;min-width:170px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#scnBar[hidden]{display:none}#scnBar b{font-size:13px;color:#ffd23f}#scnBar .tl{font-weight:700;font-variant-numeric:tabular-nums}
+#scnBar small{opacity:.85}#scnBar .ok{color:#7ef0b0;font-weight:700}
+body.desk #scnBar{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%);grid-auto-flow:column;align-items:center;gap:12px}
+body.minimal #scnBar{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}body.minimal #scnBar b{color:#12808f}
