@@ -1,7 +1,7 @@
 // ---------- station detail (reference layout step 1): canopies, footbridges, platform kit, catenary, crossovers ----------
 // Islands: island 1 y 70..140 (tracks B above, A below), island 2 y -120..-50 (tracks D above, C below).
 const FBW=16;
-function FB(){const out=[];for(const c of [[92,70,114],[308,330,286]]){const x=c.find(x=>LAY.e.every(e=>Math.abs(e-x)>36));if(x!=null)out.push(x)}return out}
+function FB(){const out=[];for(const c of [[92,70,114,148],[308,330,286,252]]){const x=c.find(x=>LAY.e.every(e=>Math.abs(e-x)>36));if(x!=null)out.push(x)}return out}
 function canopy(y0,y1){const xs=[110,290];box(xs[0],y0,xs[1]-xs[0],y1-y0,4,'rgba(60,85,96,.16)','rgba(40,60,70,.35)',1);ctx.fillStyle='rgba(40,60,70,.18)';ctx.fillRect(xs[0],(y0+y1)/2-1,xs[1]-xs[0],2);for(let x=xs[0]+18;x<xs[1];x+=18)ctx.fillRect(x,y0,1,y1-y0)}
 const kitSpot=(cands,y,avoid)=>cands.find(x=>LAY.e.every(e=>Math.abs(e-x)>32)&&FB().every(b=>Math.abs(b-x)>22)&&avoid.every(a=>Math.abs(a-x)>26));
 function vending(x,y){box(x-5,y-7,10,13,2,'#c62828','#7f1d1d',1);box(x-3.5,y-5,7,5,1,'#cfeefc');circ(x+2.5,y+3,1.1,'#ffd23f')}
