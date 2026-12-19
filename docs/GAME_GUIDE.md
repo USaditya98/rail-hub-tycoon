@@ -545,3 +545,22 @@ On time, it pays track charges. Every minute it is held costs a fine and some mo
 **Coach position boards.** Amber LED boards on the platform edge show where each coach will stop (GEN, S1, S2, B1, A1, SLR, LADIES, FIRST…) for the arriving or standing train. Coach labels on the trains use the same composition.
 
 **Platform tickets.** Visitors seeing people off or meeting them buy a platform ticket at each departure. Set the price in the Station tab: Off, ₹10 (big crowds, mood drops when busy), ₹20, or ₹50 (few visitors, calm platforms).
+
+
+## Railway depot
+
+Build the **Maintenance depot** in the Trains tab and a loco shed appears west of the station: a lead track off the main line, four sidings, a shed with repair bays, a wash plant, diesel tanks and the depot office. Tap the depot (or **Open depot** on its card) to manage it.
+
+- **Repair:** a train sent for repair takes a bay and gets back in shape quickly. With more trains than bays, the extras queue.
+- **Park:** take a train out of service to rest in the sidings.
+- **To service:** put it back on the timetable. At least one train always stays in service.
+- **At night**, idle trains stable in the depot.
+
+| Upgrade | Effect |
+|---|---|
+| Bay 2 + pit line | 2 trains repaired at once, faster repairs |
+| Bay 3 + overhead crane | 3 bays, fastest repairs |
+| Wash plant | clean trains lift station mood |
+| Auto-send at 70% wear | worn trains go to a free bay by themselves |
+
+Trains still wear half as fast once the depot is built.
