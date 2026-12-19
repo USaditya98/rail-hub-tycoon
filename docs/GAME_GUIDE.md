@@ -1,0 +1,477 @@
+# Rail Hub Tycoon: complete game guide
+
+Rail Hub Tycoon is a railway station tycoon set on Indian Railways. You run a station: passengers arrive, buy tickets, shop, walk to the platforms and catch trains that run to a fixed daily timetable. You set routes, manage platforms, choose locomotives and coaches, and grow the station from one platform to four across ten cities.
+
+- **Play:** https://usaditya98.github.io/rail-hub-tycoon/ (installable, works offline)
+- **Developer notes:** [`CLAUDE.md`](../CLAUDE.md) (file map, code rules, internals)
+
+---
+
+## Contents
+
+1. [Getting started](#1-getting-started)
+2. [Screen layout and controls](#2-screen-layout-and-controls)
+3. [The station](#3-the-station)
+4. [Passengers](#4-passengers)
+5. [Trains, timetable and platforms](#5-trains-timetable-and-platforms)
+6. [Signals and route setting](#6-signals-and-route-setting)
+7. [Delays and their consequences](#7-delays-and-their-consequences)
+8. [Locomotives](#8-locomotives)
+9. [Coaches (rakes)](#9-coaches-rakes)
+10. [Freight trains](#10-freight-trains)
+11. [Money: income and costs](#11-money-income-and-costs)
+12. [Shops, kiosks and the forecourt](#12-shops-kiosks-and-the-forecourt)
+13. [Parking and drop-off](#13-parking-and-drop-off)
+14. [Station mood](#14-station-mood)
+15. [Seasons, weather and fog](#15-seasons-weather-and-fog)
+16. [Staff and operations](#16-staff-and-operations)
+17. [Tools: dashboard, signal box, timetable, live map](#17-tools-dashboard-signal-box-timetable-live-map)
+18. [Progression and rewards](#18-progression-and-rewards)
+19. [Cities and moving on](#19-cities-and-moving-on)
+20. [Settings](#20-settings)
+21. [Saving, offline play and installing](#21-saving-offline-play-and-installing)
+22. [Strategy tips](#22-strategy-tips)
+23. [Reference tables](#23-reference-tables)
+
+---
+
+## 1. Getting started
+
+A new game starts in **Mysuru** with one platform, a ticket desk, gates and one train type (the Suburban Local).
+
+The **Getting started** card walks you through three first steps, and gives a small coin and XP bonus when they're done:
+
+1. Open the **Daily Timetable**.
+2. Open or upgrade a **shop stall**.
+3. Set **Priority** on a train in the **Signal Box**.
+
+The **Next goal** card always shows the next thing worth saving for.
+
+**Your first minutes:**
+- Open the Newspaper stall (₹60).
+- Upgrade the ticket desk.
+- When a train stops at the red home signal outside the station, **tap it** to clear its route. Until you buy Interlocking, this is your job.
+
+## 2. Screen layout and controls
+
+**Desktop** (1100 px or wider with a mouse):
+- **Top bar:** logo, date and clock, season, station level, money and gems, Profit / min, Mood, game speed, next goal, boost and tool buttons.
+- **Left rail:** the departures board drawer (Departures, Log, Today).
+- **Right rail:** the management tabs (Station, Trains, Shops, Staff, Goals).
+- **Middle:** the station map, which you can drag, scroll and zoom.
+
+**Phones and tablets:** money, clock and profit pills sit at the top, with mood and season below them. Zoom and tool buttons are on the right, and a pull-up panel at the bottom holds the tabs.
+
+| Key | Action |
+|---|---|
+| Space | Pause / resume |
+| 1, 2, 3 | Game speed (1×, 2×, 3×) |
+| W A S D / arrows | Move the map |
+| + / − or mouse wheel | Zoom (down to half size to see the whole line) |
+| Z X C V B | Station, Trains, Shops, Staff, Goals tabs |
+| L | Switch departures board view |
+| M / N | Music / sound effects |
+| O | Settings |
+| ? | Shortcut help |
+| Esc | Close the open window |
+
+**Touch:** drag to move, pinch to zoom, tap shops, trains, VIP passengers and lost bags.
+
+**Time:** one real second is one game minute. A game day lasts 24 real minutes at 1×. The station keeps running while the game is closed, and you collect the earnings when you return.
+
+## 3. The station
+
+From top to bottom:
+
+```
+Track D ── Platform 4 ── trains enter from the left
+═══ Island 2 (platforms 3 and 4) ═══
+Track C ── Platform 3 ── trains enter from the right
+Track B ── Platform 2 ── trains enter from the left
+═══ Island 1 (platforms 1 and 2) ═══
+Track A ── Platform 1 ── trains enter from the right
+▓▓ Brick station building: hall, ticket desk, gates, shops ▓▓
+Plaza, kiosks, street
+```
+
+- **Platforms:** platform 1 is open from the start. Build platforms 2, 3 and 4 in the Trains tab, or with the dashboard's Build buttons.
+- **Getting to the platforms:** passengers use escalators from the hall to the islands. The covered footbridges are decoration.
+- **Platform furniture:** each island has a canopy, pillars, benches, a vending machine, an enquiry or TTE booth and yellow nameboards (Hindi, English and station code).
+- **Long line:** the tracks run about 1,000 units beyond each side of the station. They carry home and distant signals, overhead wires, kilometre posts, and a crossover between tracks 3 and 2.
+- **Forecourt (beside the hall):**
+  - Left: auto-rickshaw stand, bus stop and parking, each with real traffic on a left-hand service road.
+  - Right: food plaza, cloak room and ad hoardings.
+- **Plaza (in front):** fountain, bike rack, rangoli, zebra crossings, traffic lights and street lamps.
+
+## 4. Passengers
+
+- **Arriving:** passengers come in from the street, the bus stop and the auto stand. More arrive at rush hour, on weekends and festival days, and with the forecourt built.
+- **Passenger types:**
+  - **Commuters:** the most common.
+  - **Tourists:** pay more and shop more.
+  - **Business travellers:** pay most and use first class.
+  - **Season-pass holders:** pay less, at the gates.
+- **The journey:** ticket desk (or the gates with an e-ticket) → maybe a shop → gates → escalator to the island where their train will stop → board.
+- **Fares:** a passenger pays **once**, at the desk or gate. The fare depends on the train they've booked: train type, coach type and lounge.
+- **Platform changes:** passengers follow their own train when it changes platform, hurrying at 1.6× speed.
+- **Crowding:** more than about 55 people on one island makes "Crowded platforms" and hurts mood.
+- **Tapping bonuses:** tap glowing **VIP** passengers for coins and a gem, and **lost bags** for coins.
+
+## 5. Trains, timetable and platforms
+
+### Daily timetable
+Every service has a fixed **5-digit train number, type, platform, time, origin and destination**, and repeats every day.
+
+- **Auto mode:** the timetable is built from your trains, upgrades, platforms and Operations settings. Each platform gets a service at most every 18 minutes, and fewer at night and on weekends.
+- **Custom mode:** add and remove services yourself. If a platform is busy at the time you pick, you get one-click suggestions: another free platform, or the next free time.
+- **Local trains** only run to nearby cities.
+
+### Train states
+`away → in (entering) → stop (boarding) → closing (doors) → out (departing)`
+
+- A train appears on the long line about a minute before it arrives.
+- It **enters** past the home signal, then **boards** for at least 2.5 minutes, longer with crowds. Season and coach type change this.
+- Doors close half a minute before departure. People still walking to the train miss it.
+- At departure, the game charges running costs, adds wear, makes any delay refunds and updates mood.
+
+### Trains you own
+Buy train types in the Trains tab. For each one, use the **Operations dashboard** or the **Train editor** to set:
+- the name;
+- origin and destination;
+- the passenger cap (10–100%);
+- coaches (2–6);
+- locomotive and coach type;
+- status: In service, Depot (parked: no running, no wear) or Maintenance (repairs over a few minutes).
+
+### Platform changes
+A platform changes **only when it helps**: a platform is still occupied when its next service is due, and another platform is free.
+
+- **The platform chosen:** a free platform on the same island first. Then the crossover pair (3 ↔ 2), where the train is seen crossing at 0.6× speed. Then any free platform.
+- **Without the Auto platform control upgrade,** you're warned and choose the platform yourself. Use "Send to Pf X" in the dashboard, or the Signal box.
+- **After a change,** the board shows a **Pf X → Y** badge, the train gets +0.5 min of extra boarding time, and its passengers walk across.
+- **Moving trains yourself:** use "Move to…" in the Signal box, or "Reassign" in the dashboard's Platforms view.
+
+## 6. Signals and route setting
+
+- **Home signal (H):** just outside the station on every open track. It's red until the train's route is set.
+- **Distant signal (D):** about 450 units further out. It shows yellow when the home signal ahead is red, and green when it's clear.
+- **Platform-end signals:** show red while a platform is occupied.
+- **One train per side at a time:** platforms 1 and 3 share the right-hand entry, and platforms 2 and 4 share the left. If a train is already entering from that side, the next one waits at the signal. When the route clears, the waiting train with **★ Priority** goes first. If both or neither have priority, the one waiting longest goes first.
+
+### Manual route setting (default)
+Until you buy **Interlocking**, every arriving train stops at its home signal and waits for you. Clear its route in any of these ways:
+- **tap the train** (or its signal) on the map;
+- press **Clear route** in the Signal box;
+- press **Clear route** in the dashboard.
+
+Clearing is refused while another train is entering from that side. A train left waiting runs late.
+
+### Signal failures
+At random times, depending on the season, a home signal fails for about 15 minutes. The signal blinks, and trains to that platform must be cleared by hand, even with Interlocking.
+
+## 7. Delays and their consequences
+
+| Delay | Departures board | Money | Mood |
+|---|---|---|---|
+| 0 min | normal | none | +0.5 when it leaves on time |
+| 1–5 min | amber **+N** | none (5-minute grace) | none |
+| 6+ min | red **+N** | refund of 5% of the fares on board for each minute over 5, up to 50% | −0.4 per tick while it waits outside |
+
+- **Causes of delay:** small random delays, storms, crew shortages ("No driver"), signal holds, waiting for a route, signal failures, long boarding and freight passing.
+- **Late trains recover** time during boarding when they can.
+- **Refunds** appear as a red "− delay refund" pop-up, and reduce the **Tickets** line of the Profit / min breakdown.
+
+## 8. Locomotives
+
+Each train type runs behind a real Indian Railways locomotive. Swap it in the dashboard's **Loco** menu. A new loco costs a one-off fee (horsepower × 2); switching back to one you already own is free.
+
+| Effect | How it works |
+|---|---|
+| Acceleration | how quickly the train clears the platform (MEMU fast, steam slow) |
+| Top speed | running speed on the live map |
+| Wear | steam ×1.45, diesel slightly more than electric |
+| Running cost | diesel ×1.25, steam ×1.5, dual-mode ×1.1, multiple units ×0.9; regenerative braking −10%, head-on generation −5% |
+| Mood | steam trains lift mood a little on each departure |
+
+**Defaults:**
+
+| Train | Loco |
+|---|---|
+| Suburban Local | MEMU |
+| Local trains | EMU / DEMU |
+| Mail Express | WAP-4 |
+| Intercity, Rajdhani, Double Decker | WAP-7 |
+| Shatabdi | WAP-5 |
+| Vande Bharat | Train 18 |
+| Heritage Toy Train | WP (steam) |
+| Maharaja Express | WDP-4D |
+
+**Available passenger locos:** WAP-1, WAP-4, WAP-5, WAP-7, WDAP-5, WDM-3A, WDM-3D, WDP-3A, WDP-4D, WP, MEMU, EMU/DEMU and Vande Bharat.
+
+## 9. Coaches (rakes)
+
+Choose a coach type per train in the dashboard's **Coaches** menu. Changing it is free.
+
+| Coach type | Seats/coach | First class | Boarding | Fare | Upkeep |
+|---|---|---|---|---|---|
+| LHB AC Chair Car (EC/CC) | 72 | 25% | ×1.10 | ×1.26 | ×1.33 |
+| LHB Mixed (SL/3A/2S/GEN) | 84 | 25% | ×1.00 | ×1.00 | ×1.00 |
+| ICF Unreserved / 2S | 90 | 0% | ×0.90 | ×0.78 | ×0.79 |
+| MEMU Commuter | 110 | 0% | ×1.25 | ×0.74 | ×0.71 |
+| Luxury Suites (Maharaja) | 10 | 100% | ×0.80 | ×3.04 | ×2.33 |
+
+- Fare and upkeep are shown relative to LHB Mixed.
+- **Seats** scale the train's capacity.
+- **First class** is reserved for business passengers.
+- **Boarding** speed shortens or lengthens time at the platform.
+- **Fare** changes what passengers on that train pay.
+- **Upkeep** changes the running cost per coach.
+- **Coach length** is shown as information only; all coaches are drawn at one size.
+
+**Defaults:**
+
+| Trains | Coaches |
+|---|---|
+| Suburban Local, local trains | MEMU Commuter |
+| Mail Express, Intercity | LHB Mixed |
+| Shatabdi, Rajdhani, Double Decker, Vande Bharat | LHB AC Chair Car |
+| Heritage Toy Train | ICF Unreserved / 2S |
+| Maharaja Express | Luxury Suites |
+
+## 10. Freight trains
+
+- **Warning:** freight and through trains are announced **3–6 minutes ahead**. The Signal box and dashboard show a countdown such as "Coal Rake (WAG-7) through in 4 min". Use the warning to hold a passenger train, or move it to another platform.
+- **Consists:**
+
+  | Consist | Loco | Wagons | Speed | Platform block |
+  |---|---|---|---|---|
+  | Container Freight (BOXN/BLC) | WAG-9 | 40 | 75 km/h | 2.4 min |
+  | Coal Rake (BOXN) | WAG-7 | 58 | 60 km/h | 3.1 min |
+  | Cement Express (BCN) | WDG-4 | 42 | 65 km/h | 2.7 min |
+  | Parcel Express (VPU) | WAP-4 | 18 | 100 km/h | 1.6 min |
+
+- A freight train passes without stopping, turns that platform's signal red, and pays a small access fee.
+
+## 11. Money: income and costs
+
+Hover over **Profit / min** (or tap it on a phone) to see the breakdown:
+
+| Line | What it counts |
+|---|---|
+| **Tickets** | fares at the desk and gates, minus delay refunds |
+| **Shops** | shops, kiosks and forecourt businesses, with the mood and season multipliers applied |
+| **Parking** | parking and drop-off fees |
+| **Coaches** | running cost per coach per departure, adjusted for loco and coach type |
+| **Staff** | drivers and cleaners |
+| **Upkeep** | grows with open shops, extra platforms and forecourt levels, plus 12% of shop and parking takings |
+
+A hint appears underneath when something is draining your money.
+
+**Bonuses:**
+- Station level gives +1.5% per level, up to +40%.
+- The on-time streak gives +1% per train, up to +15%.
+- Each city multiplies all income by 3^city number.
+- Boosts: Boost ×2, and gem boosts (double income, time warp).
+
+## 12. Shops, kiosks and the forecourt
+
+- **Hall shops (8):** Newspaper stall, AC lounge, Chai cafe, Kirana store, Sweet shop, Handicrafts, Book stall and Game zone.
+  - Open shops get coloured awnings.
+  - Each level raises earnings per visit, which double every 10 levels. Milestones give gems.
+- **Street kiosks (4):** Kulfi cart, Garland stall, Chaat cart, and a local speciality in each city.
+- **AC lounge = first-class lounge.** When it's open, business passengers pay 10% more, wait in the lounge instead of on the platform, and lift mood slightly.
+- **Hot and cold stalls:**
+  - Hot: Chai cafe, Sweet shop and the food plaza.
+  - Cold: the Kulfi cart.
+  - The season changes their sales.
+- **Forecourt:** each area earns income every minute. The auto stand and bus stop also bring more passengers, up to +60%.
+- **Shop hours:** set in Settings → Operations. Closed shops show a sign and earn nothing.
+
+## 13. Parking and drop-off
+
+The **Parking & Drop-Off** card in the Station tab tracks two-wheelers, autos/taxis and cars:
+
+| Type | Starting slots | Fee | First upgrade |
+|---|---|---|---|
+| Two-wheelers | 20 | ₹10 | +10 slots for ₹250 |
+| Autos / Taxis | 6 | ₹20 | +4 slots for ₹400 |
+| Cars | 4 | ₹40 | +4 slots for ₹600 |
+
+- Fees and upgrade prices scale with the city, and each upgrade costs ×1.5 more than the last.
+- Vehicles arrive more at rush hour and with more frequent trains. Two-wheelers and cars stay about 8 hours; autos just drop off.
+- At **90% or more full**, passengers arrive 15% more slowly and the card shows **Parking full**.
+- The Live running window shows occupancy pills: amber from 75%, red when full.
+
+## 14. Station mood
+
+Mood runs from 0 to 100 and starts at 75. It's shown in the top bar.
+
+- **Each game minute during service hours:**
+  - it drifts back toward 70;
+  - −0.4 for each train 6+ minutes late waiting outside;
+  - −0.2 when no shop is open;
+  - −0.15 when parking is 90% or more full;
+  - −0.3 when platforms are crowded.
+- **Rises:**
+  - +0.5 for each on-time departure;
+  - a small lift from steam locos;
+  - a small lift from the lounge when business passengers are in the station.
+- **Effect on shop sales:**
+
+  | Mood | Crowd | Shop sales |
+  |---|---|---|
+  | 80 or more | Happy | ×1.15 |
+  | 40–79 | Calm | ×1.00 |
+  | Below 40 | Frustrated | ×0.80 |
+
+- Hover over or tap the mood badge to see the multiplier and the main problem.
+
+## 15. Seasons, weather and fog
+
+Seasons rotate every 3 game days, or you can fix one in Settings → Display → Season.
+
+| Season | Riders | Tea & sweets | Kulfi | Boarding | Entry speed | Wear | Fog mornings | Signal failures |
+|---|---|---|---|---|---|---|---|---|
+| Spring | ×1.05 | ×1.00 | ×1.00 | ×1.00 | ×1.00 | ×1.00 | 5% | 3%/h |
+| Summer | ×1.00 | ×0.90 | ×1.25 | ×1.00 | ×1.00 | ×1.10 | 2% | 4%/h |
+| Monsoon | ×0.95 | ×1.15 | ×0.85 | ×1.15 | ×0.90 | ×1.25 | 15% | 12%/h |
+| Winter | ×1.10 | ×1.20 | ×0.80 | ×1.05 | ×0.90 | ×1.05 | 35% | 5%/h |
+
+- **Fog** (05:00–08:30 on foggy days) sets entry speed to 0.80 and boarding to 1.10.
+- **Monsoon** brings rain.
+- **Colourful style** adds a soft seasonal tint.
+- **Turning Weather effects off** sets every multiplier to 1.00.
+- **Clock events:** festivals (Mysuru Dasara, Goa Carnival and others), weekend markets, storms and signal-failure events.
+- **Holidays:** Christmas and New Year's Eve add extra crowds and lights.
+
+## 16. Staff and operations
+
+- **Staff (Staff tab):**
+  - **Station master:** faster desk and gates.
+  - **Greeter:** more passengers.
+  - **Shop manager:** higher shop income.
+  - **Conductor:** higher fares.
+  - Staff are paid in gems and carry over when you move city.
+- **Drivers:** each train moving or at a platform needs one. Too few means "No driver" delays.
+- **Cleaners:** keep litter down, which protects your rating.
+- **Maintenance depot:** halves train wear and repairs trains over time. Worn trains can break down and be cancelled.
+- **Operations (Settings):** train service hours, frequency (Relaxed, Normal or Busy), trains per day, passenger limit, shop hours, and a "real-world hours" preset.
+- **Automation upgrades (Trains tab):**
+  - **Interlocking** (₹25K): sets routes automatically.
+  - **Auto platform control** (₹150K): moves trains to free platforms automatically.
+
+## 17. Tools: dashboard, signal box, timetable, live map
+
+- **Operations dashboard** (top of the Trains tab), with filters: All, Active, Waiting / Delayed, Depot and Maint.
+  - **Trains view:** edit each train in place: name, status, route, cap, coaches, loco and coach type. It shows live badges (On time, +N, No driver, Held, At signal, Route wait, Xov, Freight, Signal failure) and buttons for Priority, Hold and Clear route.
+  - **Platforms view:** one lane per platform. Each shows its entry side (highlighted when busy), the current or next train, the next 3 services with **Reassign** and conflict tint, "Send to Pf X" for blocked services, and **Build** for locked platforms.
+- **Signal box:** per platform, a signal light with Clear route, ★ Priority, Hold at signal, Hold at platform, Send now and Move to… It also shows freight countdowns and No driver.
+- **Daily timetable:** every service with its arrival and departure times. Add or remove services, switch between Auto and Custom, and use the conflict suggestions.
+- **Live running window:**
+  - **Network:** a map of India with trains running between cities at loco speed, plus a running-status list.
+  - **Station flow:** a diagram of passengers moving from the entrance to shops and platforms.
+  - **Corridor:** shown in Mysuru and Bengaluru. The SBC–MYS line with its 9 stations at real kilometres, with trains plotted "near Mandya" and so on.
+- **Departures board:** Departures, Log and Today views. Delays are colour-coded, platform changes have badges, and announcements are in Hindi and English.
+
+## 18. Progression and rewards
+
+- **Station level:** XP comes from departures, passengers and upgrades. Each level gives gems, coins and a lasting income bonus, which carries over when you move city.
+- **On-time streak:** gives gems at 5, 10, 25, 50 and 100 on-time trains in a row.
+- **Daily login bonus:** a 7-day cycle, with a big reward on day 7.
+- **Free crate** every 30 minutes: coins, gems, a boost or a jackpot.
+- **Missions, achievements and milestones:** give gems.
+- **Royal visit story:** 4 chapters, ending with the Maharaja Express.
+  - The game keeps platform 1 clear for 15 minutes around the royal arrival.
+  - Platform 1 holds are released for it.
+
+## 19. Cities and moving on
+
+| # | City | Style |
+|---|---|---|
+| 0 | Mysuru | Garden city |
+| 1 | Goa | Seaside |
+| 2 | Shimla | Snowy mountains |
+| 3 | Jaisalmer | Desert fort |
+| 4 | Shillong | Blossom hills |
+| 5 | Mumbai | City of lights |
+| 6 | Amritsar | Harvest fields |
+| 7 | Munnar | Rainforest hills |
+| 8 | Leh | Himalayan night |
+| 9 | Bengaluru | City of tomorrow |
+
+- Earn the target amount, then **Relocate** (Goals tab). All income in the new city is ×3 higher.
+- **Kept when you move:** gems, staff, achievements, story, station level, mood, season, settings, train setups and the checklist.
+- **Reset when you move:** coins, upgrades, shops, platforms, trains, the forecourt and parking.
+
+## 20. Settings
+
+Open with the gear button or **O**.
+
+- **Operations:** service hours, frequency, trains per day, passenger limit, shop hours.
+- **Sound:** music, effects, volumes and spoken announcements.
+- **Display:**
+  - Weather effects, day/night lighting and tooltips.
+  - **Season** (Auto or fixed).
+  - **Style:** Colourful, or Minimal (a flat blueprint look with monospace text).
+  - **Text size:** Small, Normal or Large.
+- **Save:** copy or load a save code, or reset your progress.
+
+## 21. Saving, offline play and installing
+
+- **Saving:** progress saves automatically in your browser. Copy a **save code** in Settings to back up or move devices.
+- **Offline:** the game works offline once loaded.
+- **Install:**
+  - **Chrome / Edge:** use the install button or the browser menu.
+  - **iPhone:** Safari → Share → Add to Home Screen.
+- **Updates:** they download automatically. Refresh once to get the newest version.
+
+## 22. Strategy tips
+
+- **Early on, clear routes quickly.** Every minute a train waits makes it later. Buy **Interlocking** once routing becomes a chore.
+- **Watch the breakdown.** If Coaches or Upkeep is larger than Tickets, run fewer or shorter trains. Use MEMU coaches on locals, and park unprofitable trains in the depot.
+- **Keep trains under 6 minutes late.** Refunds start after that and mood drops. Priority helps express trains get through busy entries first.
+- **Use the freight warning** to move a passenger train off the affected platform.
+- **Open shops early.** They're the steadiest income and keep mood up. The AC lounge pays off with business passengers.
+- **Upgrade parking** before rush hour if it keeps filling. A full car park slows passenger arrivals.
+- **Expect slow mornings in monsoon and winter fog.** Give trains more room in a custom timetable.
+- **Use steam (WP) sparingly.** It's slow and expensive, but it lifts mood.
+
+## 23. Reference tables
+
+### Train types
+
+| Type | Default loco | Default coaches | Train numbers |
+|---|---|---|---|
+| Suburban Local | MEMU | MEMU Commuter | 66501+ |
+| Mail Express | WAP-4 | LHB Mixed | 16301+ |
+| Intercity Express | WAP-7 | LHB Mixed | 12601+ |
+| Shatabdi | WAP-5 | LHB AC Chair Car | 12001+ |
+| Rajdhani Sleeper | WAP-7 | LHB AC Chair Car | 12431+ |
+| Double Decker | WAP-7 | LHB AC Chair Car | 12931+ |
+| Vande Bharat | Train 18 | LHB AC Chair Car | 20601+ |
+| Heritage Toy Train | WP | ICF Unreserved | 52541+ |
+| Maharaja Express | WDP-4D | Luxury Suites | 04001 |
+| Local train (per city) | EMU / DEMU | MEMU Commuter | 56301+ |
+
+### Bengaluru–Mysuru corridor
+
+| Code | Station | km |
+|---|---|---|
+| SBC | KSR Bengaluru | 0 |
+| KGI | Kengeri | 12 |
+| RMGM | Ramanagaram | 45 |
+| CPT | Channapatna | 56 |
+| MAD | Maddur | 75 |
+| MYA | Mandya | 93 |
+| PANP | Pandavapura | 119 |
+| S | Srirangapatna | 124 |
+| MYS | Mysuru Junction | 139 |
+
+### Platform entries
+
+| Platform | Track | Enters from | Shares its entry with |
+|---|---|---|---|
+| 1 | A | right | 3 |
+| 2 | B | left | 4 |
+| 3 | C | right | 1 |
+| 4 | D | left | 2 |

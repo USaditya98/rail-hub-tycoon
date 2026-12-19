@@ -538,3 +538,8 @@ body.minimal .card #opsDash .odview button[aria-pressed=true]{color:#12808f}
 body.minimal #sigRows button.clr,body.minimal .card #opsDash .odc.clr{background:#d63031;border-color:#d63031}
 .odloco span{color:var(--mute);font-size:11.5px}.odloco small{color:var(--mute);font-size:11px}
 #netList small{color:var(--mute);font-weight:600}
+#corBox[hidden]{display:none}#corSvg{width:100%;height:auto;background:#eef3f5;border-radius:12px}
+.corlist{list-style:none;margin:8px 0 0;padding:0;max-height:40vh;overflow:auto;font-size:12.5px}.corlist li{padding:6px 4px;border-bottom:1px solid #eef2f4}.corlist li span{display:block;margin-left:15px;color:#56707a}.corlist em{color:#d63031;font-style:normal;font-weight:700}.corlist small{color:var(--mute);font-weight:600}
+/* small screens: let dialog rows wrap */
+@media(max-width:480px){#tedit .srow,#settings .srow,.dlg .srow{flex-wrap:wrap;gap:6px}#tedit input[type=text]{width:100%}#tedit .srow .sbtns{flex-wrap:wrap}.sbox{padding:14px}.tadd select,.tadd input{max-width:46%}}
+@media(max-width:480px){#obCard{width:196px;font-size:12px}}

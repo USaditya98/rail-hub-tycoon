@@ -11,7 +11,7 @@ function blockedAlert(A,c){const key=TNUM.get(A)+'@'+c.D;if(A.blocked&&A.blocked
 function sendBlocked(A,B){const b=A.blocked;if(!b||!B||B.st!=='away')return;if(done()[b.key]){A.blocked=null;return}doMove(A,B,b.c);A.blocked=null}
 // station upkeep each game minute: grows with shops, platforms and forecourt, plus 12% of shop and parking takings
 const upkeepH=()=>tb()*(10+4*ROOMS.concat(KIOSKS).filter(o=>S.rooms[o.k]).length+20*TR.filter(T=>opened(T)&&T!==TA).length+Object.values(S.fore||{}).reduce((a,b)=>a+b,0));
-let ckAcc=0;function challengeTick(dt){if(S.interlock)for(const T of TR)if(T.awaitRoute){T.awaitRoute=0;T.cleared=1}awaitTick();ckAcc+=dt;if(ckAcc<1)return;ckAcc-=1;spend(upkeepH()/60+.12*(revBy(1)+revBy(2))/60,'Upkeep');
+let ckAcc=0;function challengeTick(dt){if(S.interlock)for(const T of TR)if(T.awaitRoute&&!sigFailed(T)){T.awaitRoute=0;T.cleared=1}awaitTick();ckAcc+=dt;if(ckAcc<1)return;ckAcc-=1;spend(upkeepH()/60+.12*(revBy(1)+revBy(2))/60,'Upkeep');
  for(const T of TR)if(T.blocked&&!occupied(T))T.blocked=null}
 const crowded=()=>{let a=0,b=0;for(const r of riders)if(r.st==='plat'){if((r.isl||1)===2)b++;else a++}return a>55||b>55};
 {const _items2=items;items=function(t){const a=_items2(t);if(t!=='train')return a;const i=a.findIndex(x=>x.id==='opsdash');

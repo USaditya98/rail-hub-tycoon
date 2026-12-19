@@ -4,22 +4,25 @@
 
 ![Rail Hub Tycoon](promo/og.jpg)
 
-An idle train station tycoon. Riders walk in from the street, buy tickets, browse shops and street kiosks, ride the escalators to the platforms and catch trains that run to a real clock-based timetable.
+A railway station tycoon set on Indian Railways. Passengers walk in from the street, buy tickets, shop, ride the escalators to the platforms and catch trains that run to a fixed daily timetable. You set routes, manage platforms, choose locomotives and coaches, and grow the station from one platform to four across ten Indian cities.
+
+**Full guide:** [docs/GAME_GUIDE.md](docs/GAME_GUIDE.md) · **Developer notes:** [CLAUDE.md](CLAUDE.md)
 
 ## Features
 
-- **Ten cities**, each with its own station layout, look and weather
-- **Twelve shops per city**: eight in the hall and four street kiosks, including a local speciality
-- **Ten trains per city**, including a local train unique to each city, with upgrades for every train type
-- **Up to four platforms** on two island platforms
-- **Real-life timetable**: a station clock and calendar, rush hours, weekends and night service
-- **Delays and platform changes** with banners, a station chime and spoken announcements
-- **Clock events**: weekend markets, a festival day in every city, and snowstorms, thunderstorms, sea fog and sandstorms
-- **Royal visit story** in four chapters, ending with the Royal Express
-- **24 achievements** with gem rewards
-- Staff, missions, gem boosts, VIP riders and lost bags to tap
-- Generated music and sound effects
-- Progress saves in your browser
+- **Ten Indian cities** (Mysuru, Goa, Shimla, Jaisalmer, Shillong, Mumbai, Amritsar, Munnar, Leh, Bengaluru), each with its own station layout, look, weather and festival
+- **Fixed daily timetable** with 5-digit train numbers, routes and platforms, in Auto or Custom mode
+- **Real signalling**: home and distant signals on long approach tracks, one entering train per side, manual route setting until you buy Interlocking, Priority, holds and signal failures
+- **Up to four platforms** on two islands, a working crossover between platforms 3 and 2, and platform changes that passengers follow
+- **Indian Railways locomotives** (WAP-4/5/7, WDP-4D, MEMU, Vande Bharat, WP steam and more) and **coach types** (LHB, ICF, MEMU, luxury), each changing speed, capacity, fares and costs
+- **Freight consists** (container, coal, cement, parcel) with advance warnings
+- **Delays with consequences**: colour-coded departures board, 5-minute grace, then refunds and mood loss
+- **Money that needs managing**: tickets, shops, parking, coaches, staff and upkeep, shown in a Profit / min breakdown
+- **Station mood**, **four seasons** with morning fog, **parking capacity**, a **forecourt** with live traffic, and a **plaza**
+- **Operations dashboard**, signal box, timetable editor, live India map, station flow and the Bengaluru–Mysuru corridor
+- Hindi and English announcements, Indian dress, rangoli, ₹ money
+- Station level, daily bonus, crates, missions, achievements and the royal Maharaja Express story
+- Colourful or Minimal style, desktop and phone layouts, offline play and save codes
 
 ## Screenshots
 
@@ -45,9 +48,10 @@ Rail Hub Tycoon is designed for desktop: a top bar with money, date and game spe
 | Z X C V B | Station, Trains, Shops, Staff, Goals tabs |
 | L | Departures, train log, today's stats |
 | M / N | Music / sound effects |
+| O | Settings |
 | ? | Shortcut help |
 
-On phones: drag to move, pinch or use the + and − buttons to zoom. Spend coins on upgrades, shops, trains and platforms. Gems come from missions, achievements, VIP riders and milestones.
+On phones: drag to move, pinch or use the + and − buttons to zoom, tap trains waiting at a signal to clear their route. See the [full guide](docs/GAME_GUIDE.md) for every system.
 
 ## Install as an app
 
@@ -63,7 +67,9 @@ Updates download automatically the next time you open the game while online.
 
 The game is a static site with no build step:
 
-- `index.html`: the whole game
+- `index.html`: page markup
+- `style.css`, `js/`: styles and game scripts (see CLAUDE.md for the file map)
+- `docs/GAME_GUIDE.md`: complete player guide
 - `manifest.webmanifest`: app name, colours and icons
 - `sw.js`: service worker for offline play
 - `icons/`: app icons

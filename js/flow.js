@@ -33,7 +33,7 @@ new MutationObserver(()=>{if($('netbox').hidden){flowOn=false;cancelAnimationFra
 // ---------- Module 6b: first-minute onboarding checklist ----------
 const OB_STEPS=[['checkedTimetable','Open the Daily Timetable'],['openedShop','Open or upgrade a shop stall'],['usedSignalPriority','Set Priority on a train in the Signal Box']];
 const OB=()=>{const o=S.onboarding&&typeof S.onboarding==='object'?S.onboarding:(S.onboarding={checkedTimetable:true,openedShop:true,usedSignalPriority:true,dismissed:true});for(const [k] of OB_STEPS)o[k]=!!o[k];o.dismissed=!!o.dismissed;return o};
-const obCard=document.createElement('div');obCard.id='obCard';$('stage').appendChild(obCard);let obOpen=true;
+const obCard=document.createElement('div');obCard.id='obCard';$('stage').appendChild(obCard);let obOpen=innerWidth>=600;
 function obTick(){const o=OB();if(o.dismissed){obCard.hidden=true;return}
  if(!o.checkedTimetable&&!$('ttbox').hidden)o.checkedTimetable=true;if(!o.openedShop&&ROOMS.concat(KIOSKS).some(r=>S.rooms[r.k]))o.openedShop=true;if(!o.usedSignalPriority&&TR.some(T=>T.prio))o.usedSignalPriority=true;
  const n=OB_STEPS.filter(([k])=>o[k]).length;if(n===3&&!o.rewarded){o.rewarded=true;bonus(100*cityM());gainXP(25);sfx('claim');toast('Getting started complete · +'+fmt(100*cityM())+' coins, +25 XP')}
