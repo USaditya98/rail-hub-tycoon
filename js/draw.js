@@ -146,7 +146,7 @@ function draw(){
  // track B
 
  if(!S.plat2){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(IL,10,IR-IL,60);for(let x=Math.floor(IL/16)*16;x<IR;x+=16){ctx.fillStyle=(x/16)%2?'#ffd23f':'#2b2b2b';ctx.fillRect(x,64,16,4)}
-  box(118,26,164,26,8,'#13232b');txt('Platform 2 · build in Trains',200,43,10,'#ffd23f','center')}
+  box(150,30,100,18,9,'rgba(19,35,43,.55)');txt('Platform 2 · locked',200,42.5,7.5,'#fff','center')}
  // island
  ctx.fillStyle=TH.plat;ctx.fillRect(IL,70,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,72,IR-IL,3);ctx.fillRect(IL,135,IR-IL,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=IL;x<IR;x+=40)ctx.fillRect(x,75,1,60);canopy(80,130);
