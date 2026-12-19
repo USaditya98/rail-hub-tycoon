@@ -1,5 +1,5 @@
 function update(dt){
- simT+=dt;maintTick(dt);foreTick(dt);parkTick(dt);moodTick(dt);seasonTick(dt);flowTick(dt);routingTick();trafficTick(dt);sigTick();spawnT-=dt;
+ simT+=dt;maintTick(dt);foreTick(dt);parkTick(dt);moodTick(dt);seasonTick(dt);flowTick(dt);routingTick();lineTick(dt);trafficTick(dt);sigTick();spawnT-=dt;
  if(spawnT<=0){let pre=0;for(const r of riders)if(r.st==='pre'||r.st==='kio')pre++;if(deskQ.length<QN()&&pre<70+QN()&&riders.length<paxMax()){if(quick>0&&simT<1){while(quick>0){mkQueued();quick--}}if(Math.random()<Math.max(0,(45-(S.rating??70))/90))S.lost=(S.lost||0)+1;else mk(false);spawnT+=spawnI(S.lv.flow)/(ev('tour')?3:1)/period(NOW()).dm/evm('riders')/demandM()/foreRid()*parkSlow()}else spawnT=.25}
  vipT-=dt;if(vipT<=0){vipT=55+Math.random()*50;if(deskQ.length<QN())mk(true)}
  bagT-=dt;if(bagT<=0){bagT=45+Math.random()*45;let p=null;for(let k=0;k<60&&!p;k++){const c=Math.floor(Math.random()*GW),rr2=8+Math.floor(Math.random()*(GH-9));if(!grid[rr2*GW+c]){const q=ctr(c,rr2);if(Math.abs(q[0]-LAY.q.x)>16||LAY.q.dx)p=q}}if(p)bag={x:p[0],y:p[1],end:simT+20}}

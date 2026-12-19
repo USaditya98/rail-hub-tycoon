@@ -121,8 +121,8 @@ function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return
 function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w*.55/W0)/s0,1,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
  view.ox=-cam.x*s;view.oy=top-cam.y*s;view.L=cam.x;view.R=cam.x+w/s;view.T=cam.y-top/s;view.B=cam.y+avail/s}
-function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=FXR-FXL?(W0-visW)/2:cam.x==null?(W0-visW)/2:cl(cam.x,FXL,FXR-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
-function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;cam.z=cl(nz,1,2.4);view.s=view.s0*cam.z;cam.x=wx-sx/view.s;cam.y=wy-(sy-view.top)/view.s;clampCam()}
+function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=MXR-MXL?(W0-visW)/2:cam.x==null?(W0-visW)/2:cl(cam.x,MXL,MXR-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
+function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;cam.z=cl(nz,.5,2.4);view.s=view.s0*cam.z;cam.x=wx-sx/view.s;cam.y=wy-(sy-view.top)/view.s;clampCam()}
 const w2s=(x,y)=>[view.ox+x*view.s,view.oy+y*view.s];
 function flyCoins(x,y,n){const [sx,sy]=w2s(x,y),sr=stage.getBoundingClientRect(),cr=$('cIco').getBoundingClientRect(),tx=cr.left-sr.left+8,ty=cr.top-sr.top+8;for(let i=0;i<n;i++)flyc.push({sx:sx+(Math.random()*60-30),sy:sy+(Math.random()*20-10),tx,ty,t:0,d:i*.05})}
 
@@ -153,7 +153,7 @@ function draw(){
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
  bench(24,100,30);bench(346,100,30);pillars(80,128);nameBoard();platKit(1);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,104);
  // track A
- track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0||!!T.sigHold;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}footbridges();
+ track(140);drawTrain(TA);drawFreight(TA);for(const T of TR){if(!opened(T))continue;const sx=T.dir<0?390:10,sy=T.y0-6;box(sx-3,sy-1,7,13,2,'#1b1b1b');const red=T.st!=='away'||!!T.frt||T.hold>0||!!T.sigHold;circ(sx+.5,sy+2.5,2.2,red?'#ff3b30':'#3a1010');circ(sx+.5,sy+8,2.2,red?'#103a10':'#39d98a')}lineSignals();footbridges();
  // wall
  ctx.fillStyle=TH.wall;ctx.fillRect(0,200,400,12);ctx.fillRect(0,200,5,498);ctx.fillRect(395,200,5,498);facade();
  box(12,198,120,16,3,'#13232b');txt('P1 · '+status(TA),72,209.5,8.5,'#ffd23f','center');
@@ -214,6 +214,6 @@ function draw(){
  if(!SPEED){const t='Paused · press Space or Play',wd=200;box(view.w/2-wd/2,view.top+10,wd,30,10,'rgba(19,35,43,.9)');txt(t,view.w/2,view.top+30,14,'#ffd23f','center',700)}
  for(const c of flyc){const k=cl((c.t-c.d)/.7,0,1);if(k<=0)continue;const e=k*k*(3-2*k),x=c.sx+(c.tx-c.sx)*e,y=c.sy+(c.ty-c.sy)*e-Math.sin(k*Math.PI)*40;coin(x,y,6)}
  const vis=view.avail/s;if(vis<FH){const bh=Math.max(30,view.avail*vis/FH),by=view.top+(view.avail-bh)*(cam.y-YMIN)/(FH-vis);box(view.w-6,by,3,bh,1.5,'rgba(20,40,48,.35)')}
- const visW=view.w/s;if(visW<FXR-FXL){const bw=Math.max(30,view.w*visW/(FXR-FXL)),bx=(view.w-bw)*cl((cam.x-FXL)/(FXR-FXL-visW),0,1);box(bx,view.h-5,bw,3,1.5,'rgba(20,40,48,.35)')}
+ const visW=view.w/s;if(visW<MXR-MXL){const bw=Math.max(30,view.w*visW/(MXR-MXL)),bx=(view.w-bw)*cl((cam.x-MXL)/(MXR-MXL-visW),0,1);box(bx,view.h-5,bw,3,1.5,'rgba(20,40,48,.35)')}
 }
 

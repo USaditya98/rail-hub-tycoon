@@ -43,7 +43,7 @@ function drawFore(){const {L,R}=view;for(const o of FORE){if(o.x+o.w<L-10||o.x>R
  foreLabel(o,l)}}
 // ---------- moving traffic: autos, buses, cars and their passengers ----------
 // Left-hand traffic. Service road at x RX; street lanes y 864 (eastbound) and 842 (westbound).
-const RX=-173,NBL=RX-6,SBL=RX+6,EB=864,WB=842,OFF=FXL-150,PBX0=-140;
+const RX=-173,NBL=RX-6,SBL=RX+6,EB=864,WB=842,OFF=-1210,PBX0=-140;
 const VEH=[],WALK=[];let vT={auto:1,bus:2,car:1};
 const PBAY=[];for(let i=0;i<5;i++){PBAY.push({x:PBX0+i*26,y:556,ay:594});PBAY.push({x:PBX0+i*26,y:632,ay:594})}
 const ASLOT=[-48,-72,-96,-120,-144];
@@ -68,7 +68,7 @@ function trafficTick(dt){if(!S.fore)return;spawnVeh();rightTick(dt);
     else if(v.k==='bus'){v.t=4;const n=3+Math.floor(Math.random()*4);for(let k=0;k<n;k++)setTimeout(()=>walkTo(v.x+20-k*8,v.y-14,true),k*250)}
     else{v.t=20+Math.random()*60;walkTo(v.x+10,v.y,true)}}}
   else if(v.st==='wait'){v.t-=dt;if(v.t<=0){
-    if(v.k==='van'){v.st='out';v.rev=0;v.path=[[RX2+6,v.y],[RX2+6,EB],[FXR+150,EB]]}
+    if(v.k==='van'){v.st='out';v.rev=0;v.path=[[RX2+6,v.y],[RX2+6,EB],[1610,EB]]}
     else if(v.k==='auto'){v.st='out';v.slot=null;v.path=[[-24,272],[-24,322]].concat(outPath(322))}
     else if(v.k==='bus'){v.st='out';v.path=[[-28,430],[-28,470]].concat(outPath(470))}
     else{v.st='back';v.t=1e9;walkTo(v.x+10,v.y,false,null,()=>{v.st='out';v.rev=1;v.path=[[v.bay.x,594]];v.bay=null;v.unrev=1})}}}
@@ -95,6 +95,6 @@ function rightTick(dt){const now=simT;for(let i=SIT.length-1;i>=0;i--){const z=S
   if(fr.length){const p=pick(fr),c=pick(CC),key=p[0]+','+p[1];walkR(p[0],p[1],false,c,()=>SIT.push({x:p[0],y:p[1],c,t:4+Math.random()*8}));WALK[WALK.length-1].seat=key}}
  const cl=FL('cloak');if(cl&&now>rT.cloak){rT.cloak=now+Math.max(1.5,6-cl*.2)*(.5+Math.random());const o=FO('cloak'),c=pick(CC),x=o.x+o.w/2-20+Math.random()*16,y=o.y+o.h-8;walkR(x,y,false,c,()=>walkR(x,y,true,c,null,Math.random()<.3),true)}
  if((fl||FL('ads'))&&now>rT.van&&!VEH.some(v=>v.k==='van')){rT.van=now+Math.max(10,25-(fl+FL('ads'))*.4);const job=FL('ads')&&(!fl||Math.random()<.35)?'ads':'food',o=FO(job),y=job==='food'?o.y+64:o.y+o.h/2;
-  VEH.push({k:'van',job,x:FXR+150,y:WB,a:Math.PI,sp:60,path:[[RX2-6,WB],[RX2-6,y],[o.x+o.w-16,y]],st:'in'})}}
+  VEH.push({k:'van',job,x:1610,y:WB,a:Math.PI,sp:60,path:[[RX2-6,WB],[RX2-6,y],[o.x+o.w-16,y]],st:'in'})}}
 function vanArrive(v){const o=FO(v.job);if(v.job==='food'){FST.forEach((x,i)=>{const sx=o.x+28+i*45;WALK.push({x:v.x,y:v.y,path:[[sx,o.y+58],[v.x-4,v.y]],c:'#8a6a4a',bag:true,sp:22})});v.t=4}
  else{const w={x:v.x,y:v.y,path:[[o.x+40,o.y+78],[v.x-4,v.y]],c:'#f39c12',sp:22};WALK.push(w);setTimeout(()=>{adShift++},1600);v.t=4}}
