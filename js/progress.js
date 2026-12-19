@@ -1,8 +1,8 @@
 // ---------- progression: station level, on-time combo, daily streak, reward crates ----------
 // Station level (S.slv) and XP stay when you relocate; each level adds +3% to all income.
 const xpNeed=l=>Math.round(40*1.32**(l-1)+20*l);
-const lvM=()=>1+.03*((S.slv||1)-1);
-const comboM=()=>1+.02*Math.min(25,S.combo||0);
+const lvM=()=>1+Math.min(.4,.015*((S.slv||1)-1));
+const comboM=()=>1+.01*Math.min(15,S.combo||0);
 const LVGIFT=l=>l%10===0?{g:25,t:'Milestone crate'}:l%5===0?{g:10,t:'Big crate'}:{g:2+Math.floor(l/4)};
 let xpFlash=0;
 function gainXP(n){if(!booted||!(n>0))return;S.xp=(S.xp||0)+n;S.slv=S.slv||1;xpFlash=.6;

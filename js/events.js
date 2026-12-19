@@ -19,7 +19,7 @@ function evQuiet(){if(CEV&&CEV.k==='fest')S.fests=(S.fests||0)+1;if(CEV&&CEV.k==
 const tLv=ty=>(S.tl||{})[ty.k]||0;
 const tierFare=ty=>1+.12*tLv(ty);
 const tierSeat=ty=>1+.1*Math.floor(tLv(ty)/5);
-const tUpCost=(tr,l)=>Math.max(300,(tr.cost||800)*.4)*1.32**l;
+const tUpCost=(tr,l)=>Math.max(300,(tr.cost||800)*.4)*1.36**l;
 // ---------- achievements ----------
 const ACH=[
  ['first','First ticket','Sell your first ticket',1,()=>[S.served,1]],
@@ -101,8 +101,8 @@ const demandM=()=>(SEA?SEA.riders:1)*(typeof SM==='function'?SM().demandMult:1)*
 // money out
 const costLog=[];const tb=()=>F.fare(S.lv.fare)*cityM();
 function spend(a,label){a=Math.min(a,S.coins);if(!(a>0))return;S.coins-=a;costLog.push([simT,a,label])}
-const depCost=T=>ncars(T.ty)*.7*tb();
-const wageD=()=>6*tb(),wageC=()=>3*tb();
+const depCost=T=>ncars(T.ty)*2*tb()*locoCostM(T.ty);
+const wageD=()=>12*tb(),wageC=()=>6*tb();
 // drivers, cleaners, depot, wear
 const inService=()=>TR.filter(T=>opened(T)&&T.st!=='away').length;
 const nPlat=()=>1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0);

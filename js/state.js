@@ -18,7 +18,7 @@ const tempM=()=>(rushOn()?2:1)*(boostOn()?2:1);
 const spawnI=l=>F.flow(l)/stf('greet',.1);
 const ticket=()=>F.fare(S.lv.fare)*cityM()*stf('cond',.25)*tempM()*(ev('fare')?2:1)*evm('fare')*(S.warrant?1.25:1)*priceM()*RTM()*lvM()*comboM();
 const roomV=(r,l)=>r.base*1.15**(l-1)*ms(l)*cityM()*stf('shop',.25)*lvM();
-const roomCost=(r,l)=>r.unlock*.35*1.19**(l-1);
+const roomCost=(r,l)=>r.unlock*.35*1.22**(l-1);
 const windows=()=>1+(S.lv.desk>=10)+(S.lv.desk>=25);
 const gates=()=>Math.min(5,2+Math.floor(S.lv.gate/12));
 const winX=i=>{const n=windows();return LAY.d.x+(i-(n-1)/2)*24};

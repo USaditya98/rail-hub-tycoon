@@ -1,7 +1,7 @@
 // ---------- Module 3: parking & drop-off capacity ----------
 // S.parking = {twoWheelers|autos|cars: {slots, occupied, fee, upgradeCost, upgradeStep}}. Fees and costs are base values × cityM().
 const PK_DEF={twoWheelers:{slots:20,occupied:0,fee:10,upgradeCost:250,upgradeStep:10},autos:{slots:6,occupied:0,fee:20,upgradeCost:400,upgradeStep:4},cars:{slots:4,occupied:0,fee:40,upgradeCost:600,upgradeStep:4}};
-const PK_INFO={twoWheelers:{n:'Two-Wheelers',s:'2W',arr:.03,stay:480},autos:{n:'Autos / Taxis',s:'Auto',arr:.04,stay:12},cars:{n:'Cars',s:'Car',arr:.006,stay:480}};
+const PK_INFO={twoWheelers:{n:'Two-Wheelers',s:'2W',arr:.015,stay:480},autos:{n:'Autos / Taxis',s:'Auto',arr:.02,stay:12},cars:{n:'Cars',s:'Car',arr:.003,stay:480}};
 function PK(){const p=S.parking&&typeof S.parking==='object'?S.parking:(S.parking={});for(const k in PK_DEF){const d=PK_DEF[k];p[k]={...d,...(p[k]||{})};for(const f in d)if(typeof p[k][f]!=='number'||!isFinite(p[k][f]))p[k][f]=d[f];p[k].occupied=Math.min(p[k].occupied,p[k].slots)}return p}
 const pkOcc=()=>{const p=PK();let o=0,s=0;for(const k in PK_DEF){o+=p[k].occupied;s+=p[k].slots}return s?o/s:0};
 const pkFull=()=>pkOcc()>=.9;

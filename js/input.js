@@ -18,7 +18,7 @@ function tap(e){const rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left-view.ox
  if(best){best.vip=false;best.c=pick(SHIRTS);S.vips++;S.gems++;const c=Math.max(50,incMin()*.5);bonus(c,best.x,best.y-14,'#ffe27a');burst(best.x,best.y);sfx('vip');toast('VIP tip · +'+fmt(c)+' coins, +1 gem');return}
  {const n=litterN();for(let i=0;i<n;i++){const [lx,ly]=LITTER[i];if(Math.hypot(lx-x,ly-y)<10){S.clean=Math.min(100,(S.clean??100)+3);burst(lx,ly);sfx('click');return}}}
  if(bag&&Math.hypot(bag.x-x,bag.y-y)<18){const c=Math.max(30,incMin()/3);S.bags=(S.bags||0)+1;bonus(c,bag.x,bag.y-14);burst(bag.x,bag.y);flyCoins(bag.x,bag.y,5);sfx('bag');toast('Lost bag returned · +'+fmt(c)+' coins');bag=null;return}
- if(foreTap(x,y))return;for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){if(!S.rooms[o.k]&&S.coins>=o.unlock)unlockRoom(o);else openTab('rooms',o.k);renderPanel();return}
+ if(routeTap(x,y))return;if(foreTap(x,y))return;for(const o of ROOMS.concat(KIOSKS))if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h+14){if(!S.rooms[o.k]&&S.coins>=o.unlock)unlockRoom(o);else openTab('rooms',o.k);renderPanel();return}
  if(Math.abs(x-LAY.d.x)<46&&y>=LAY.d.y-34&&y<=LAY.d.y+50)return openTab('station','desk');
  if(y>=212&&y<=262&&Math.abs(x-LAY.g)<75)return openTab('station','gate');
  if(y>=10&&y<70&&!S.plat2)return openTab('train','plat2');if(y>=-50&&y<10&&!S.plat3)return openTab('train','plat3');if(y>=-180&&y<-120&&!S.plat4)return openTab('train',S.plat3?'plat4':'plat3');if(y>=-120&&y<-50&&!S.plat3)return openTab('train','plat3');

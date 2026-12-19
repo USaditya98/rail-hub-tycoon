@@ -9,8 +9,8 @@ const FORE=[
  {k:'cloak',name:'Cloak room',x:414,y:400,w:144,h:110,unlock:15000,inc:45,d:'Left-luggage counter: travellers pay to store bags.'},
  {k:'ads',name:'Ad hoardings',x:414,y:528,w:144,h:152,unlock:80000,inc:260,d:'Advertisers pay to put up hoardings.'}];
 const FL=k=>(S.fore||{})[k]||0;
-const foreV=(o,l)=>o.inc*1.15**(l-1)*ms(l)*cityM()*lvM();
-const foreCost=(o,l)=>Math.round(o.unlock*.4*1.19**(l-1));
+const foreV=(o,l)=>o.inc*.6*1.15**(l-1)*ms(l)*cityM()*lvM();
+const foreCost=(o,l)=>Math.round(o.unlock*.4*1.22**(l-1));
 const foreRid=()=>1+Math.min(.6,FORE.reduce((a,o)=>a+(o.rid&&FL(o.k)?o.rid+.01*(FL(o.k)-1):0),0));
 let foreAcc=0;
 function foreTick(dt){foreAcc+=dt;if(foreAcc<1)return;foreAcc-=1;for(const o of FORE){const l=FL(o.k);if(l)earn(foreV(o,l)*shopSeaM(o.k),o.x+o.w/2,o.y+40,'#8ff0c8')}}

@@ -36,9 +36,9 @@ function svcNext(m,k){const o=OPS();let t=m;if(o.a!==o.b){const h=((t%1440)+1440
 const revBy=k=>{let s=0;for(const l of log)if((l[2]||0)===k)s+=l[1];return s*winS()};
 const finPop=document.createElement('div');finPop.id='finPop';finPop.hidden=true;finPop.setAttribute('role','tooltip');document.body.appendChild(finPop);
 let finPin=false;
-function finRender(){if(finPop.hidden)return;const t=revBy(0),sh=revBy(1),pk=revBy(2),co=costMin('Trains'),st=costMin('Wages'),p=t+sh+pk-co-st,row=(l,v,c)=>'<div class="fr"><span>'+l+'</span><b class="'+c+'">'+(c==='neg'?'−':'+')+fmt(Math.abs(v))+'</b></div>';
+function finRender(){if(finPop.hidden)return;const t=revBy(0),sh=revBy(1),pk=revBy(2),co=costMin('Trains'),st=costMin('Wages'),uk=costMin('Upkeep'),p=t+sh+pk-co-st-uk,row=(l,v,c)=>'<div class="fr"><span>'+l+'</span><b class="'+c+'">'+(c==='neg'?'−':'+')+fmt(Math.abs(v))+'</b></div>';
  let tip='';if(p<0)tip=co>t+sh+pk?'Coaches cost more than you earn. Run fewer or shorter trains, or raise ticket prices.':st>t*.5?'Staff wages are high for your income. Cut drivers or cleaners you don\'t need.':'Grow ticket sales and open more shops.';else if(co>t*.6)tip='Coaches eat most of your ticket money. Fuller trains pay better.';
- finPop.innerHTML='<div class="fh">Per minute</div>'+row('Tickets',t,'pos')+row('Shops',sh,'pos')+row('Parking',pk,'pos')+row('Coaches',-co,'neg')+row('Staff',-st,'neg')+'<div class="fr tot"><span>Profit</span><b class="'+(p<0?'neg':'pos')+'">'+(p<0?'−':'+')+fmt(Math.abs(p))+'</b></div>'+(tip?'<p>'+tip+'</p>':'');
+ finPop.innerHTML='<div class="fh">Per minute</div>'+row('Tickets',t,'pos')+row('Shops',sh,'pos')+row('Parking',pk,'pos')+row('Coaches',-co,'neg')+row('Staff',-st,'neg')+row('Upkeep',-uk,'neg')+'<div class="fr tot"><span>Profit</span><b class="'+(p<0?'neg':'pos')+'">'+(p<0?'−':'+')+fmt(Math.abs(p))+'</b></div>'+(tip?'<p>'+tip+'</p>':'');
  const pill=document.querySelector('.pill.inc'),r=pill.getBoundingClientRect(),w=finPop.offsetWidth;finPop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';finPop.style.top=(r.bottom+6)+'px'}
 function finShow(on){finPop.hidden=!on;finRender()}
 {const pill=document.querySelector('.pill.inc');pill.style.cursor='pointer';pill.setAttribute('tabindex','0');pill.setAttribute('aria-label','Profit per minute. Show breakdown');

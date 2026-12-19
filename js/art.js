@@ -85,3 +85,4 @@ ART.ttcard=BG('#fff8e1')+`<rect x="9" y="8" width="30" height="32" rx="3" fill="
 ART.netcard=BG('#e8f5e9')+`<path d="M10 36L22 12l8 14 8-10" stroke="#8d6e63" stroke-width="2.4" fill="none"/><circle cx="10" cy="36" r="3.5" fill="#ff5a3c"/><circle cx="22" cy="12" r="3" fill="#13232b"/><circle cx="30" cy="26" r="3" fill="#13232b"/><circle cx="38" cy="16" r="3" fill="#13232b"/><circle cx="16" cy="24" r="3.4" fill="#1e88e5" stroke="#fff"/>`;
 ART.sigcard=BG('#eceff1')+`<rect x="18" y="6" width="12" height="28" rx="5" fill="#263238"/><circle cx="24" cy="12" r="3.4" fill="#ef5350"/><circle cx="24" cy="20" r="3.4" fill="#ffca28"/><circle cx="24" cy="28" r="3.4" fill="#66bb6a"/><rect x="22.5" y="34" width="3" height="8" fill="#546e7a"/>`;
 ART.parking=ART.f_park;
+ART.au_interlock=ART.sigcard;ART.au_autoPlat=ART.ttcard;
