@@ -479,3 +479,26 @@ Open with the gear button or **O**.
 | 2 | B (westbound main) | right | 1 |
 | 3 | C (eastbound main) | left | 4 |
 | 4 | D (curves onto the eastbound main) | left | 3 |
+
+
+## Tutorial
+
+A new station starts a guided tutorial: a dark card at the bottom of the screen walks you through your first train. It covers reading the timetable, setting the route for a train waiting at the red signal, boarding, delay refunds and opening a shop. Steps move on by themselves when you do the action. **Show me** moves the camera to the train, and **Fast forward** skips the waiting. Finishing pays 30× the ticket price. You can skip it at any time.
+
+## Incidents
+
+Every hour or two of game time (during service hours) something happens and a card pops up on the right. You choose what to do before the red timer runs out. If you don't choose in time, the last (default) option happens.
+
+| Incident | Choices |
+|---|---|
+| Loco failure | Relief loco (costs coins, +8 min) or repair on the spot (free, +25 min) |
+| Chain pulled | RPF reset (+2 min, fine earned) or guard resets it (+7 min) |
+| Passenger unwell | Ambulance (coins, mood up), first aid (small mood drop) or nothing (mood drops) |
+| Ticketless travellers | TTE check drive (fines earned, small mood drop) or let it go |
+| Cattle on the line | Send staff (small cost) or horn and wait (+6 min) |
+| VIP special | Clear P1 (big reward, P1 train +12 min) or decline (mood drops) |
+| Cracked rail | Emergency repair (coins, next trains +5 min) or speed restriction (+3 min, 20% risk of a big repair bill) |
+| Lost child | Announce and help (mood up) or ignore (mood drops) |
+| Water-logging (monsoon) | Run pumps (coins) or wait (mood drops, trains +2 min) |
+
+You can turn incidents off under Settings → Incidents.

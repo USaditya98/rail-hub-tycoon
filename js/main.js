@@ -58,14 +58,14 @@ function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[[
  const g=$('glance');g.replaceChildren();const h=document.createElement('h3');h.textContent='Station at a glance';g.appendChild(h);for(const [a,b] of rows){const s1=document.createElement('span');s1.textContent=a;const b1=document.createElement('b');b1.textContent=b;if(a==='Profit'&&v<0)b1.style.color='#ff8a65';g.append(s1,b1)}}
 // ---------- settings ----------
 function applyScale(){const v=SET().scale||1;for(const id of ['panel','side'])$(id).style.zoom=v===1?'':v;document.querySelector('.hud').style.zoom=v===1?'':v;for(const b of document.querySelectorAll('#sScale button'))b.setAttribute('aria-pressed',+b.dataset.v===v)}
-function openSettings(){const t=SET();$('sMus').checked=S.mus!==0;$('sSfx').checked=S.sfx!==0;$('sMusV').value=t.musV??80;$('sSfxV').value=t.sfxV??80;$('sVoice').checked=S.voice!==0;$('sWx').checked=t.wx!==0;$('sNight').checked=t.night!==0;$('sTips').checked=t.tips!==0;$('sCode').value='';$('sSeason').value=S.seaMode||'auto';opsFill();$('sMsg').textContent='';applyScale();$('settings').hidden=false;$('setX').focus()}
+function openSettings(){const t=SET();$('sMus').checked=S.mus!==0;$('sSfx').checked=S.sfx!==0;$('sMusV').value=t.musV??80;$('sSfxV').value=t.sfxV??80;$('sVoice').checked=S.voice!==0;$('sWx').checked=t.wx!==0;$('sInc').checked=t.inc!==0;$('sNight').checked=t.night!==0;$('sTips').checked=t.tips!==0;$('sCode').value='';$('sSeason').value=S.seaMode||'auto';opsFill();$('sMsg').textContent='';applyScale();$('settings').hidden=false;$('setX').focus()}
 const closeSettings=()=>{$('settings').hidden=true;save()};
 $('bSet').addEventListener('click',()=>{audioInit();sfx('click');openSettings()});$('setX').addEventListener('click',closeSettings);
 $('settings').addEventListener('click',e=>{if(e.target.id==='settings')closeSettings()});
 $('sMus').addEventListener('change',e=>setSnd('mus',e.target.checked));$('sSfx').addEventListener('change',e=>setSnd('sfx',e.target.checked));
 for(const k of ['mus','sfx'])$('s'+k[0].toUpperCase()+k.slice(1)+'V').addEventListener('input',e=>{SET()[k+'V']=+e.target.value;setSnd(k,S[k]!==0)});
 $('sVoice').addEventListener('change',e=>setVoice(e.target.checked));
-for(const [id,key] of [['sWx','wx'],['sNight','night'],['sTips','tips']])$(id).addEventListener('change',e=>{SET()[key]=e.target.checked?1:0});
+for(const [id,key] of [['sWx','wx'],['sInc','inc'],['sNight','night'],['sTips','tips']])$(id).addEventListener('change',e=>{SET()[key]=e.target.checked?1:0});
 for(const b of document.querySelectorAll('#sTheme button'))b.addEventListener('click',()=>{SET().min=b.dataset.v==='min'?1:0;setMinimal(SET().min===1);save()});
 for(const b of document.querySelectorAll('#sScale button'))b.addEventListener('click',()=>{SET().scale=+b.dataset.v;applyScale()});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));

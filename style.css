@@ -562,3 +562,21 @@ body.minimal #sigRows button.clr,body.minimal .card #opsDash .odc.clr{background
 body.minimal .stcard{border-radius:10px;border:1.5px solid #d5dbd9;color:#2f3a40}body.minimal .stbtns .stgo{background:#12808f;box-shadow:none;border-radius:8px}body.minimal .stbtns button{border-radius:8px}body.minimal .start-art{filter:grayscale(.85)}
 @media(max-width:380px){.stbtns{grid-template-columns:1fr}}
 #settings{z-index:40}
+
+#tutCard{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;width:min(420px,calc(100% - 24px));background:#13232b;color:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:12px 14px;font-size:13.5px;line-height:1.4}
+#tutCard[hidden],#incCard[hidden]{display:none}
+#tutCard .th{display:flex;align-items:center;gap:8px}#tutCard .th b{font-size:15px;color:#ffd23f}#tutCard .th span{margin-left:auto;font-size:11px;opacity:.6}
+#tutCard p{margin:6px 0 10px}#tutCard .tb{display:flex;flex-wrap:wrap;gap:6px}
+#tutCard button{border:0;border-radius:8px;background:#2a3f49;color:#fff;font:inherit;font-size:12.5px;padding:6px 12px;cursor:pointer}
+#tutCard button.tp{background:#ffd23f;color:#13232b;font-weight:700}#tutCard button.tx{margin-left:auto;background:none;color:#9fb0b7}
+#incCard{position:absolute;right:12px;top:110px;z-index:6;width:min(300px,calc(100% - 24px));background:#fff;color:#163a44;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px;font-size:13px;border-top:5px solid #e8553d;animation:incIn .3s ease}
+body.desk #incCard{top:64px}
+@keyframes incIn{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+#incCard .ih{display:flex;align-items:center;gap:8px;font-size:15px}#incCard .ih span{font-size:22px}
+#incCard p{margin:6px 0 8px;line-height:1.4}
+#incCard button{display:block;width:100%;text-align:left;border:1.5px solid #d9e2e5;border-radius:9px;background:#f7fafb;color:inherit;font:inherit;padding:7px 10px;margin:5px 0;cursor:pointer}
+#incCard button:hover{border-color:#2f80ed;background:#eef5ff}#incCard button small{display:block;color:#5d7178;font-size:11.5px;margin-top:1px}
+#incCard .ib{height:4px;background:#eef1f2;border-radius:3px;overflow:hidden;margin-top:8px}#incCard .ib i{display:block;height:100%;width:100%;background:#e8553d;transition:width .5s linear}
+#incCard .id{font-size:11px;color:#7b8a91;margin-top:4px}
+body.minimal #tutCard{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9}body.minimal #tutCard .th b{color:#12808f}body.minimal #tutCard button{background:#eef1f0;color:#2f3a40}body.minimal #tutCard button.tp{background:#12808f;color:#fff}
+body.minimal #incCard{border:1.5px solid #d5dbd9;border-top:4px solid #c0392b;border-radius:8px}
