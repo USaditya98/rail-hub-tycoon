@@ -543,3 +543,22 @@ body.minimal #sigRows button.clr,body.minimal .card #opsDash .odc.clr{background
 /* small screens: let dialog rows wrap */
 @media(max-width:480px){#tedit .srow,#settings .srow,.dlg .srow{flex-wrap:wrap;gap:6px}#tedit input[type=text]{width:100%}#tedit .srow .sbtns{flex-wrap:wrap}.sbox{padding:14px}.tadd select,.tadd input{max-width:46%}}
 @media(max-width:480px){#obCard{width:196px;font-size:12px}}
+/* start screen */
+#start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 30%,rgba(19,35,43,.55),rgba(10,20,26,.88));backdrop-filter:blur(3px);transition:opacity .25s}
+#start.out{opacity:0}
+.stcard{width:min(520px,100%);max-height:100%;overflow:auto;background:#fff;color:#163a44;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.start-art{height:clamp(120px,26vh,190px);overflow:hidden}.start-art svg{width:100%;height:100%;display:block}
+.stbody{padding:16px 20px 20px}
+.stlogo{display:flex;align-items:center;gap:10px}.stlogo img{width:36px;height:36px;border-radius:9px}.stlogo h1{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.1}
+.sttag{margin:6px 0 12px;color:#56707a;font-size:14px}
+.stsave{display:grid;gap:2px;background:#f1f6f8;border-radius:12px;padding:10px 12px;margin-bottom:12px}.stsave b{font-size:16px}.stsave span{font-size:13px;color:#56707a}
+.stbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stbtns button{border:0;border-radius:12px;padding:11px 10px;font:inherit;font-weight:700;font-size:14px;background:#eef3f5;color:#163a44;cursor:pointer}
+.stbtns .stgo{grid-column:1/-1;background:#ff5a3c;color:#fff;font-size:18px;padding:14px;box-shadow:0 3px 0 #c43a20}
+.stbtns button:hover{filter:brightness(1.05)}
+.sthelp{margin-top:12px;font-size:13px;color:#2f4a52}.sthelp ul{margin:0 0 8px;padding-left:18px;display:grid;gap:5px}.sthelp a{color:#2f80ed;font-weight:700}
+.stconfirm{margin:12px 0 0;font-size:13px;color:#c62828}.stconfirm button{border:0;border-radius:8px;background:#e53935;color:#fff;font:inherit;font-weight:700;padding:5px 10px;margin-left:6px;cursor:pointer}
+.sthelp[hidden],.stconfirm[hidden]{display:none}
+body.minimal .stcard{border-radius:10px;border:1.5px solid #d5dbd9;color:#2f3a40}body.minimal .stbtns .stgo{background:#12808f;box-shadow:none;border-radius:8px}body.minimal .stbtns button{border-radius:8px}body.minimal .start-art{filter:grayscale(.85)}
+@media(max-width:380px){.stbtns{grid-template-columns:1fr}}
+#settings{z-index:40}

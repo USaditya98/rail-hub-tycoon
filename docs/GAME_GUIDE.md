@@ -37,6 +37,8 @@ Rail Hub Tycoon is a railway station tycoon set on Indian Railways. You run a st
 
 ## 1. Getting started
 
+The game opens on a **start screen**: **Continue** (with your city, station level and coins), **New station**, **How to play** and **Settings**. The game stays paused until you press Continue or Start game (or Enter).
+
 A new game starts in **Mysuru** with one platform, a ticket desk, gates and one train type (the Suburban Local).
 
 The **Getting started** card walks you through three first steps, and gives a small coin and XP bonus when they're done:

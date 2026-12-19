@@ -28,7 +28,7 @@ function openCrate(){if(!crateReady())return;S.crateAt=Date.now()+CRATE;S.crates
  sfx('claim');flyCoins(200,400,8);gainXP(15);rewardQ.push(r);showReward()}
 // reward popup queue (waits for the welcome-back box)
 const rewardQ=[];
-function showReward(){if(!rewardQ.length||!$('modal').hidden||!$('reward').hidden||!$('settings').hidden)return;const r=rewardQ.shift();setPopArt($('rwArt'),r.art);$('rwH').textContent=r.h;$('rwP').textContent=r.p;
+function showReward(){if(!rewardQ.length||(typeof startOn!=='undefined'&&startOn)||!$('modal').hidden||!$('reward').hidden||!$('settings').hidden)return;const r=rewardQ.shift();setPopArt($('rwArt'),r.art);$('rwH').textContent=r.h;$('rwP').textContent=r.p;
  $('rwC').hidden=!r.c;$('rwCn').textContent=fmt(r.c||0);$('rwG').hidden=!r.g;$('rwGn').textContent='+'+(r.g||0);
  const d=$('rwDays');d.hidden=!r.days;if(r.days){const k=(S.streak-1)%7;d.innerHTML=DAILY.map((x,i)=>'<span class="'+(i<k?'got':i===k?'now':'')+'"><small>Day '+(i+1)+'</small>'+x[0]+'<i class="gem"></i></span>').join('')}
  $('reward').hidden=false;$('rwBtn').focus()}
