@@ -42,3 +42,21 @@ function drawRoof(){if(MIN||!spOk('st_roof'))return;const z=cam.z==null?1:cam.z,
  if(spOk('st_porch')){const p=SP.st_porch,ph=400*p.naturalHeight/p.naturalWidth;ctx.drawImage(p,0,204+rh-6,400,ph);const rest=692-(204+rh-6+ph);if(rest>0){ctx.fillStyle='#a45a3c';ctx.fillRect(4,204+rh-6+ph,392,rest)}}
  box(W0/2-80,214,160,18,3,'rgba(17,22,26,.85)');txt(cityName(S.city).toUpperCase()+' JUNCTION',W0/2,226.5,10,'#ffd23f','center',700);ctx.globalAlpha=1}
 {const _dw=drawWeather;drawWeather=function(){try{drawStaff();drawRoof()}catch(e){}return _dw()}}
+
+// tiles: platform concrete (tile_plat below its tactile strip) and asphalt (tile_road) as world-anchored patterns
+const TPAT={};
+function tilePat(n,sx,sy,sw,sh,ww){if(TPAT[n])return TPAT[n];if(!spOk(n))return null;const k=4,wh=ww*sh/sw,c=document.createElement('canvas');c.width=Math.round(ww*k);c.height=Math.round(wh*k);
+ c.getContext('2d').drawImage(SP[n],sx,sy,sw,sh,0,0,c.width,c.height);const p=ctx.createPattern(c,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scale(1/k));return TPAT[n]=p}
+{const _pf=platFill;platFill=function(){return (!MIN&&tilePat('tile_plat',0,82,250,167,46))||_pf()}}
+{const _rf=roadFill;roadFill=function(c){return (!MIN&&tilePat('tile_road',22,0,204,249,44))||_rf(c)}}
+
+// overhead line: portal gantries (gantry2) across both mains and cantilever masts (ohe2) outside the station, drawn above trains
+{const _wf=wireFor;wireFor=function(y){if(!((y===10||y===-50)&&spOk('ohe2')))return _wf(y);
+ ctx.strokeStyle='rgba(40,50,58,.3)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(view.L,y+30);ctx.lineTo(view.R,y+30);ctx.stroke();
+ const L=Math.max(view.L,IL),R=Math.min(view.R,IR);for(let x=Math.floor(L/120)*120+60;x<R;x+=120){box(x-2,y+1,4,4,1,'#546e7a');ctx.beginPath();ctx.moveTo(x,y+3);ctx.lineTo(x,y+30);ctx.stroke()}}}
+function rotImg(n,cx,cy,len,th,ang,flip){const i=SP[n];ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);if(flip)ctx.scale(1,-1);ctx.drawImage(i,-len/2,-th/2,len,th);ctx.restore()}
+function oheMasts(){if(!spOk('ohe2')||!spOk('gantry2'))return;const g=typeof THR==='number'?THR:560,aL=IL-g-60,aR=IR+g+60;
+ for(let x=Math.floor(view.L/120)*120;x<view.R+120;x+=120){if(x>aL&&x<aR)continue;
+  if(((x/120)%4+4)%4===0){rotImg('gantry2',x,10,150,20,Math.PI/2);continue}
+  rotImg('ohe2',x,-34,54,22,Math.PI/2);rotImg('ohe2',x,54,54,22,-Math.PI/2,true)}}
+{const _fb2=footbridges;footbridges=function(){const r=_fb2.apply(this,arguments);try{if(!MIN)oheMasts()}catch(e){}return r}}

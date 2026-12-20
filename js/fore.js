@@ -83,7 +83,7 @@ function drawVeh(v){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.a);if(typeof 
  ctx.restore()}
 function drawTraffic(){if(!S.fore)return;const lt=FL('auto')||FL('bus')||FL('park'),rt=FL('food')||FL('cloak')||FL('ads');if(rt){box(RX2-13,226,26,604,0,'#4b555e');ctx.fillStyle='#f5f6fa';for(let y=232;y<826;y+=18)ctx.fillRect(RX2-.75,y,1.5,9);box(400,226,14,470,0,'#d8cfc0');ctx.fillStyle='rgba(0,0,0,.08)';for(let y=232;y<696;y+=12)ctx.fillRect(400,y,14,1);box(LAY.ent,706,414-LAY.ent,16,0,'#d8cfc0')}
  for(const z of SIT)fp(z.x,z.y,z.c);if(!lt){for(const v of VEH)drawVeh(v);{PMV=true;for(const w of WALK)person(w.x,w.y,w.c,'#f1c27d',w.bag);PMV=false};return}
- box(RX-13,226,26,604,0,'#4b555e');ctx.fillStyle='#f5f6fa';for(let y=232;y<826;y+=18)ctx.fillRect(RX-.75,y,1.5,9);box(-14,226,14,470,0,'#d8cfc0');ctx.fillStyle='rgba(0,0,0,.08)';for(let y=232;y<696;y+=12)ctx.fillRect(-14,y,14,1);box(-14,706,LAY.ent+24,16,0,'#d8cfc0');
+ box(RX-13,226,26,604,0,roadFill('#4b555e'));ctx.fillStyle='#f5f6fa';for(let y=232;y<826;y+=18)ctx.fillRect(RX-.75,y,1.5,9);box(-14,226,14,470,0,'#d8cfc0');ctx.fillStyle='rgba(0,0,0,.08)';for(let y=232;y<696;y+=12)ctx.fillRect(-14,y,14,1);box(-14,706,LAY.ent+24,16,0,'#d8cfc0');
  for(const v of VEH)drawVeh(v);{PMV=true;for(const w of WALK)person(w.x,w.y,w.c,'#f1c27d',w.bag);PMV=false}}
 // right side: food plaza customers, cloak room travellers, delivery and poster vans
 const RX2=573,FST=[['Dosa','#e17055'],['Chaat','#00b894'],['Chai','#fdcb6e']],SIT=[];let adShift=0,rT={food:1,cloak:2,van:6};

@@ -7,6 +7,8 @@ function circ(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=f;ctx.fi
 function txt(s,x,y,sz,c,al,wt){ctx.font=(wt||600)+' '+sz+'px Inter,"Segoe UI",Roboto,system-ui,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=c;ctx.fillText(s,x,y)}
 function coin(x,y,r){circ(x,y,r,'#e9a300');circ(x,y,r*.72,'#ffc531')}
 let PMV=false;
+function platFill(){return TH.plat}
+function roadFill(c){return c}
 function person(x,y,c,s,bag,a,vip){ctx.globalAlpha=a==null?1:a;ctx.beginPath();ctx.ellipse(x,y+3.6,4.2,2,0,0,7);ctx.fillStyle='rgba(0,0,0,.16)';ctx.fill();
  if(vip){const g=.5+.5*Math.sin(simT*5);ctx.globalAlpha*=.35+.3*g;circ(x,y-1,9,'#ffe27a');ctx.globalAlpha=a==null?1:a}
  if(bag==='p')box(x-4,y-3,8,5,2,'#e17055');else if(bag==='b')box(x+3,y,5,4,1,'#1d1d1d');else if(bag)box(x+3,y-1,4,5,1,'#6d4c41');circ(x,y,4.2,c);attire(x,y,c,s);
@@ -139,7 +141,7 @@ function draw(){if(typeof camStep==='function')camStep();
  for(let x=Math.floor(L/22)*22;x<R;x+=22){const h=12+Math.abs(Math.sin(x*.37))*30;ctx.fillStyle=x%44?TH.b1:TH.b2;ctx.fillRect(x,-178-h,20,h);ctx.fillStyle='rgba(255,255,255,.35)';for(let wy=-178-h+4;wy<-182;wy+=6)ctx.fillRect(x+4,wy,3,2),ctx.fillRect(x+12,wy,3,2)}
  // upper island: track D, island 2, track C
  yardCurves();outerStraight(-180);track(-50);track(10);xover();
- ctx.fillStyle=TH.plat;ctx.fillRect(IL,-120,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,-118,IR-IL,3);ctx.fillRect(IL,-55,IR-IL,3);
+ ctx.fillStyle=platFill();ctx.fillRect(IL,-120,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,-118,IR-IL,3);ctx.fillRect(IL,-55,IR-IL,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=IL;x<IR;x+=40)ctx.fillRect(x,-115,1,60);
  if(S.plat3){canopy(-110,-60);for(const e of LAY.e){escal(e-14,-104,28,30,-1);box(e-28,-106,56,4,2,'#37474f')}bench(24,-90,30);bench(346,-90,30);pillars(-110,-62);platKit(2);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,-86)}
  for(const [k,y0,lab] of [['plat3',-50,'Platform 3'],['plat4',-180,'Platform 4']])if(!S[k]){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(IL,y0,IR-IL,60);box(150,y0+21,100,18,9,'rgba(19,35,43,.55)');txt(lab+' · locked',200,y0+33.5,7.5,'#fff','center')}
@@ -149,7 +151,7 @@ function draw(){if(typeof camStep==='function')camStep();
  if(!S.plat2){ctx.fillStyle='rgba(70,80,90,.35)';ctx.fillRect(IL,10,IR-IL,60);for(let x=Math.floor(IL/16)*16;x<IR;x+=16){ctx.fillStyle=(x/16)%2?'#ffd23f':'#2b2b2b';ctx.fillRect(x,64,16,4)}
   box(150,30,100,18,9,'rgba(19,35,43,.55)');txt('Platform 2 · locked',200,42.5,7.5,'#fff','center')}
  // island
- ctx.fillStyle=TH.plat;ctx.fillRect(IL,70,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,72,IR-IL,3);ctx.fillRect(IL,135,IR-IL,3);
+ ctx.fillStyle=platFill();ctx.fillRect(IL,70,IR-IL,70);ctx.fillStyle='#ffd23f';ctx.fillRect(IL,72,IR-IL,3);ctx.fillRect(IL,135,IR-IL,3);
  ctx.fillStyle='rgba(0,0,0,.06)';for(let x=IL;x<IR;x+=40)ctx.fillRect(x,75,1,60);canopy(80,130);
  for(const e of LAY.e){escal(e-14,86,28,30,-1);box(e-28,84,56,4,2,'#37474f')}
  bench(24,100,30);bench(346,100,30);pillars(80,128);nameBoard();platKit(1);for(const x of [100,300])if(LAY.e.every(e=>Math.abs(e-x)>36)&&FB().every(b=>Math.abs(b-x)>22))lamp(x,104);
@@ -187,7 +189,7 @@ function draw(){if(typeof camStep==='function')camStep();
  if(SEA&&SEA.xmas){for(let i=0,x=10;x<392;x+=13,i++){const on=(Math.floor(simT*2)+i)%3!==0;circ(x,214,1.8,on?MAG[i%6]:'#555')}}
  if(BUS){const bx=330;box(bx-44,838,88,22,5,'#fdcb6e','#c49a2c',1.5);for(let i=0;i<5;i++)box(bx-38+i*15,841,11,7,2,'#2d3436');txt('Rail replacement',bx,857,7,'#2d3436','center',700)}
  for(const [x,y,sc] of OUT)if(x>L-20&&x<R+20&&!(TH.water&&y<690))deco(TH.deco,x,y,sc);outsideDecor();rangoli();drawFore();
- ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle='#5f6873';ctx.fillRect(L,830,cw,Math.max(40,B-830));
+ ctx.fillStyle='#cfd4da';ctx.fillRect(L,826,cw,4);ctx.fillStyle=roadFill('#5f6873');ctx.fillRect(L,830,cw,Math.max(40,B-830));
  ctx.fillStyle='#e9edf1';for(let x=Math.floor(L/26)*26;x<R;x+=26)ctx.fillRect(x,853,13,2);streetDecor();drawTraffic();
  for(const c of cars){box(c.x-14,c.y-6,28,12,4,c.c);box(c.x+(c.d>0?-2:-10),c.y-4.5,12,9,2,'rgba(30,50,60,.55)')}
  // bag

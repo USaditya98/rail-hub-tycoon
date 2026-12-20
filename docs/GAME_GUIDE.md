@@ -626,4 +626,5 @@ Some older sections of this guide still mention those features; they are no long
 
 - Zoom out past about 60% and the station roof and entrance porch appear over the ticket hall, labelled with the junction name; zoom in again to see inside.
 - With the RPF Post built, two RPF officers patrol the concourse and Platform 1. Each cleaner you hire (up to 3 shown) sweeps the hall.
+- The main line outside the station carries overhead electrification: portal gantries across both tracks with cantilever masts in between. Platforms have concrete paving and the roads are asphalt.
 - Passengers play their walking animation only while they move; anyone queuing or waiting on a platform stands still.
