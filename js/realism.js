@@ -81,5 +81,18 @@ function ptkCard(){const P=PT(),o=PTK[P.p],nx=PTK[(P.p+1)%PTK.length];
 // 5) Platform 1 works both ways: about half its services arrive from the west on main C, cross to B over the left crossover and
 //    run into P1 eastbound, then leave east crossing back to C (T.p1e, T.dir=1; offset T.yo −60 = C relative to B).
 {const _res=reserve;reserve=function(T){const r=_res(T);if(T===TA&&T.nx&&!T.xov&&T.sched!=null){const east=((Math.floor(T.sched)*7919)>>>0)%10<5&&!(typeof FRW!=='undefined'&&FRW&&FRW.T===TA);T.p1e=east;T.dir=east?1:-1}return r}}
+// crossover interlocking for P1 eastbound moves: the crossing train and conflicting westbound trains never share a crossover.
+// Whoever reaches the crossover first goes; the other waits at its signal (position frozen, speed capped).
+const XL=()=>[-160-XOL,-160],XR=()=>[W0+160,W0+160+XOL];
+const occ=(x,L,a,b)=>x<b&&x+L>a;
+function xBlock(T){if(!T.ty||!opened(T))return false;const L=tlen(T.ty),[l0,l1]=XL(),[r0,r1]=XR(),west=U=>U!==T&&opened(U)&&U.ty&&U.dir<0&&!U.frt;
+ if(T.p1e&&T.dir>0){
+  if(T.st==='in'&&T.x+L<l0+30&&T.x+L>l0-30)return TR.some(U=>west(U)&&U.st==='out'&&occ(U.x,tlen(U.ty),l0-10,l1+40))||DEPG.some(g=>g.dir<0&&occ(g.x,tlen(g.ty),l0-10,l1+40));
+  if(T.st==='out'&&T.x+L<r0+30&&T.x+L>r0-30)return TR.some(U=>west(U)&&U.st==='in'&&occ(U.x,tlen(U.ty),r0-40,r1+10))}
+ if(T.dir<0&&TA.p1e&&T!==TA&&TA.ty){const LA=tlen(TA.ty);
+  if(T.st==='out'&&T.x<l1+40&&T.x>l1-10)return TA.st==='in'&&occ(TA.x,LA,l0,l1);
+  if(T.st==='in'&&T.x<r1+40&&T.x>r1-10)return TA.st==='out'&&occ(TA.x,LA,r0,r1)}
+ return false}
+{const _tx=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx(T,dt);if((T.st==='in'||T.st==='out')&&xBlock(T)){T.x=px;if(T.v)T.v=Math.min(T.v,10);T.xWait=(T.xWait||0)+dt;S.xConf=(S.xConf||0)+(T.xWait<dt*1.5?1:0)}else T.xWait=0}}
 {const _tt=tickTrain;tickTrain=function(T,dt){_tt(T,dt);if(!T.p1e||!T.ty)return;const L=tlen(T.ty);
  if(T.st==='in')T.yo=-60*(1-cl((T.x+L+160+XOL)/XOL,0,1));else if(T.st==='out')T.yo=-60*cl((T.x+L-(W0+160))/XOL,0,1);else if(T.st==='stop'||T.st==='closing')T.yo=0}}
