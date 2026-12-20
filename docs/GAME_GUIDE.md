@@ -563,6 +563,12 @@ Build the **Maintenance depot** in the Trains tab and a loco shed appears west o
 | Wash plant | clean trains lift station mood |
 | Auto-send at 70% wear | worn trains go to a free bay by themselves |
 
+**Real depot movements.** Trains drive to and from the depot as empty stock (ECS):
+- **Park or Repair:** the train finishes the trip it is on, then runs empty along the westbound main, takes the depot turnout, goes down the ladder and stops in its line or repair bay.
+- **To service or repair done:** it runs out of the depot back to the station.
+- **Night:** at the end of service hours, running trains stable in the depot one after another, and drive out when service opens.
+- **Signals:** only one depot move uses the main line at a time. It waits for departing westbound trains and the eastbound Platform 1 train, and they wait for it.
+
 Trains still wear half as fast once the depot is built.
 
 **Platform 1 both ways.** Platform 1 serves trains in both directions. About half its services arrive from the west on the eastbound main, cross over to Platform 1 and leave east. The rest come in from the east as before. Before Interlocking, eastbound P1 trains wait at the left home signal, so look on both sides for the "Tap to let in" bubble. Crossings are interlocked: an eastbound P1 train and a westbound train never use a crossover at the same time. Whichever reaches it first goes, and the other waits at its signal for a moment.

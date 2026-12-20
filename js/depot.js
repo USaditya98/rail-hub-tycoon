@@ -7,14 +7,17 @@ const DX0=-1470,DLX=-720,DREP=[1,1.6,2.4];
 const DEPR={x0:-1500,x1:-740,y0:100,y1:520};
 function DEP(){if(!S.dep)S.dep={lv:1,wash:0,auto:0};return S.dep}
 const owned=()=>allTrains().filter(t=>!t.cost||S.fleet[t.k]);
-function depPlan(){const d=DEP(),m=owned().filter(t=>tStat(t.k)==='maint'),pk=owned().filter(t=>tStat(t.k)==='depot');
- const night=!svcOpen()?owned().filter(t=>tStat(t.k)==='run'):[],rows=[];
+function depPlan(){const d=DEP(),mv=k=>ECS.some(e=>e.k===k)||ECSQ.some(q=>q.k===k&&q.kind==='in');
+ const m=owned().filter(t=>tStat(t.k)==='maint'&&!mv(t.k)),pk=owned().filter(t=>tStat(t.k)==='depot'&&!mv(t.k));
+ const night=owned().filter(t=>tStat(t.k)==='run'&&STAB()[t.k]&&!mv(t.k)),rows=[];
  m.forEach((t,i)=>rows.push({t,s:i<d.lv?'repair':'queued'}));pk.forEach(t=>rows.push({t,s:'parked'}));night.forEach(t=>rows.push({t,s:'night'}));
- const sid=[null,null,null,null,null];rows.filter(r=>r.s==='repair').forEach((r,i)=>sid[DBAY[i]]=r);
- for(const r of rows){if(r.s==='repair')continue;const i=[0,1,4,3,2].find(j=>!sid[j]);if(i==null)break;sid[i]=r}return {rows,sid}}
+ const sid=[null,null,null,null,null];for(const e of ECS)if(e.kind==='in')sid[e.slot]={res:1};
+ rows.filter(r=>r.s==='repair').forEach((r,i)=>{if(!sid[DBAY[i]])sid[DBAY[i]]=r});
+ for(const r of rows){if(sid.includes(r))continue;const pref=SLOT.has(r.t.k)?[SLOT.get(r.t.k),0,1,4,3,2]:[0,1,4,3,2];const i=pref.find(j=>!sid[j]);if(i==null)break;sid[i]=r;SLOT.set(r.t.k,i)}
+ return {rows,sid:sid.map(x=>x&&x.res?null:x)}}
 // replace repairs: bays limit and repair speed
 maintTick=function(dt){if(!S.tcfg)return;const d=DEP(),list=owned().filter(t=>tStat(t.k)==='maint');S.wear=S.wear||{};
- list.forEach((t,i)=>{if(i>=d.lv)return;const k=t.k;S.wear[k]=Math.max(0,(S.wear[k]||0)-3*DREP[d.lv-1]*dt);if(S.wear[k]<=0){TCF(k).st='run';toast(t.name+' is back in service from the depot')}})};
+ list.forEach((t,i)=>{if(i>=d.lv)return;const k=t.k;if(ECS.some(e=>e.k===k)||ECSQ.some(q=>q.k===k))return;S.wear[k]=Math.max(0,(S.wear[k]||0)-3*DREP[d.lv-1]*dt);if(S.wear[k]<=0){TCF(k).st='run';toast(t.name+' is back in service from the depot')}})};
 function depTick(){if(!S.depot||!SPEED)return;const d=DEP();if(d.wash&&svcOpen()&&typeof S.mood==='number')S.mood=Math.min(100,S.mood+.01);
  if(d.auto){const busy=owned().filter(t=>tStat(t.k)==='maint').length;if(busy<d.lv)for(const t of owned()){if(tStat(t.k)==='run'&&wear(t.k)>=70&&runningN()>1){TCF(t.k).st='maint';toast('🔧 '+t.name+' sent to the depot ('+Math.round(wear(t.k))+'% worn)');break}}}}
 // ---- drawing ----
@@ -31,16 +34,15 @@ function railPaths(list,g){const P=typeof ballastPat==='function'&&!MIN?ballastP
  for(const [w,c] of [[2,MIN?'#8f9895':'#5d666c'],[.9,MIN?'#b9c0bd':'#d4dade']])for(const pts of list)for(const sd of [-1,1]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach(([x,y],i)=>{const [nx,ny]=nrm(pts,i),X=x+nx*g*.5*sd,Y=y+ny*g*.5*sd;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke()}}
 const bez=(a,b,c,d,n=28)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]});
 const seg=(a,b,st=6)=>{const n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));return Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n])};
+let DGEO=null;
+function depGeo(){if(DGEO)return DGEO;const ux=LAD0[0]-LAD1[0],uy=LAD0[1]-LAD1[1],ul=Math.hypot(ux,uy),u=[ux/ul,uy/ul],J=[],xe=[],conn=[];
+ DY.forEach((y,i)=>{const jy=i===DY.length-1?LAD1[1]:Math.max(LAD0[1]+4,y-34),j=[lx(jy),jy],x=lx(y)-70;J.push(j);xe.push(x);conn.push(bez([x,y],[x+40,y],[j[0]-u[0]*30,j[1]-u[1]*30],j,14))});
+ return DGEO={u,J,xe,conn,lead:bez([DLX,40],[DLX-80,40],[LAD0[0]+u[0]*70,LAD0[1]+u[1]*70],LAD0)}}
 function depotTracks(){if(!S.depot||view.R<DEPR.x0||view.L>DEPR.x1+80)return;
  // yard ground + shed floor
  box(DEPR.x0,100,DEPR.x1-DEPR.x0-60,330,10,MIN?'#eef0ee':'rgba(160,150,128,.30)');
  box(SH.x0,SH.y0,SH.x1-SH.x0,SH.y1-SH.y0,2,MIN?'#e4e7e5':'#cfd2cf');
- // lead from main B (starts under B's ballast), straight ladder, and a tangential turnout from the ladder into each line
- const ux=LAD0[0]-LAD1[0],uy=LAD0[1]-LAD1[1],ul=Math.hypot(ux,uy),u=[ux/ul,uy/ul],paths=[];
- paths.push(bez([DLX,40],[DLX-80,40],[LAD0[0]+u[0]*70,LAD0[1]+u[1]*70],LAD0));
- paths.push(seg(LAD0,LAD1));
- DY.forEach((y,i)=>{const jy=i===DY.length-1?LAD1[1]:Math.max(LAD0[1]+4,y-34),J=[lx(jy),jy],xe=lx(y)-70;
-  paths.push(seg([DX0,y],[xe,y]));paths.push(bez([xe,y],[xe+40,y],[J[0]-u[0]*30,J[1]-u[1]*30],J,14))});
+ const g=depGeo(),paths=[g.lead,seg(LAD0,LAD1)];DY.forEach((y,i)=>{paths.push(seg([DX0,y],[g.xe[i],y]));paths.push(g.conn[i])});
  railPaths(paths,DG);
  // pits on pit lines, walkways between shed lines
  for(const i of [2,3]){box(SH.x0+8,DY[i]-4,SH.x1-SH.x0-16,8,1,'#3b4146')}
@@ -87,11 +89,11 @@ const DUP=[null,{n:'Bay 2 + pit line',c:40000},{n:'Bay 3 + overhead crane',c:120
 function depOpen(){let w=$('depWin');if(!w){w=document.createElement('div');w.id='depWin';w.hidden=true;document.body.appendChild(w);w.addEventListener('pointerdown',depAct)}w.hidden=false;depRender();sfx('click')}
 function depRender(){const w=$('depWin');if(!w||w.hidden)return;const d=DEP(),{rows}=depPlan(),st=k=>tStat(k);
  const up=d.lv<3?`<button data-a="lv">${DUP[d.lv].n} · ${fmt(DUP[d.lv].c*cityM())}</button>`:'<span class="dm">All 3 bays built</span>';
- const tr=owned().map(t=>{const wv=Math.round(wear(t.k)),s=st(t.k),r=rows.find(x=>x.t.k===t.k),lab=s==='maint'?(r&&r.s==='repair'?'In bay · repairing':'Queued for a bay'):s==='depot'?'Parked in depot':'In service';
+ const tr=owned().map(t=>{const wv=Math.round(wear(t.k)),s=st(t.k),r=rows.find(x=>x.t.k===t.k),mvE=ECS.find(e=>e.k===t.k)||ECSQ.find(q=>q.k===t.k),lab=mvE?(mvE.kind==='in'?'🚂 Running to the depot (ECS)':'🚂 Leaving the depot (ECS)'):s==='maint'?(r&&r.s==='repair'?'In bay · repairing':'Queued for a bay'):s==='depot'?'Parked in depot':STAB()[t.k]?'Stabled for the night':'In service';
   return `<tr><td><b>${t.name}</b><small>${lab}</small></td><td><span class="cb"><i style="width:${100-wv}%;background:${wv>70?'#e53935':wv>40?'#ffb300':'#2fa86b'}"></i></span><small>${100-wv}%</small></td><td>`+
    (s!=='maint'?`<button data-a="m" data-k="${t.k}" ${wv<=0?'disabled':''}>Repair</button>`:'')+(s!=='depot'?`<button data-a="p" data-k="${t.k}">Park</button>`:'')+(s!=='run'?`<button data-a="r" data-k="${t.k}">To service</button>`:'')+'</td></tr>'}).join('');
  const h=`<div class="dw"><div class="dh"><b>🛠️ Loco shed · ${d.lv} bay${d.lv>1?'s':''}</b><button data-a="x" aria-label="Close">×</button></div>
- <p class="dm">Trains in a bay are repaired (${Math.round(3*DREP[d.lv-1])}% per game minute). Extra trains wait for a free bay. Parked trains rest in the sidings and idle trains stable here at night.</p>
+ <p class="dm">Parked or repair trains finish their trip, then run empty (ECS) into the depot; trains returned to service run out to the station. Trains in a bay are repaired (${Math.round(3*DREP[d.lv-1])}% per game minute). Extra trains wait for a free bay. Parked trains rest in the sidings and idle trains stable here at night.</p>
  <table>${tr}</table>
  <div class="du">${up}${d.wash?'<span class="dm">✓ Wash plant (mood +)</span>':`<button data-a="w">Wash plant · ${fmt(25000*cityM())}</button>`}
  <label class="dm"><input type="checkbox" data-a="auto" ${d.auto?'checked':''}> Auto-send trains at 70% wear</label><button data-a="go">Show on map</button></div></div>`;
@@ -110,3 +112,62 @@ function depAct(e){const b=e.target.closest('[data-a]'),w=$('depWin');if(!b){if(
  const c={id:'depot',n:'Railway depot',lv:d.lv+' bay'+(d.lv>1?'s':''),eff:`Loco shed west of the station. ${m?m+' train'+(m>1?'s':'')+' in maintenance.':'All trains in service.'} Trains wear half as fast.`,label:'Open depot',can:true,nodot:1,act:depOpen};
  if(i>=0)a[i]=c;else a.push(c);return a}}
 setInterval(()=>{try{if(startOn)return;depTrees();depTick();depRender()}catch(e){}},1000);
+
+// ---------- real depot movements: empty coaching stock (ECS) ----------
+// A status change (window, dashboard, auto-send, repair done) queues a move (ECSQ). 'in': once the train is no longer working a trip,
+// the empty rake leaves the station's west end on main B, takes the depot turnout, runs down the ladder into its line (scale 1 → 0.5
+// along the lead). 'out': the reverse, ending at the station. Night: at service close running trains stable here (S.stab), and run out
+// when service opens. One ECS on the main line at a time; it waits for westbound departures/images/ghosts and the eastbound P1 move,
+// and those wait for it (tickTrain wrapper).
+const ECS=[],ECSQ=[],SLOT=new Map(),EX0=-120;
+const STAB=()=>S.stab||(S.stab={});
+const ecsLen=t=>(Math.min(6,ncars(t))+1)*127;
+function ecsPath(slot){const g=depGeo(),y=DY[slot],m=seg([EX0,40],[DLX,40],8),lad=seg(LAD0,g.J[slot],6),cn=g.conn[slot].slice().reverse(),sd=seg([g.xe[slot],y],[DX0+10,y],8);
+ const pts=m.concat(g.lead.slice(1),lad.slice(1),cn.slice(1),sd.slice(1)),c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const len=a=>a.reduce((s,p,i)=>i?s+Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1]):0,0);const mEnd=len(m),lEnd=mEnd+len(g.lead);return {pts,c,L:c[c.length-1],mEnd,lEnd}}
+function ecsAt(P,d){d=Math.max(0,Math.min(P.L,d));let lo=0,hi=P.c.length-1;while(hi-lo>1){const md=(lo+hi)>>1;if(P.c[md]<=d)lo=md;else hi=md}const t=(d-P.c[lo])/((P.c[hi]-P.c[lo])||1),[x0,y0]=P.pts[lo],[x1,y1]=P.pts[hi];return [x0+(x1-x0)*t,y0+(y1-y0)*t,Math.atan2(y1-y0,x1-x0)]}
+const ecsSc=(P,dIn)=>dIn<=P.mEnd?1:dIn>=P.lEnd?.5:1-.5*(dIn-P.mEnd)/(P.lEnd-P.mEnd);
+const dIn=(e,d)=>e.kind==='in'?d:e.P.L-d;
+function ecsOnMain(e){const L=ecsLen(e.t);if(e.kind==='in')return e.s>0&&e.s-L<e.P.lEnd;const f=e.P.L-e.s;return f<e.P.lEnd&&e.s-L<e.P.L&&e.go2}
+const anyOnMain=()=>ECS.some(ecsOnMain);
+function westBusy(a,b){return TR.some(U=>opened(U)&&U.ty&&U.dir<0&&!U.frt&&U.st==='out'&&U.x<b&&U.x+tlen(U.ty)>a)||DEPG.some(g=>g.dir<0&&g.x<b&&g.x+tlen(g.ty)>a)}
+const p1Busy=()=>TA.p1e&&((TA.st==='in'&&TA.ty&&TA.x+tlen(TA.ty)>P1W[0]-5&&TA.x<-300)||(TA.st==='away'&&TA.gx!=null));
+function freeSlot(maint){const {sid}=depPlan(),used=new Set(ECS.filter(e=>e.kind==='in').map(e=>e.slot));const ok=j=>!sid[j]&&!used.has(j);
+ const d=DEP(),bays=DBAY.slice(0,d.lv);return (maint?bays.concat([0,1,4,3,2]):[0,1,4,3,2]).find(ok)}
+function ecsQueue(k,kind,why){if(!S.depot||ECSQ.some(q=>q.k===k&&q.kind===kind)||ECS.some(e=>e.k===k&&e.kind===kind))return;
+ // a later booked trip of a train going to the depot is dropped (it will be rebooked with another train)
+ if(kind==='in')for(const T of TR)if(T.st==='away'&&T.nx&&T.nx.k===k&&T.gx==null){T.nx=null;T.sched=null}
+ ECSQ.push({k,kind,why})}
+function ecsSpawn(){for(let i=0;i<ECSQ.length;i++){const q=ECSQ[i],t=allTrains().find(x=>x.k===q.k);if(!t){ECSQ.splice(i--,1);continue}
+  if(anyOnMain()||ECS.length>=3)return;
+  if(q.kind==='in'){if(TR.some(T=>opened(T)&&T.st!=='away'&&T.ty&&T.ty.k===q.k)||TR.some(T=>T.st==='away'&&T.gx!=null&&T.nx&&T.nx.k===q.k))continue;
+   if(westBusy(DLX-200,EX0+80)||p1Busy())return;const slot=freeSlot(tStat(q.k)==='maint');if(slot==null)continue;
+   ECS.push({k:q.k,t,kind:'in',why:q.why,slot,P:ecsPath(slot),s:0});ECSQ.splice(i,1);toast('🚂 ECS: '+t.name+' running empty to the depot');return}
+  else{const {sid}=depPlan(),slot=sid.findIndex(r=>r&&r.t.k===q.k);const sl=slot>=0?slot:(SLOT.has(q.k)?SLOT.get(q.k):0);
+   ECS.push({k:q.k,t,kind:'out',why:q.why,slot:sl,P:ecsPath(sl),s:0});ECSQ.splice(i,1);SLOT.delete(q.k);toast('🚂 ECS: '+t.name+' leaving the depot');return}}}
+function ecsTick(dt){if(!S.depot){ECS.length=0;ECSQ.length=0;return}ecsSpawn();
+ for(let i=ECS.length-1;i>=0;i--){const e=ECS[i],L=ecsLen(e.t);
+  if(e.kind==='out'&&!e.go2&&e.s>=e.P.L-e.P.lEnd-6){if(ECS.some(o=>o!==e&&ecsOnMain(o))||westBusy(DLX-120,EX0+140)||p1Busy())continue;e.go2=1}
+  const sc=ecsSc(e.P,dIn(e,e.s)),v=sc>.8?280:130;e.s+=v*dt;
+  if(e.kind==='in'&&e.s>=e.P.L){ECS.splice(i,1);SLOT.set(e.k,e.slot);if(e.why==='night')STAB()[e.k]=1;if(e.why==='back')ecsQueue(e.k,'out','svc');sfx('hiss',300)}
+  else if(e.kind==='out'&&e.s-L>=e.P.L){ECS.splice(i,1);delete STAB()[e.k];toast('🚂 '+e.t.name+' is at the station, ready for service')}}}
+function ecsDraw(){for(const e of ECS){const L=ecsLen(e.t);let d=Math.min(e.s,e.P.L);const n=Math.min(6,ncars(e.t))+1;let first=null;
+  for(let u=0;u<n;u++){const di=dIn(e,d),sc=ecsSc(e.P,di),len=127*sc,mid=d-len/2;d-=len;if(mid<0||mid>e.P.L)continue;const [x,y,a]=ecsAt(e.P,e.kind==='in'?mid:e.P.L-mid);
+   ctx.save();ctx.translate(x,y);ctx.rotate(e.kind==='in'?a:a+Math.PI);ctx.scale(sc,sc);const w=123,h=40;
+   if(u===0){box(-w/2,-h/2,w,h,10,'#c62828');box(-w/2,4,w,6,0,'#f5f5f5');box(w/2-20,-h/2+6,16,22,4,'#1f2d35');first=[x,y]}
+   else{box(-w/2,-h/2,w,h,7,e.t.col||'#2e5aa8');box(-w/2,4,w,5,0,e.t.stripe||'#fff');ctx.fillStyle='rgba(20,30,40,.45)';for(let j=0;j<7;j++)ctx.fillRect(-w/2+8+j*16,-h/2+7,11,12)}
+   ctx.restore()}
+  if(first){box(first[0]-34,first[1]-34,68,12,3,'rgba(19,35,43,.88)');txt('ECS · '+e.t.name,first[0],first[1]-25.5,6.5,'#ffd23f','center',700)}}}
+// status watcher: any change (window, dashboard, auto-send, repair done) queues the matching move; service open/close = night stabling
+const LASTST=new Map();let ecsOpen=null;
+function ecsWatch(){if(!S.depot)return;for(const t of owned()){const st=tStat(t.k),was=LASTST.get(t.k);LASTST.set(t.k,st);if(was==null||was===st)continue;
+  if(was==='run'&&st!=='run'){ECSQ.splice(0,ECSQ.length,...ECSQ.filter(q=>!(q.k===t.k&&q.kind==='out')));if(STAB()[t.k])delete STAB()[t.k];else ecsQueue(t.k,'in',st)}
+  else if(was!=='run'&&st==='run'){ECSQ.splice(0,ECSQ.length,...ECSQ.filter(q=>!(q.k===t.k&&q.kind==='in')));const mv=ECS.find(e=>e.k===t.k&&e.kind==='in');if(mv){mv.why=svcOpen()?'back':'night'}else if(!STAB()[t.k]||svcOpen())ecsQueue(t.k,'out','svc')}}
+ const op=svcOpen();if(ecsOpen==null){ecsOpen=op;return}if(op===ecsOpen)return;ecsOpen=op;
+ if(!op){for(const t of owned())if(tStat(t.k)==='run'&&!STAB()[t.k])ecsQueue(t.k,'in','night')}
+ else{for(const k in STAB())if(tStat(k)==='run')ecsQueue(k,'out','night')}}
+{const _lt2=lineTick;lineTick=function(dt){_lt2(dt);try{ecsWatch();ecsTick(dt)}catch(e){}}}
+{const _df2=drawFreight;drawFreight=function(T){_df2(T);if(T===TA)try{ecsDraw()}catch(e){}}}
+{const _tx2=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx2(T,dt);if(!ECS.length)return;
+ const hold=(T.dir<0&&T!==TA||T===TA&&!T.p1e)&&T.st==='out'&&T.x<-40&&T.x>-110&&anyOnMain()||T===TA&&T.p1e&&T.st==='in'&&T.ty&&T.x+tlen(T.ty)<=P1W[0]+8&&anyOnMain();
+ if(hold){T.x=px;if(T.v)T.v=Math.min(T.v,10)}}}
