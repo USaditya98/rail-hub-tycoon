@@ -132,7 +132,7 @@ function ttFill(k){const l=ttCustom(),o=OPS(),types=fleet().filter(t=>!k||t.k===
 const DAYP=[[127,'Daily'],[62,'Mon–Fri'],[65,'Sat & Sun'],[42,'Mon, Wed, Fri'],[84,'Tue, Thu, Sat'],[1,'Sundays']];
 const ttDaysLab=m=>{m=m??127;const p=DAYP.find(x=>x[0]===m);return p?p[1]:['Su','Mo','Tu','We','Th','Fr','Sa'].filter((_,i)=>m>>i&1).join(' ')};
 function ttRuns(s,D){const m=s.days??127;return m===127||!!(m>>dateOf(D).getDay()&1)}
-const ttCap=()=>30+5*Math.max(0,(S.slv||1)-1)+10*(S.grade|0);
+const ttCap=()=>45+5*Math.max(0,(S.slv||1)-1)+10*(S.grade|0);
 const ttDayCount=(l,dow)=>l.filter(s=>(s.days??127)>>dow&1).length;
 const ttMaxDay=l=>Math.max(0,...[0,1,2,3,4,5,6].map(d=>ttDayCount(l,d)));
 function ttCapOk(l,m,quiet){const cap=ttCap();for(let d=0;d<7;d++)if(m>>d&1&&ttDayCount(l,d)>=cap){if(!quiet)toast('Daily trip limit ('+cap+') reached. Level up your station or raise its grade to run more trips.');return false}return true}
@@ -142,5 +142,5 @@ function ttCapOk(l,m,quiet){const cap=ttCap();for(let d=0;d<7;d++)if(m>>d&1&&ttD
 $('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b)return;e.stopPropagation();const l=ttCustom(),s=l[+b.dataset.d];if(!s)return;const cur=s.days??127,i=DAYP.findIndex(x=>x[0]===cur),nx=DAYP[(i+1)%DAYP.length][0];
  const rest=l.filter(x=>x!==s);if(!ttCapOk(rest,nx))return;if(nx===127)delete s.days;else s.days=nx;sfx('click');ttRender();sig=''});
 // the old trains-per-day setting is replaced by the level/grade limit
-try{OPS().day=0;const r=$('oDay');if(r&&r.closest('.srow'))r.closest('.srow').style.display='none'}catch(e){}
-setInterval(()=>{try{if(OPS().day)OPS().day=0}catch(e){}},5000);
+try{OPS().day=0;OPS().f=1;const r=$('oDay');if(r&&r.closest('.srow'))r.closest('.srow').style.display='none'}catch(e){}
+setInterval(()=>{try{const o=OPS();if(o.day)o.day=0;if(o.f!==1)o.f=1}catch(e){}},5000);

@@ -358,7 +358,7 @@ Seasons rotate every 3 game days, or you can fix one in Settings → Display →
 - **Drivers:** each train moving or at a platform needs one. Every platform comes with its own driver. The "Driver called in sick" incident can leave you one crew short for 3 game hours ("No driver" delays) unless you pay overtime or have hired a relief driver.
 - **Cleaners:** keep litter down, which protects your rating.
 - **Maintenance depot:** halves train wear and repairs trains over time. Worn trains can break down and be cancelled.
-- **Operations (Settings):** train service hours, frequency (Relaxed, Normal or Busy), trains per day, passenger limit, shop hours, and a "real-world hours" preset.
+- **Operations (Settings):** train service hours, passenger limit, shop hours, and a "real-world hours" preset.
 - **Automation upgrades (Trains tab):**
   - **Interlocking** (₹25K): sets routes automatically.
   - **Auto platform control** (₹150K): moves trains to free platforms automatically.
@@ -409,7 +409,7 @@ Seasons rotate every 3 game days, or you can fix one in Settings → Display →
 
 Open with the gear button or **O**.
 
-- **Operations:** service hours, frequency, trains per day, passenger limit, shop hours.
+- **Operations:** service hours, passenger limit, shop hours.
 - **Sound:** music, effects, volumes and spoken announcements. Trains sound like their locomotive: diesels throb and notch up when pulling away, electrics whine with speed, steam engines chuff. You hear wheels clicking over rail joints in bogie pairs, rail roar, brake squeal on arrival, the air-brake hiss when a train stops, the compressor while it stands, and Indian-style two-tone horns. Sound pans left and right with the train's position on screen.
 - **Display:**
   - Weather effects, day/night lighting and tooltips.
@@ -579,6 +579,6 @@ Trains still wear half as fast once the depot is built.
 - **Train numbers:** the first digits show the type (66xxx suburban/MEMU, 56xxx passenger, 16xxx express, 12xxx superfast, 20xxx premium, 52xxx hill train, 04xxx special). Each trip of the day adds 2 (66501, 66503…), and the same number is the same trip at the same time every day. Trips you add in Custom mode get the next free number.
 - **Your timetable:** the timetable is always your own and only changes when you add or remove trips. A new station starts with a starter timetable. When you buy a train or open a platform it has no trips: tap the train's chip in the Daily timetable, then **＋ Fill free slots** to add trips wherever its platforms are free, or add trips one by one with **Add trip**. **Remove all its trips** clears a train's trips.
 - **Running days:** a trip can run Daily, Mon–Fri, Sat & Sun, Mon/Wed/Fri, Tue/Thu/Sat or Sundays only. Pick it when adding the trip, or tap the blue days tag on any trip to change it. On other days the trip doesn't run and isn't on the board.
-- **Trip limit:** the most trips you can run in one day is 30, plus 5 for every station level above 1, plus 10 for every grade above NSG-6. The timetable header shows your busiest day against the limit. (The old "Trains per day" setting is gone.)
+- **Trip limit:** the most trips you can run in one day is 45, plus 5 for every station level above 1, plus 10 for every grade above NSG-6. The timetable header shows your busiest day against the limit. (The old "Trains per day" and "Train frequency" settings are gone: the timetable is yours.)
 - **Trains and trips:** each train you own (a rake) runs many **trips** a day, and every trip has its own train number (odd numbers, as on Indian Railways). The Daily timetable says how many trips a day are run by how many trains you own. Tap a train's chip to see only its trips; each row shows "trip n of m".
 - **Real routes:** every city has its own real destinations. Suburban and local trains go to nearby places (for Mysuru: Bengaluru, Mandya, Chamarajanagar, Hassan, Arsikere). Expresses go long-distance (Chennai, Talguppa, Shivamogga, Mangaluru, Tirupati, Varanasi, Ajmer, Dharwad). Most trips start at your station, as at a real terminal; some are through trains.
