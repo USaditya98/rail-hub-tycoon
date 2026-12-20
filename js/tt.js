@@ -13,7 +13,7 @@ if(!f.length||!plats.length)return [];
 function ttList(){const t=TT();if(t.mode==='custom')return t.list;const o=OPS(),sig=[fleet().map(x=>x.k).join(),TR.filter(opened).length,Math.round(interval()*10),o.a,o.b,o.day,o.f,TF].join('|');
  if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}
  // manual timetable only: the automatic list is used once as a starter, then it is the player's own list
- if(ttAuto.length){t.list=ttAuto.map(s=>({...s}));t.mode='custom';return t.list}return ttAuto}
+ if(ttAuto.length){const per={};t.list=ttAuto.filter(s=>(per[s.k]=(per[s.k]||0)+1)<=tLim(s.k)).map(s=>({...s}));t.mode='custom';return t.list}return ttAuto}
 const svcAt=(ty,sched)=>{if(!ty||sched==null)return null;const l=ttList();if(TT().mode==='custom')return l.find(s=>s.k===ty.k&&s.dep===md(sched));return ttMap.get(ty.k+'@'+md(sched))};
 const tyOf=k=>allTrains().find(t=>t.k===k);
 const done=()=>S.ttDone||(S.ttDone={});
@@ -47,16 +47,16 @@ function ttRender(){const t=TT(),l=ttList();for(const b of document.querySelecto
  if(TTF&&!l.some(s=>s.k===TTF))TTF='';const ks=[...new Set(l.map(s=>s.k))];
  const own=fleet().map(t=>t.k);for(const k of own)if(!ks.includes(k))ks.push(k);
  fl.innerHTML='<p class="ttx">Each row is one <b>trip</b>. A train you own runs several trips a day, and every trip gets its own number (odd numbers, as on Indian Railways). The timetable only changes when you add or remove trips. Tap a train to see only its trips.</p>'+
-  '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+(off&&n?' (parked)':'')+'</button>'}).join('')+'<span class="ttact"><button type="button" data-a="fill">＋ Fill free slots'+(TTF?' for '+((tyOf(TTF)||{}).name||''):'')+'</button>'+(TTF?'<button type="button" data-a="clr">Remove all its trips</button>':'')+'</span>';
+  '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+' (max '+tLim(k)+'/day)'+(off&&n?' (parked)':'')+'</button>'}).join('')+'<span class="ttact"><button type="button" data-a="fill">＋ Fill free slots'+(TTF?' for '+((tyOf(TTF)||{}).name||''):'')+'</button>'+(TTF?'<button type="button" data-a="clr">Remove all its trips</button>':'')+'</span>';
  const idx={},tot={};l.forEach(s=>tot[s.k]=(tot[s.k]||0)+1);
- $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const off=!live(s);return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+'</small></td><td>'+s.from+' → '+s.to+'<button type="button" class="dd" data-d="'+i+'" title="Tap to change running days">'+ttDaysLab(s.days)+'</button></td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
+ $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const ovr=[0,1,2,3,4,5,6].every(w=>!((s.days??127)>>w&1)||!ttAllowed(s,w)),off=!live(s)||ovr;return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+(ovr?' · over the train\'s daily limit':'')+'</small></td><td>'+s.from+' → '+s.to+'<button type="button" class="dd" data-d="'+i+'" title="Tap to change running days">'+ttDaysLab(s.days)+'</button></td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
 function ttCustom(){const t=TT();if(t.mode!=='custom'){t.list=ttList().map(s=>({...s}));t.mode='custom'}return t.list}
 $('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const l=ttCustom();l.splice(+b.dataset.i,1);sfx('click');ttRender();sig=''});
 const ttGap=ty=>Math.ceil(ARR+ty.dwell*TF+OUTT);
 const ttBusy=(l,pl,dep,ty,m=127)=>l.some(s=>s.pl===pl&&((s.days??127)&m)&&Math.abs(((s.dep-dep+720)%1440+1440)%1440-720)<ttGap(ty));
 function ttAddSvc(k,dep,pl,fr,to){const l=ttCustom(),nums=l.filter(s=>s.k===k).map(s=>+s.no),no=String(nums.length?Math.max(...nums)+2:(TNB[k]||11001)).padStart(5,'0');const dm=+(($('taDays')||{}).value||127);l.push(dm===127?{no,k,dep,pl,from:fr,to}:{no,k,dep,pl,from:fr,to,days:dm});l.sort((a,b)=>a.dep-b.dep);sfx('buy');toast('Train '+no+' added at '+clk(dep)+' on platform '+pl);$('taSug').innerHTML='';ttRender();sig=''}
 $('taAdd').addEventListener('click',()=>{const k=$('taTy').value,dep=toM($('taDep').value||'06:00'),pl=$('taPl').value,fr=$('taFr').value,to=$('taTo').value;if(!k||!pl)return;if(fr===to){toast('Origin and destination must differ');return}
- const l=ttList(),ty=tyOf(k),dm=+(($('taDays')||{}).value||127);if(!ttCapOk(l,dm))return;if(!ttBusy(l,pl,dep,ty,dm)){ttAddSvc(k,dep,pl,fr,to);return}
+ const l=ttList(),ty=tyOf(k),dm=+(($('taDays')||{}).value||127);if(!ttCapOk(l,dm)||!tLimOk(l,k,dm))return;if(!ttBusy(l,pl,dep,ty,dm)){ttAddSvc(k,dep,pl,fr,to);return}
  const opts=[];for(const T of TR.filter(opened)){const p=TNUM.get(T);if(p!==pl&&!ttBusy(l,p,dep,ty))opts.push([p,dep])}for(let d=1;d<=180;d++){const t=(dep+d)%1440;if(!ttBusy(l,pl,t,ty)){opts.push([pl,t]);break}}
  $('taSug').innerHTML='<span>Platform '+pl+' is busy at '+clk(dep)+'.</span>'+(opts.length?opts.slice(0,3).map(([p,t])=>'<button type="button" data-p="'+p+'" data-t="'+t+'">Pf '+p+' at '+clk(t)+'</button>').join(''):'<span> No free slot nearby.</span>');
  $('taSug').onclick=e=>{const b=e.target.closest('button');if(b)ttAddSvc(k,+b.dataset.t,b.dataset.p,fr,to)}});
@@ -117,7 +117,7 @@ function delayRefund(T){const late=T.delay||0,pct=Math.min(.5,Math.max(0,late-5)
 function ttFill(k){const l=ttCustom(),o=OPS(),types=fleet().filter(t=>!k||t.k===k),plats=TR.filter(opened);if(!types.length){toast('That train is not in service');return}
  const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440;let added=0,n=0;
  plats.forEach((T,pi)=>{const pl=TNUM.get(T);let m=a+2+pi*4;while(m<a+span-3){const ty=types[n%types.length],dep=md(m);
-  if(!ttBusy(l,pl,dep,ty)&&ttCapOk(l,127,1)){const R=cityRoutes(),loc=ty.k==='commuter'||ty.local,pool=loc?R.loc:R.far,to=ty.to||pool[(l.length*3+1)%pool.length]||R.all[0],nums=l.filter(s=>s.k===ty.k).map(s=>+s.no);
+  if(!ttBusy(l,pl,dep,ty)&&ttCapOk(l,127,1)&&tLimOk(l,ty.k,127,1)){const R=cityRoutes(),loc=ty.k==='commuter'||ty.local,pool=loc?R.loc:R.far,to=ty.to||pool[(l.length*3+1)%pool.length]||R.all[0],nums=l.filter(s=>s.k===ty.k).map(s=>+s.no);
    l.push({no:String(nums.length?Math.max(...nums)+2:(TNB[ty.k]||11001)).padStart(5,'0'),k:ty.k,dep,pl,from:ty.from||cityName(S.city),to});added++;n++}
   m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait),18)}});
  l.sort((x,y)=>x.dep-y.dep);sfx(added?'buy':'click');toast(added?'Added '+added+' trips':'No free slots left on your platforms');sig='';ttRender()}
@@ -131,7 +131,7 @@ function ttFill(k){const l=ttCustom(),o=OPS(),types=fleet().filter(t=>!k||t.k===
 // Daily trip limit ttCap() grows with station level and grade; the old "Trains per day" setting is gone (OPS().day forced to 0).
 const DAYP=[[127,'Daily'],[62,'Mon–Fri'],[65,'Sat & Sun'],[42,'Mon, Wed, Fri'],[84,'Tue, Thu, Sat'],[1,'Sundays']];
 const ttDaysLab=m=>{m=m??127;const p=DAYP.find(x=>x[0]===m);return p?p[1]:['Su','Mo','Tu','We','Th','Fr','Sa'].filter((_,i)=>m>>i&1).join(' ')};
-function ttRuns(s,D){const m=s.days??127;return m===127||!!(m>>dateOf(D).getDay()&1)}
+function ttRuns(s,D){const m=s.days??127,w=dateOf(D).getDay();return (m===127||!!(m>>w&1))&&ttAllowed(s,w)}
 const ttCap=()=>45+5*Math.max(0,(S.slv||1)-1)+10*(S.grade|0);
 const ttDayCount=(l,dow)=>l.filter(s=>(s.days??127)>>dow&1).length;
 const ttMaxDay=l=>Math.max(0,...[0,1,2,3,4,5,6].map(d=>ttDayCount(l,d)));
@@ -140,7 +140,18 @@ function ttCapOk(l,m,quiet){const cap=ttCap();for(let d=0;d<7;d++)if(m>>d&1&&ttD
 (()=>{const pl=$('taPl');if(!pl||$('taDays'))return;const sel=document.createElement('select');sel.id='taDays';sel.setAttribute('aria-label','Running days');sel.innerHTML=DAYP.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');pl.insertAdjacentElement('afterend',sel)})();
 // tap a trip's days label to cycle through the presets
 $('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b)return;e.stopPropagation();const l=ttCustom(),s=l[+b.dataset.d];if(!s)return;const cur=s.days??127,i=DAYP.findIndex(x=>x[0]===cur),nx=DAYP[(i+1)%DAYP.length][0];
- const rest=l.filter(x=>x!==s);if(!ttCapOk(rest,nx))return;if(nx===127)delete s.days;else s.days=nx;sfx('click');ttRender();sig=''});
+ const rest=l.filter(x=>x!==s);if(!ttCapOk(rest,nx)||!tLimOk(rest,s.k,nx))return;if(nx===127)delete s.days;else s.days=nx;sfx('click');ttRender();sig=''});
 // the old trains-per-day setting is replaced by the level/grade limit
 try{OPS().day=0;OPS().f=1;const r=$('oDay');if(r&&r.closest('.srow'))r.closest('.srow').style.display='none'}catch(e){}
 setInterval(()=>{try{const o=OPS();if(o.day)o.day=0;if(o.f!==1)o.f=1}catch(e){}},5000);
+
+// ---------- per-train daily limit ----------
+// A rake can only work so many trips a day: TLIM by type, +1 per 2 station levels above 1 and +1 per grade. Trips beyond a train's
+// limit on a weekday (in departure order) don't run (ttAllowed, cached per list/level/grade); add, fill and day changes are checked.
+const TLIM={commuter:24,local:16,express:8,intercity:8,bullet:10,sleeper:4,double:10,maglev:12,heritage:6,royal:2};
+const tLim=k=>(TLIM[k]||8)+Math.floor(Math.max(0,(S.slv||1)-1)/2)+(S.grade|0);
+let TAC={key:'',set:null};
+function ttAllowed(s,w){const l=TT().list||[],key=l.length+'|'+(S.slv||1)+'|'+(S.grade|0)+'|'+l.reduce((a,x)=>a+x.dep+(x.days??127)*3,0);
+ if(TAC.key!==key){const set=new Set();for(let d=0;d<7;d++){const cnt={};for(const x of l.slice().sort((a,b)=>a.dep-b.dep)){if(!((x.days??127)>>d&1))continue;cnt[x.k]=(cnt[x.k]||0)+1;if(cnt[x.k]<=tLim(x.k))set.add(x.no+'#'+x.k+'#'+d)}}TAC={key,set}}
+ return TAC.set.has(s.no+'#'+s.k+'#'+w)}
+function tLimOk(l,k,m,quiet){const lim=tLim(k);for(let d=0;d<7;d++)if(m>>d&1&&l.filter(x=>x.k===k&&(x.days??127)>>d&1).length>=lim){if(!quiet){const ty=tyOf(k);toast((ty?ty.name:'This train')+' can run at most '+lim+' trips a day. Buy another train or level up to raise it.')}return false}return true}
