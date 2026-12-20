@@ -78,21 +78,37 @@ function ptkCard(){const P=PT(),o=PTK[P.p],nx=PTK[(P.p+1)%PTK.length];
 // departures feed platform tickets
 {let lastSent=null;setInterval(()=>{try{if(startOn)return;if(lastSent==null)lastSent=S.sent||0;const d=(S.sent||0)-lastSent;lastSent=S.sent||0;for(let i=0;i<Math.min(d,4);i++)ptkDep();cxTick();if(SPEED>0)expTick(.25*SPEED)}catch(e){}},250)}
 
-// 5) Platform 1 works both ways: about half its services arrive from the west on main C, cross to B over the left crossover and
-//    run into P1 eastbound, then leave east crossing back to C (T.p1e, T.dir=1; offset T.yo −60 = C relative to B).
+// 5) Platform 1 works both ways: about half its services arrive from the west on main C, switch to B over their own crossover P1W
+//    (where B is still straight, before loop A branches off), run into P1 eastbound, then leave east: loop A rejoins B and the
+//    crossover P1E takes them back to C. Every coach follows the rails (trkOff = yardOff + p1Off per x). The eastbound home signal
+//    stands west of P1W; approach images stop there (lineTick wrapper). Crossovers are interlocked with westbound trains (xBlock).
+const P1W=[-1010,-1010+XOL],P1E=[1050,1050+XOL];
+function p1Off(x){if(x<=P1W[0])return -60;if(x<P1W[1])return -60*(1-ease((x-P1W[0])/XOL));if(x<=P1E[0])return 0;if(x<P1E[1])return -60*ease((x-P1E[0])/XOL);return -60}
+function trkOff(T,x){return yardOff(T.y0,x)+(T.p1e?p1Off(x):0)}
 {const _res=reserve;reserve=function(T){const r=_res(T);if(T===TA&&T.nx&&!T.xov&&T.sched!=null){const east=((Math.floor(T.sched)*7919)>>>0)%10<5&&!(typeof FRW!=='undefined'&&FRW&&FRW.T===TA);T.p1e=east;T.dir=east?1:-1}return r}}
-// crossover interlocking for P1 eastbound moves: the crossing train and conflicting westbound trains never share a crossover.
-// Whoever reaches the crossover first goes; the other waits at its signal (position frozen, speed capped).
-const XL=()=>[-160-XOL,-160],XR=()=>[W0+160,W0+160+XOL];
+// crossover track for P1 moves (drawn after main B, before trains)
+function p1Xovers(){for(const [x0,up] of [[P1W[0],0],[P1E[0],1]]){if(view.R<x0-20||view.L>x0+XOL+20)continue;const pts=[];for(let i=0;i<=XOL;i+=4){const t=ease(i/XOL);pts.push([x0+i,up?40-60*t:-20+60*t])}
+ for(const o of [-13,13]){ctx.lineCap='butt';for(const [w,c] of [[3.6,'#4b4f54'],[2,'#c9d0d6'],[.7,'#fff']]){ctx.strokeStyle=MIN?(w>3?'#9aa5a2':'#f0f2f1'):c;ctx.lineWidth=w;ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y+o):ctx.moveTo(x,y+o));ctx.stroke()}}
+ if(MIN)continue;ctx.fillStyle='#3a3f44';for(const [fx,fy] of up?[[x0+XOL*.32,23],[x0+XOL*.68,-3]]:[[x0+XOL*.32,-3],[x0+XOL*.68,23]]){ctx.beginPath();ctx.moveTo(fx-7,fy-1.6);ctx.lineTo(fx+7,fy);ctx.lineTo(fx-7,fy+1.6);ctx.fill()}
+ for(const [bx,by] of up?[[x0+8,76],[x0+XOL-20,-36]]:[[x0+8,-36],[x0+XOL-20,76]])box(bx-6,by-4,12,8,1.5,'#f2c230','#7a5d00',.8)}}
+{const _tk=track;track=function(y){const r=_tk(y);if(y===10)try{p1Xovers()}catch(e){}return r}}
+// interlocking: a P1 eastbound move and westbound trains never share main B between the crossovers and the station
 const occ=(x,L,a,b)=>x<b&&x+L>a;
-function xBlock(T){if(!T.ty||!opened(T))return false;const L=tlen(T.ty),[l0,l1]=XL(),[r0,r1]=XR(),west=U=>U!==T&&opened(U)&&U.ty&&U.dir<0&&!U.frt;
- if(T.p1e&&T.dir>0){
-  if(T.st==='in'&&T.x+L<l0+30&&T.x+L>l0-30)return TR.some(U=>west(U)&&U.st==='out'&&occ(U.x,tlen(U.ty),l0-10,l1+40))||DEPG.some(g=>g.dir<0&&occ(g.x,tlen(g.ty),l0-10,l1+40));
-  if(T.st==='out'&&T.x+L<r0+30&&T.x+L>r0-30)return TR.some(U=>west(U)&&U.st==='in'&&occ(U.x,tlen(U.ty),r0-40,r1+10))}
- if(T.dir<0&&TA.p1e&&T!==TA&&TA.ty){const LA=tlen(TA.ty);
-  if(T.st==='out'&&T.x<l1+40&&T.x>l1-10)return TA.st==='in'&&occ(TA.x,LA,l0,l1);
-  if(T.st==='in'&&T.x<r1+40&&T.x>r1-10)return TA.st==='out'&&occ(TA.x,LA,r0,r1)}
+const westOn=(a,b,sts)=>TR.some(U=>U!==TA&&opened(U)&&U.ty&&U.dir<0&&!U.frt&&sts.includes(U.st)&&occ(U.x,tlen(U.ty),a,b));
+const westImg=(a,b)=>TR.some(U=>U.st==='away'&&U.gx!=null&&U.nx&&(U.gd||U.dir)<0&&occ(U.gx,tlen(U.nx),a,b));
+const westGhost=(a,b)=>DEPG.some(g=>g.dir<0&&occ(g.x,tlen(g.ty),a,b));
+const p1West=()=>TA.p1e&&TA.ty&&TA.st==='in'&&occ(TA.x,tlen(TA.ty),P1W[0]-5,-300);
+const p1East=()=>TA.p1e&&TA.ty&&TA.st==='out'&&occ(TA.x,tlen(TA.ty),760,P1E[1]+5);
+function xBlock(T){if(!T.ty||!opened(T))return false;const L=tlen(T.ty);
+ if(T===TA&&T.p1e&&T.dir>0){
+  if(T.st==='in'&&T.x+L<=P1W[0]+8)return westOn(P1W[0]-20,-60,['out'])||westGhost(P1W[0]-20,-60);
+  if(T.st==='out'&&T.x+L<=770&&T.x+L>=700)return westOn(740,P1E[1]+80,['in'])||westImg(740,P1E[1]+160)}
+ if(T!==TA&&T.dir<0){
+  if(T.st==='out'&&T.x<-40&&T.x>-110)return p1West()||(TA.p1e&&TA.st==='away'&&TA.gx!=null&&TA.gx+tlen(TA.nx||TA.ty)>P1W[0]-10);
+  if(T.st==='in'&&T.x<=P1E[1]+60&&T.x>P1E[1]-20)return p1East()}
  return false}
-{const _tx=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx(T,dt);if((T.st==='in'||T.st==='out')&&xBlock(T)){T.x=px;if(T.v)T.v=Math.min(T.v,10);T.xWait=(T.xWait||0)+dt;S.xConf=(S.xConf||0)+(T.xWait<dt*1.5?1:0)}else T.xWait=0}}
-{const _tt=tickTrain;tickTrain=function(T,dt){_tt(T,dt);if(!T.p1e||!T.ty)return;const L=tlen(T.ty);
- if(T.st==='in')T.yo=-60*(1-cl((T.x+L+160+XOL)/XOL,0,1));else if(T.st==='out')T.yo=-60*cl((T.x+L-(W0+160))/XOL,0,1);else if(T.st==='stop'||T.st==='closing')T.yo=0}}
+{const _tx=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx(T,dt);if(T.p1e)T.yo=0;if((T.st==='in'||T.st==='out')&&xBlock(T)){T.x=px;if(T.v)T.v=Math.min(T.v,10);T.xWait=(T.xWait||0)+dt}else T.xWait=0}}
+// approach images: eastbound P1 stops at its home signal before P1W; westbound images stay clear of P1E while P1 crosses there
+{const _lt=lineTick;lineTick=function(dt){_lt(dt);
+ if(TA.p1e&&TA.st==='away'&&TA.gx!=null){const L=tlen(TA.nx||TA.ty);TA.gx=Math.min(TA.gx,P1W[0]-L)}
+ if(p1East())for(const U of TR)if(U.st==='away'&&U.gx!=null&&(U.gd||U.dir)<0)U.gx=Math.max(U.gx,P1E[1]+60)}}

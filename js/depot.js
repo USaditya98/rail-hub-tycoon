@@ -22,23 +22,26 @@ function depTick(){if(!S.depot||!SPEED)return;const d=DEP();if(d.wash&&svcOpen()
 // 5 lines DSY: 0–1 stabling (1 has the wash plant), 2–3 pit lines (bays 1–2), 4 sick line with crane (bay 3); shed floor, pits, walkways.
 // Top layer (outsideDecor): rakes, shed walls/columns/trusses, crane, wash gantry, OHE masts, buffers, buildings, fence.
 const DY=[185,235,285,335,385],DBAY=[2,3,4],DG=14,SH={x0:-1430,x1:-1110,y0:258,y1:412};
-const LAD0=[-900,150],LAD1=[-1048,390],lx=y=>LAD0[0]+(y-LAD0[1])*(LAD1[0]-LAD0[0])/(LAD1[1]-LAD0[1]);
-function railPath(pts,g){const n=pts.length;if(n<2)return;const P=typeof ballastPat==='function'&&!MIN?ballastPat():null;ctx.lineJoin='round';ctx.lineCap='butt';
- ctx.strokeStyle=P||(MIN?'#d5d9d6':TH.bal||'#9a9a92');ctx.lineWidth=g*2.5;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
- const nrm=i=>{const [a,b]=pts[Math.min(n-1,i+1)],[p,q]=pts[Math.max(0,i-1)],dx=a-p,dy=b-q,l=Math.hypot(dx,dy)||1;return [-dy/l,dx/l]};
- ctx.strokeStyle=MIN?'#c3c8c5':'#a7a49c';ctx.lineWidth=2.6;let acc=0;for(let i=1;i<n;i++){const [x,y]=pts[i],[px,py]=pts[i-1];acc+=Math.hypot(x-px,y-py);if(acc<7)continue;acc=0;const [nx,ny]=nrm(i);ctx.beginPath();ctx.moveTo(x-nx*g*.95,y-ny*g*.95);ctx.lineTo(x+nx*g*.95,y+ny*g*.95);ctx.stroke()}
- for(const sd of [-1,1]){ctx.strokeStyle=MIN?'#8f9895':'#5d666c';ctx.lineWidth=2;ctx.beginPath();pts.forEach(([x,y],i)=>{const [nx,ny]=nrm(i),X=x+nx*g*.5*sd,Y=y+ny*g*.5*sd;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
-  ctx.strokeStyle=MIN?'#b9c0bd':'#d4dade';ctx.lineWidth=.9;ctx.stroke()}}
+const LAD0=[-900,150],LAD1=[-1030,362],lx=y=>LAD0[0]+(y-LAD0[1])*(LAD1[0]-LAD0[0])/(LAD1[1]-LAD0[1]);
+// all paths drawn in three passes (ballast, sleepers, rails) so no path's ballast covers another path's rails
+function railPaths(list,g){const P=typeof ballastPat==='function'&&!MIN?ballastPat():null;ctx.lineJoin='round';ctx.lineCap='round';
+ const nrm=(pts,i)=>{const n=pts.length,[a,b]=pts[Math.min(n-1,i+1)],[p,q]=pts[Math.max(0,i-1)],dx=a-p,dy=b-q,l=Math.hypot(dx,dy)||1;return [-dy/l,dx/l]};
+ ctx.strokeStyle=P||(MIN?'#d5d9d6':TH.bal||'#9a9a92');ctx.lineWidth=g*2.5;for(const pts of list){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}
+ ctx.lineCap='butt';ctx.strokeStyle=MIN?'#c3c8c5':'#a7a49c';ctx.lineWidth=2.6;for(const pts of list){let acc=0;for(let i=1;i<pts.length;i++){const [x,y]=pts[i],[px,py]=pts[i-1];acc+=Math.hypot(x-px,y-py);if(acc<7)continue;acc=0;const [nx,ny]=nrm(pts,i);ctx.beginPath();ctx.moveTo(x-nx*g*.95,y-ny*g*.95);ctx.lineTo(x+nx*g*.95,y+ny*g*.95);ctx.stroke()}}
+ for(const [w,c] of [[2,MIN?'#8f9895':'#5d666c'],[.9,MIN?'#b9c0bd':'#d4dade']])for(const pts of list)for(const sd of [-1,1]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach(([x,y],i)=>{const [nx,ny]=nrm(pts,i),X=x+nx*g*.5*sd,Y=y+ny*g*.5*sd;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke()}}
 const bez=(a,b,c,d,n=28)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]});
 const seg=(a,b,st=6)=>{const n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));return Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n])};
 function depotTracks(){if(!S.depot||view.R<DEPR.x0||view.L>DEPR.x1+80)return;
  // yard ground + shed floor
  box(DEPR.x0,100,DEPR.x1-DEPR.x0-60,330,10,MIN?'#eef0ee':'rgba(160,150,128,.30)');
  box(SH.x0,SH.y0,SH.x1-SH.x0,SH.y1-SH.y0,2,MIN?'#e4e7e5':'#cfd2cf');
- // lead from main B (starts under B's ballast) into the ladder
- railPath(bez([DLX,40],[DLX-70,40],[LAD0[0]+40,LAD0[1]-40],LAD0),DG);
- railPath(seg(LAD0,LAD1),DG);
- for(const y of DY){const x=lx(y);railPath(seg([DX0,y],[x-4,y]),DG);railPath(bez([x-34,y],[x-14,y],[x+2,y-14],[x+6,y-24],8),DG)}
+ // lead from main B (starts under B's ballast), straight ladder, and a tangential turnout from the ladder into each line
+ const ux=LAD0[0]-LAD1[0],uy=LAD0[1]-LAD1[1],ul=Math.hypot(ux,uy),u=[ux/ul,uy/ul],paths=[];
+ paths.push(bez([DLX,40],[DLX-80,40],[LAD0[0]+u[0]*70,LAD0[1]+u[1]*70],LAD0));
+ paths.push(seg(LAD0,LAD1));
+ DY.forEach((y,i)=>{const jy=i===DY.length-1?LAD1[1]:Math.max(LAD0[1]+4,y-34),J=[lx(jy),jy],xe=lx(y)-70;
+  paths.push(seg([DX0,y],[xe,y]));paths.push(bez([xe,y],[xe+40,y],[J[0]-u[0]*30,J[1]-u[1]*30],J,14))});
+ railPaths(paths,DG);
  // pits on pit lines, walkways between shed lines
  for(const i of [2,3]){box(SH.x0+8,DY[i]-4,SH.x1-SH.x0-16,8,1,'#3b4146')}
  for(const y of [(DY[2]+DY[3])/2,(DY[3]+DY[4])/2]){box(SH.x0+6,y-6,SH.x1-SH.x0-12,12,2,MIN?'#f2f4f3':'#e6e7e3');box(SH.x0+6,y-6,SH.x1-SH.x0-12,1.5,0,'#ffd23f');box(SH.x0+6,y+4.5,SH.x1-SH.x0-12,1.5,0,'#ffd23f')}}
