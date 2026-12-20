@@ -56,3 +56,9 @@ function amenityRow(yc){const xs=[],blk=[...(LAY.e||[]),...(typeof FB==='functio
  if(pk&&FL('park')&&spOk('park_str')){const {x,y,w,h}=pk;box(x+3,y+18,w-6,h-21,4,'#9aa0a6');const tw=w-8,rows=[y+22,y+22+(h-26)/2];let th=0;for(const ry of rows)th=spImg('park_str',x+4,ry+(h-26)/4,tw,false,(h-26)/2);
   const p=typeof PK==='function'?PK():null,occ=p?Math.min(1,((p.cars.occupied||0)+(p.autos.occupied||0))/Math.max(1,p.cars.slots+p.autos.slots)):.5,bays=8,n=Math.round(occ*bays);
   for(let i=0;i<n;i++){const r=i<4?0:1,c=i%4,bw=tw/5,cxp=x+4+bw*(c+1),cyp=rows[r]+(h-26)/4,cn=CARS[(i*3+(S.city||0))%CARS.length];if(spOk(cn)){const cw=Math.min(bw*.62,14),ch=cw*1.85;ctx.drawImage(SP[cn],cxp-cw/2,cyp-ch/2,cw,ch)}}}}catch(e){}}}
+// consistency: trees and plants from the sprite sheet instead of flat circles
+{const _deco=deco;deco=function(k,x,y,s){s=s||1;const n=k==='palm'?'palm':k==='round'||k==='pine'||k==='bush'?'bush':null;if(!n||!spOk(n)||TH.wx==='snow')return _deco(k,x,y,s);
+ const i=SP[n],h=(n==='palm'?30:24)*s,w=h*i.naturalWidth/i.naturalHeight;ctx.fillStyle='rgba(0,0,0,.16)';ctx.beginPath();ctx.ellipse(x+2,y+h*.32,w*.42,h*.16,0,0,7);ctx.fill();ctx.drawImage(i,x-w/2,y-h*.62,w,h)}}
+// consistency: autos waiting in the Auto-rickshaw Bay
+{const _dfo2=drawFore;drawFore=function(){_dfo2();if(MIN)return;try{const a=FORE.find(o=>o.k==='auto');if(!a||!FL('auto')||!spOk('auto'))return;const n=Math.min(6,2+FL('auto')*2),bw=(a.w-16)/6;
+ for(let i=0;i<n;i++){const s=i%2?'auto_b':'auto',x=a.x+8+bw*(i+.5),y=a.y+a.h-30;ctx.drawImage(SP[s],x-7,y-12,14,24)}}catch(e){}}}

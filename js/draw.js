@@ -101,8 +101,8 @@ const FURN={
 function drawRoom(o){const lv=S.rooms[o.k],cx=o.x+o.w/2,cy=o.y+o.h/2;
  if(lv){box(o.x+2,o.y+3,o.w,o.h,6,'rgba(0,0,0,.08)');box(o.x,o.y,o.w,o.h,6,o.floor,TH.wall,3);ctx.fillStyle=o.floor;const [dx,dy]=o.door;if(o.side==='b'||o.side==='t')ctx.fillRect(dx-11,dy-3,22,6);else ctx.fillRect(dx-3,dy-11,6,22);
   if(!(typeof spRoom==='function'&&spRoom(o))){ctx.save();ctx.translate(o.x,o.y);ctx.scale(o.w/126,o.h/o.nh);FURN[o.k]({x:0,y:0,w:126,h:o.nh});ctx.restore()}txt(o.name,o.x+8,o.y+14,10,TH.wall);box(o.x+o.w-34,o.y+5,28,13,6.5,TH.wall);txt('Lv '+lv,o.x+o.w-20,o.y+14.5,8.5,'#fff','center');if(ROOMS.includes(o))storefront(o);if(!shopOpen()){box(o.x,o.y,o.w,o.h,6,'rgba(20,35,45,.5)');txt('Closed',cx,cy-2,13,'#fff','center');txt('Opens '+hm(OPS().sa),cx,cy+13,9,'#dfe9ec','center')}}
- else{box(o.x,o.y,o.w,o.h,6,'rgba(255,255,255,.5)','#c3cfd2',2);txt(o.name,o.x+8,o.y+14,10,'#97aab0');lock(cx,cy-(o.h<100?8:14));const can=S.coins>=o.unlock,pw=78,py=cy+(o.h<100?6:10);
-  box(cx-pw/2,py,pw,22,7,can?'#2f80ed':'#9fb2c2');if(can){box(cx-pw/2,py+19,pw,3,1.5,'#1d5fbf')}coin(cx-pw/2+13,py+11,6);txt(fmt(o.unlock),cx+7,py+15.5,12.5,'#fff','center',700)}}
+ else{box(o.x,o.y,o.w,o.h,6,'rgba(38,52,60,.28)','rgba(125,143,151,.9)',1.2);txt(o.name,o.x+8,o.y+14,10,'#f1f5f7');lock(cx,cy-(o.h<100?8:14));const can=S.coins>=o.unlock,pw=78,py=cy+(o.h<100?6:10);
+  box(cx-pw/2,py,pw,20,4,can?'#1f3540':'#5d6f78','rgba(0,0,0,.25)',1);txt('₹'+fmt(o.unlock),cx,py+14,11,can?'#ffd23f':'#e3eaed','center',700)}}
 
 function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y0=T.y0+(T.yo||0),dr=T.dir;
  const NC=ncars(y);for(let k=0,cx0=T.x;k<NC;k++){const x=cx0,xr=advance(T.y0,x,123),Y=Y0,yA=trkOff(T,x),yB=trkOff(T,xr);cx0=advance(T.y0,xr,4);ctx.save();ctx.translate((x+xr)/2,Y0+22+(yA+yB)/2);ctx.rotate(Math.atan2(yB-yA,xr-x));ctx.translate(-(x+61.5),-(Y0+22));const front=dr<0?k===0:k===NC-1;if(typeof spCoach==='function'&&spCoach(T,y,k,NC,x,Y,dr)){ctx.restore();continue}if(k<NC-1){ctx.fillStyle='#6b7680';ctx.fillRect(x+122,Y+15,7,14)}

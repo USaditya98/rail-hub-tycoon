@@ -797,3 +797,20 @@ body.desk #hubT .hs>div{min-width:0}body.desk #hubT b,body.desk #hubT small{over
 .hubWin .ch{border:1px solid #e3e9eb;border-radius:8px;padding:8px}.hubWin .ch b{font-size:12.5px;display:flex;justify-content:space-between}.hubWin .ch em{font-style:normal;color:#5d7178}
 .hubWin .ch svg{width:100%;height:70px;display:block;margin:4px 0}.hubWin .ch small{color:#8a9aa1;font-size:11px}
 @media(max-width:600px){.hubWin .fg,.hubWin .chs{grid-template-columns:1fr}}
+/* ---------- design consistency ---------- */
+#cv{filter:saturate(.84) contrast(1.03)}
+body.minimal #cv{filter:none}
+/* phone top bar in the control-room style */
+body:not(.desk) .hud{background:#101c22!important;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+body:not(.desk) .hud .pill,body:not(.desk) .hud #moodB,body:not(.desk) .hud #seaB{color:#e8f0f3}
+body:not(.desk) .hud .pill small{color:#8fa6b0}
+body:not(.desk) .hud .pill.inc b{color:#5fe0a0}body:not(.desk) .hud .pill.inc b::after{color:#8fa6b0}
+body:not(.desk) .hud #prog .lvb{background:#1f3540;color:#ffd23f;box-shadow:none}
+/* panel cards: calmer, flatter */
+.card{box-shadow:none}
+.card button:not(:disabled){background:#1f3540}
+.card button.claim:not(:disabled),.card button.gemb:not(:disabled){background:#1f3540}
+body:not(.desk) #zoom button{background:#1f3540;color:#e8f0f3;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
+:root[data-theme=dark] #panel{background:#13232b}
+:root[data-theme=dark] .card{background:#1a2e37;border-color:#2a3f49}

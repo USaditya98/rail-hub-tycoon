@@ -104,6 +104,7 @@ Island 1 (y 70–140) serves P1/P2, island 2 (y −120 to −50) serves P3/P4; p
 
 ## Working conventions
 
+- **One consistent design.** Control-room look everywhere: dark interface by default (`data-theme=dark` set in pro.js; light only if `S.set.ui==='light'`), dark top bars on desktop and phones, dark side buttons and panels; the map uses the supplied sprites where they exist (trains, rooms, vehicles, trees/plants via the `deco` override, autos in the bay, bus shelter, parking bays, steam loco), a muted canvas tone (`#cv` CSS filter), and locked buildings as slate panels with a ₹ price chip. New UI and map art must follow this style.
 - **Audience: adults.** Rail Hub Tycoon is a management/simulation game for adult players. Keep tone, wording and visuals mature and realistic (Indian Railways operations, real numbers, plain language). Avoid childish elements: cartoon reward popups, confetti/bursts, excessive emoji, "Collect!"-style copy, gacha-like crates/gems, VIP sparkles. Prefer understated UI, clear data, and consequences that feel like real operations.
 
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).

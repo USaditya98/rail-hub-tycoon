@@ -24,3 +24,5 @@ storyTick=function(){};try{if(S.story&&S.story.ch)S.story=null}catch(e){}
 // strip emoji from text that other modules write into the page
 (()=>{const clean=n=>{if(n.nodeType===3){const v=n.nodeValue;if(EMOJI.test(v)){EMOJI.lastIndex=0;n.nodeValue=v.replace(EMOJI,'')}EMOJI.lastIndex=0}else if(n.nodeType===1&&!/^(INPUT|TEXTAREA|SCRIPT|STYLE)$/.test(n.tagName)){for(const c of n.childNodes)clean(c)}};
  clean(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')clean(m.target);else for(const n of m.addedNodes)clean(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true})})();
+// one consistent control-room look: dark interface everywhere (light only if SET().ui==='light')
+try{document.documentElement.setAttribute('data-theme',(S.set&&S.set.ui)==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
