@@ -1,5 +1,5 @@
 // Rail Hub Tycoon service worker: offline play and quiet updates.
-const VERSION = 'rht-v89';
+const VERSION = 'rht-v90';
 const SHELL = [
   './',
   './index.html',
@@ -48,6 +48,7 @@ const SHELL = [
   './js/pro.js',
   './js/hub.js',
   './js/map2.js',
+  './js/ops3.js',
   './js/main.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
