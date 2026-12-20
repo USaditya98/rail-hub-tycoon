@@ -9,7 +9,7 @@ Idle train-station tycoon game. Static site split into `style.css` and plain scr
 
 - `index.html`: page markup only; loads `style.css` and the scripts below **in this order** with plain `<script src>` tags. Top-level `const`/`let`/functions are shared across files (one global scope, no modules), so a file may only *call* code from earlier files while loading; later code is fine inside functions and callbacks. Start-up calls live at the end of `js/main.js`.
 - `style.css`: all styles (desktop layout is under `body.desk`).
-- `sw.js`: service worker. **Bump `VERSION` (`rht-vN`) on every release**, and add any new file to `SHELL`.
+- `sw.js`: service worker. **Bump `VERSION` (`rht-vN`) on every release**, and add any new file to `SHELL`. Same-origin `.js`/`.css`/`.webmanifest` are fetched network-first (`cache:'no-cache'`, cached copy only offline) so a release never mixes new scripts with an old stylesheet; the page is network-first too; icons are cache-first.
 - `docs/GAME_GUIDE.md`: complete player guide — update it when gameplay changes.
 - `manifest.webmanifest`, `icons/`: PWA. `promo/`: screenshots and `og.jpg` for README and social previews.
 

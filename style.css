@@ -781,3 +781,9 @@ body.desk #railL,body.desk #railR{overflow-y:auto}
 body.telOn #ann{bottom:150px!important}body.telOn.desk #scnBar{bottom:150px}
 body.telOn #mBar{display:none}
 @media(max-width:1200px){#telem .tg{grid-template-columns:1.3fr 1fr 1fr 1.4fr}#telem .tg section:nth-child(4){display:none}}
+
+/* hub top bar on narrower desktops */
+body.desk #hubT .hs{flex-shrink:1;overflow:hidden}
+body.desk #hubT .hs>div{min-width:0}body.desk #hubT b,body.desk #hubT small{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1500px){body.desk #hubT .hs{padding:0 10px}body.desk #hubT b{font-size:13px}body.desk #hubT small svg{display:none}}
+@media(max-width:1300px){body.desk #hubT .hs:first-child svg{display:none}body.desk #hubT small{font-size:10px}}

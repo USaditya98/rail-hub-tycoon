@@ -1,5 +1,5 @@
 // Rail Hub Tycoon service worker: offline play and quiet updates.
-const VERSION = 'rht-v87';
+const VERSION = 'rht-v88';
 const SHELL = [
   './',
   './index.html',
@@ -95,6 +95,14 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // Game code and styles from this site: network first so a new version never mixes with old files; saved copy offline.
+  if (url.origin === self.location.origin && /\.(js|css|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req)));
+    return;
+  }
   // Icons and other files from this site: saved copy first.
   if (url.origin === self.location.origin) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
