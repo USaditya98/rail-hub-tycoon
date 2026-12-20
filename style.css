@@ -692,3 +692,26 @@ body.minimal #tt .tth .tsys button{background:#12808f;color:#fff}
 #ttbRows small.km{display:block;font-size:10.5px;opacity:.65}
 
 #taEst{font-size:12px;margin:6px 0 2px;padding:6px 8px;border-radius:8px;background:rgba(47,128,237,.08)}
+/* phone play helpers */
+#mBar{position:absolute;left:8px;right:58px;bottom:8px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#mBar[hidden]{display:none}
+#mBar .mj,#mBar .ma{display:flex;gap:6px;pointer-events:auto}
+#mBar .mj button{flex:1;border:0;border-radius:10px;background:rgba(19,35,43,.88);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:9px 4px;min-height:40px;cursor:pointer}
+#mBar .mAct{flex:1;border:0;border-radius:12px;background:#e53935;color:#fff;font:inherit;font-size:15px;font-weight:800;padding:12px 10px;min-height:48px;cursor:pointer;box-shadow:0 4px 14px rgba(229,57,53,.45);animation:expGlow 1s ease-in-out infinite alternate}
+#mBar .mAct small{font-weight:600;opacity:.85}
+#mBar .mEye{border:0;border-radius:12px;background:#fff;font-size:20px;min-width:52px;cursor:pointer}
+body.mob #ann{bottom:60px}body.mob #expBar{display:none}
+body.mob #mBar:has(.ma)~#ann{bottom:112px}
+/* bigger text and touch targets on phones */
+body.mob .eff{font-size:13.5px;line-height:1.38}
+body.mob .card .hd b{font-size:15.5px}
+body.mob .card button{min-height:44px;font-size:15px}
+body.mob .tabs button{font-size:14.5px;min-height:42px}
+body.mob #ttbRows td{font-size:14px;padding-top:9px;padding-bottom:9px}
+body.mob #ttbRows small.trip,body.mob #ttbRows small.km{font-size:12px}
+body.mob #ttbRows .dd{font-size:12px;padding:3px 8px}
+body.mob #ttFil button{font-size:13.5px;padding:7px 12px}
+body.mob .tadd select,body.mob .tadd input,body.mob .tadd button{font-size:15px;min-height:42px}
+body.mob #taEst{font-size:13px}
+body.mob #depWin td{font-size:14px}body.mob #depWin button:not([data-a=x]){font-size:13.5px;padding:8px 11px}
+body.mob #incCard button{padding:10px 12px}body.mob #incCard button b{font-size:14.5px}

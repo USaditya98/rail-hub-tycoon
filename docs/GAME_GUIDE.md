@@ -594,3 +594,11 @@ Trains still wear half as fast once the depot is built.
 ## Platform extension
 
 Platforms start long enough for **4 coaches**. Buy **Platform extension** in the Station tab to lengthen every platform by 2 coaches at each end: **8**, then **12**, then **16** coaches. The curves, signals, crossovers and depot move out with them. A train with more coaches than the platforms can hold runs with only as many coaches as fit (the card lists which trains are cut short) until you extend.
+
+
+## Playing on a phone
+
+- **Jump bar:** the bar at the bottom of the map jumps the view to the **Station**, the **West** or **East** signals, or the **Depot**.
+- **Action button:** when a train is waiting at a red signal, a big red **🚦 Let in** button appears there. Tap it to let the train in, or 👁 to look at it. Non-stop expresses get a **Clear main line** button.
+- **Panel:** the bottom panel stays folded so the map has room. Tap a tab to open it; touching the map folds it again.
+- **Text and buttons** are larger on phones.
