@@ -97,3 +97,14 @@ hudOrder();
  b.addEventListener('click',e=>{e.stopPropagation();set(!document.body.classList.contains('pclosed'))});
  // opening a tab from elsewhere re-opens the panel
  for(const t of document.querySelectorAll('.tabs button'))t.addEventListener('click',()=>{if(!DESK)set(false)})})();
+
+// whole-map zoom: zoom out until the full line fits; ⤢ button toggles fit / previous view
+function zFit(){return view.s0?(view.w/(MXR-MXL+120))/view.s0:.5}
+(()=>{const z=$('zoom');if(!z)return;const b=document.createElement('button');b.type='button';b.id='bFit';b.title='Fit the whole map (F)';b.setAttribute('aria-label','Fit the whole map');b.textContent='⤢';z.insertBefore(b,$('zin')||null);let prev=null;
+ const fit=()=>{if(prev){cam.z=prev.z;cam.x=prev.x;cam.y=prev.y;prev=null;b.classList.remove('on')}else{prev={z:cam.z,x:cam.x,y:cam.y};cam.z=zFit();cam.x=null;b.classList.add('on')}sfx('click')};
+ b.addEventListener('click',e=>{e.stopPropagation();fit()});
+ addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)))fit()})})();
+// desktop drawers: a visible close tab on the open panel's edge, and Esc closes them
+(()=>{for(const [id,side] of [['side','l'],['panel','r']]){const d=$(id);if(!d)continue;const x=document.createElement('button');x.type='button';x.className='drX drX'+side;x.textContent=side==='l'?'‹':'›';x.setAttribute('aria-label','Close panel');x.title='Close panel (Esc)';d.appendChild(x);
+  x.addEventListener('click',e=>{e.stopPropagation();drawer(id,false)})}
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&DESK&&$('settings').hidden){const o=['panel','side'].filter(i=>$(i).classList.contains('open'));if(o.length){drawer(o[0],false);e.preventDefault()}}})})();

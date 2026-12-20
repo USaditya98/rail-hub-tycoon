@@ -602,3 +602,9 @@ Platforms start long enough for **4 coaches**. Buy **Platform extension** in the
 - **Action button:** when a train is waiting at a red signal, a big red **🚦 Let in** button appears there. Tap it to let the train in, or 👁 to look at it. Non-stop expresses get a **Clear main line** button.
 - **Panel:** the bottom panel stays folded so the map has room. Tap a tab to open it; touching the map folds it again.
 - **Text and buttons** are larger on phones.
+
+
+## Desktop view
+
+- **Whole map:** **⤢** in the top bar (or the **F** key) zooms out to show the whole line, station and both ends. Press it again to go back. You can also scroll out that far yourself.
+- **Side panels:** the Board (left) and the tabs panel (right) slide over the map. Close one with the **‹ / ›** tab on its edge, its rail icon, or **Esc**.

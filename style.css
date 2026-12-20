@@ -715,3 +715,10 @@ body.mob .tadd select,body.mob .tadd input,body.mob .tadd button{font-size:15px;
 body.mob #taEst{font-size:13px}
 body.mob #depWin td{font-size:14px}body.mob #depWin button:not([data-a=x]){font-size:13.5px;padding:8px 11px}
 body.mob #incCard button{padding:10px 12px}body.mob #incCard button b{font-size:14.5px}
+
+.drX{display:none}
+body.desk #side.open .drX,body.desk #panel.open .drX{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:22px;height:64px;border:0;background:#13232b;color:#ffd23f;font-size:18px;font-weight:700;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+body.desk #side.open .drXl{right:-22px;border-radius:0 10px 10px 0}
+body.desk #panel.open .drXr{left:-22px;border-radius:10px 0 0 10px}
+body.desk #side.open,body.desk #panel.open{overflow:visible}
+#bFit.on{background:#13232b;color:#ffd23f}
