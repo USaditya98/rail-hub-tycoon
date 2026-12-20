@@ -22,10 +22,23 @@ for(const n of SPN2){const im=new Image();im.decoding='async';im.src='assets/sp/
 // people: passenger sprites with a 4-frame walk cycle (row picked from the person's colour)
 const PAX=['pax_m1','pax_f1','pax_m2','pax_f2','pax_biz','pax_old','pax_m1','pax_f2','porter'];
 {const _ps=person;person=function(x,y,c,s,bag,a,vip){if(MIN)return _ps(x,y,c,s,bag,a,vip);let hsh=0;const cs=String(c||'');for(let i=0;i<cs.length;i++)hsh=(hsh*31+cs.charCodeAt(i))>>>0;
- const row=PAX[hsh%PAX.length],f=PFR[(Math.floor(simT*5+(x+y)*.21)%4+4)%4],n=row+'_'+f;if(!spOk(n))return _ps(x,y,c,s,bag,a,vip);
+ const row=PAX[hsh%PAX.length],f=PMV?PFR[(Math.floor(simT*5+(x+y)*.21)%4+4)%4]:0,n=row+'_'+f;if(!spOk(n))return _ps(x,y,c,s,bag,a,vip);
  const i=SP[n],h=15,w=h*i.naturalWidth/i.naturalHeight;ctx.globalAlpha=a==null?1:a;ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(x,y+4,3.6,1.6,0,0,7);ctx.fill();ctx.drawImage(i,x-w/2,y+4.5-h,w,h);ctx.globalAlpha=1}}
 // hall floor: stone tile instead of the flat theme floor
 {const _fi=floorImg,FT={};floorImg=function(t){if(MIN||!spOk('tile_floor'))return _fi(t);if(FT[t.name])return FT[t.name];const k=3,c=document.createElement('canvas');c.width=390*k;c.height=478*k;const g=c.getContext('2d');
  const ts=42*k;for(let y=0;y<c.height;y+=ts)for(let x=0;x<c.width;x+=ts)g.drawImage(SP.tile_floor,x,y,ts+1,ts+1);g.fillStyle='rgba(255,248,235,.10)';g.fillRect(0,0,c.width,c.height);return FT[t.name]=c}}
 // station frontage: portico at the entrance
 {const _od3=outsideDecor;outsideDecor=function(){_od3();try{if(MIN||!spOk('st_facade'))return;const i=SP.st_facade,w=210,h=w*i.naturalHeight/i.naturalWidth;ctx.drawImage(i,LAY.ent-w/2,690,w,h)}catch(e){}}}
+// station roof over the hall when zoomed out (fades in below zoom 0.62; the hall stays open for management when zoomed in)
+// and staff on duty: RPF patrols (RPF Post built) and cleaners sweeping the concourse (one per hired cleaner, max 3)
+function staffSprite(row,x,y,moving,a){const f=moving?PFR[1+Math.floor(simT*5+x*.1)%3]:0,n=row+'_'+f;if(!spOk(n))return;const i=SP[n],h=15,w=h*i.naturalWidth/i.naturalHeight;
+ ctx.globalAlpha=a==null?1:a;ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,y+4,3.8,1.6,0,0,7);ctx.fill();ctx.drawImage(i,x-w/2,y+4.5-h,w,h);ctx.globalAlpha=1}
+const pingpong=(t,a,b)=>{const L=b-a,u=((t%(2*L))+2*L)%(2*L);return a+(u<L?u:2*L-u)};
+function drawStaff(){if(MIN)return;const t=simT*12;
+ if(S.rpf){staffSprite('rpf',pingpong(t,40,360),640,true);staffSprite('rpf',pingpong(t*.8+150,IL+50,IR-50),112,true)}
+ const nc=Math.min(3,S.cleaners||0);for(let i=0;i<nc;i++){const x=pingpong(t*.35+i*110,60,340),y=330+i*95;staffSprite('cleaner',x,y,true)}}
+function drawRoof(){if(MIN||!spOk('st_roof'))return;const z=cam.z==null?1:cam.z,a=Math.max(0,Math.min(1,(.62-z)/.15));if(!a)return;
+ ctx.globalAlpha=a;ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(10,212,390,480);const r=SP.st_roof,rh=400*r.naturalHeight/r.naturalWidth;ctx.drawImage(r,0,204,400,rh);
+ if(spOk('st_porch')){const p=SP.st_porch,ph=400*p.naturalHeight/p.naturalWidth;ctx.drawImage(p,0,204+rh-6,400,ph);const rest=692-(204+rh-6+ph);if(rest>0){ctx.fillStyle='#a45a3c';ctx.fillRect(4,204+rh-6+ph,392,rest)}}
+ box(W0/2-80,214,160,18,3,'rgba(17,22,26,.85)');txt(cityName(S.city).toUpperCase()+' JUNCTION',W0/2,226.5,10,'#ffd23f','center',700);ctx.globalAlpha=1}
+{const _dw=drawWeather;drawWeather=function(){try{drawStaff();drawRoof()}catch(e){}return _dw()}}

@@ -621,3 +621,9 @@ Rail Hub Tycoon is an advanced railway and platform management game for adults. 
 - a plain professional font.
 
 Some older sections of this guide still mention those features; they are no longer in the game.
+
+## Station art details
+
+- Zoom out past about 60% and the station roof and entrance porch appear over the ticket hall, labelled with the junction name; zoom in again to see inside.
+- With the RPF Post built, two RPF officers patrol the concourse and Platform 1. Each cleaner you hire (up to 3 shown) sweeps the hall.
+- Passengers play their walking animation only while they move; anyone queuing or waiting on a platform stands still.
