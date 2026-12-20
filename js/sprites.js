@@ -45,7 +45,7 @@ function spVeh(v){if(MIN)return false;let n,L,W2;
 // garden: heritage steam loco on its plinth
 {const _fn=fountain;fountain=function(x,y){if(!spOk('steam'))return _fn(x,y);spImg('steam',x-70,y,140,false,44);txt('Heritage steam loco',x,y+28,6.5,'#33691e','center',700)}}
 // platform amenities on both islands (benches, kiosk, clock, water booth, bins), kept clear of escalators and footbridges
-function amenityRow(yc){const xs=[],blk=[...(LAY.e||[]),...(typeof FB==='function'?FB():[])];const items=['bench','kiosk_open','clock','water','bench','bins','bench2','kiosk','bench','display'];let j=0;
+function amenityRow(yc){if(spOk('canopy_s'))return;const xs=[],blk=[...(LAY.e||[]),...(typeof FB==='function'?FB():[])];const items=['bench','kiosk_open','clock','water','bench','bins','bench2','kiosk','bench','display'];let j=0;
  for(let x=IL+50;x<IR-40;x+=58){if(blk.some(b=>Math.abs(b-x)<34))continue;const n=items[j++%items.length];if(!spOk(n))continue;const i=SP[n],h=n==='clock'?20:14,w=h*i.naturalWidth/i.naturalHeight;ctx.drawImage(i,x-w/2,yc-h/2,w,h)}}
 {const _fb2=footbridges;footbridges=function(){try{if(!MIN){amenityRow(118);if(S.plat3)amenityRow(-72)}}catch(e){}return _fb2()}}
 // forecourt: bus terminus (shelter + bus at the stand) and parking (bay tiles + parked cars by occupancy)
