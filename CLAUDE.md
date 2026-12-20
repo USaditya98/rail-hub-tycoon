@@ -99,6 +99,8 @@ Island 1 (y 70–140) serves P1/P2, island 2 (y −120 to −50) serves P3/P4; p
 
 ## Working conventions
 
+- **Audience: adults.** Rail Hub Tycoon is a management/simulation game for adult players. Keep tone, wording and visuals mature and realistic (Indian Railways operations, real numbers, plain language). Avoid childish elements: cartoon reward popups, confetti/bursts, excessive emoji, "Collect!"-style copy, gacha-like crates/gems, VIP sparkles. Prefer understated UI, clear data, and consequences that feel like real operations.
+
 - Edit with small targeted replacements in the relevant `js/` file (Python `str.replace` with an exact-count assert works well).
 - Watch for name clashes in the single scope: `RM` (reduced motion), `cars` (road cars), `TR` (train list), `S` (save), `STN` (train state labels in main.js), `person` (draw.js), `NB` (data.js), `.dot` CSS class (rail/tab badges), `FH`/`W0` (data.js), `fx` (particles), `HOME` (main.js) are taken.
 - Test on **one map (Mysuru, city 0) first**, only test other cities when asked. Quick check: load `index.html` in Playwright, wait ~10 s, fail on `pageerror`. Keep screenshots to a minimum.
