@@ -564,3 +564,5 @@ Build the **Maintenance depot** in the Trains tab and a loco shed appears west o
 | Auto-send at 70% wear | worn trains go to a free bay by themselves |
 
 Trains still wear half as fast once the depot is built.
+
+**Platform 1 both ways.** Platform 1 serves trains in both directions. About half its services arrive from the west on the eastbound main, cross over to Platform 1 and leave east. The rest come in from the east as before. Before Interlocking, eastbound P1 trains wait at the left home signal, so look on both sides for the "Tap to let in" bubble.

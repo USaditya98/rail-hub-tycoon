@@ -10,6 +10,6 @@ function curve(y,ty,side){const x0=side>0?IR:IL-THR,pts=[];for(let i=0;i<=THR;i+
  ctx.fillStyle=TH.bal;for(const [x,yc] of pts)ctx.fillRect(x,yc,4.5,60);ctx.fillStyle=TH.slp;for(const [x,yc] of pts)if(Math.round(x)%11<4)ctx.fillRect(x,yc+12,4,36);
  ctx.strokeStyle='#dfe4ea';ctx.lineWidth=2.5;for(const o of [17,43]){ctx.beginPath();pts.forEach(([x,yc],i)=>i?ctx.lineTo(x,yc+o):ctx.moveTo(x,yc+o));ctx.stroke()}}
 function yardCurves(){for(const [T,y,ty] of [[TD,-180,-50],[TA,140,10]]){if(!opened(T))continue;curve(y,ty,1);curve(y,ty,-1)}}
-const sigLineY=T=>mainOf(T.y0);
+const sigLineY=T=>mainOf(T.y0)+(T.p1e&&T.dir>0?-60:0);
 // distance along the curved track: the x reached after travelling L along the rail from x (cars keep their couplings on curves)
 function advance(y0,x,L){if(mainOf(y0)===y0)return x+L;const st=3;let s=0,cx=x,py=yardOff(y0,x);while(s<L){const ny=yardOff(y0,cx+st),seg=Math.hypot(st,ny-py);if(s+seg>=L)return cx+st*(L-s)/seg;s+=seg;cx+=st;py=ny}return cx}

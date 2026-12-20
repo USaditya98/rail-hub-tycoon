@@ -77,3 +77,9 @@ function ptkCard(){const P=PT(),o=PTK[P.p],nx=PTK[(P.p+1)%PTK.length];
 {const _items4=items;items=function(t){const a=_items4(t);if(t!=='station')return a;const i=a.findIndex(x=>x.id==='parking');a.splice(i>=0?i+1:a.length,0,ptkCard());return a}}
 // departures feed platform tickets
 {let lastSent=null;setInterval(()=>{try{if(startOn)return;if(lastSent==null)lastSent=S.sent||0;const d=(S.sent||0)-lastSent;lastSent=S.sent||0;for(let i=0;i<Math.min(d,4);i++)ptkDep();cxTick();if(SPEED>0)expTick(.25*SPEED)}catch(e){}},250)}
+
+// 5) Platform 1 works both ways: about half its services arrive from the west on main C, cross to B over the left crossover and
+//    run into P1 eastbound, then leave east crossing back to C (T.p1e, T.dir=1; offset T.yo −60 = C relative to B).
+{const _res=reserve;reserve=function(T){const r=_res(T);if(T===TA&&T.nx&&!T.xov&&T.sched!=null){const east=((Math.floor(T.sched)*7919)>>>0)%10<5&&!(typeof FRW!=='undefined'&&FRW&&FRW.T===TA);T.p1e=east;T.dir=east?1:-1}return r}}
+{const _tt=tickTrain;tickTrain=function(T,dt){_tt(T,dt);if(!T.p1e||!T.ty)return;const L=tlen(T.ty);
+ if(T.st==='in')T.yo=-60*(1-cl((T.x+L+160+XOL)/XOL,0,1));else if(T.st==='out')T.yo=-60*cl((T.x+L-(W0+160))/XOL,0,1);else if(T.st==='stop'||T.st==='closing')T.yo=0}}

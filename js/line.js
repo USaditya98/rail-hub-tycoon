@@ -14,10 +14,10 @@ function lineTick(dt){const now=NOW();
    for(const o of ahead){if(d<0){if(o.x<=T.gx+1)lim=Math.max(lim,o.x+o.L+GAP)}else{if(o.x>=T.gx-1)lim=Math.min(lim,o.x-GAP-L)}}
    T.gx=d<0?Math.max(lim,T.gx-v):Math.min(lim,T.gx+v);ahead.push({x:T.gx,L})}}
  for(let i=DEPG.length-1;i>=0;i--){const g=DEPG[i];g.v=Math.min(700,g.v+dt*45/(TF*TF));g.x+=g.dir*g.v*dt;if(g.dir<0?g.x<-tlen(g.ty)-LINE-80:g.x>W0+LINE+80)DEPG.splice(i,1)}}
-function lineDepart(T){if(T.ty)DEPG.push({T,ty:T.ty,x:T.x,v:Math.max(T.v||0,40),dir:T.dir,y0:T.y0,sched:T.sched})}
+function lineDepart(T){if(T.ty)DEPG.push({T,ty:T.ty,x:T.x,v:Math.max(T.v||0,40),dir:T.dir,y0:T.y0,yo:T.yo||0,sched:T.sched})}
 {const _dt=drawTrain;drawTrain=function(T){
-  if(T.st==='away'&&T.gx!=null&&T.nx){const d=T.gd||T.dir;_dt({st:'in',ty:T.nx,x:T.gx,y0:T.y0,yo:T.xov?T.xdy:0,dir:d,door:0,boarded:0,sched:T.sched});if(T.awaitRoute)tapBubble(T,d)}
-  for(const g of DEPG)if(g.T===T)_dt({st:'out',ty:g.ty,x:g.x,y0:g.y0,dir:g.dir,door:0,boarded:0,sched:g.sched});_dt(T)}}
+  if(T.st==='away'&&T.gx!=null&&T.nx){const d=T.gd||T.dir;_dt({st:'in',ty:T.nx,x:T.gx,y0:T.y0,yo:T.xov?T.xdy:T.p1e?-60:0,dir:d,door:0,boarded:0,sched:T.sched});if(T.awaitRoute)tapBubble(T,d)}
+  for(const g of DEPG)if(g.T===T)_dt({st:'out',ty:g.ty,x:g.x,y0:g.y0,yo:g.yo||0,dir:g.dir,door:0,boarded:0,sched:g.sched});_dt(T)}}
 function sigHead(x,y,a,lab){box(x-1,y+6,2,10,1,'#455a64');box(x-4,y-9,8,16,2,'#1b1b1b');circ(x,y-5,2.3,a==='red'?'#ff3b30':'#3a1010');circ(x,y,2.3,a==='yellow'?'#ffca28':'#3a3010');circ(x,y+5,2.3,a==='green'?'#39d98a':'#103a10');if(lab)txt(lab,x+6,y-4,6,'#e8f1f4','left',700)}
 function lineSignals(){const busy=d=>TR.some(U=>opened(U)&&U.dir===d&&U.st==='in'&&!(U.hold>0)&&!U.xov);
  for(const T of TR){if(!opened(T))continue;const d=T.dir,y=sigLineY(T)-2,off=(T===TA||T===TD)?(d<0?16:-16):0,clear=T.st==='in'&&!(T.hold>0)&&!T.xov&&!sigFailed(T),home=sigFailed(T)&&Math.floor(simT*2)%2?'yellow':clear?'green':'red';sigHead(homeX(d)+off,y,home,'H'+TNUM.get(T))}
