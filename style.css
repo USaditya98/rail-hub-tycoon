@@ -730,3 +730,54 @@ body{letter-spacing:-.005em}
 body:not(.desk) #moodB::before,body:not(.desk) #moodB.mood-g::before,body:not(.desk) #moodB.mood-r::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffb300;display:inline-block}
 body:not(.desk) #moodB.mood-g::before{background:#2fa86b}body:not(.desk) #moodB.mood-r::before{background:#e53935}
 body:not(.desk) #seaB b{display:inline!important;font-size:12.5px}
+/* ---------- operations hub ---------- */
+#hubT{display:none}
+body.desk #topbar{background:#101c22;border-bottom:1px solid #22343d}
+body.desk #hubT{display:flex;align-items:stretch;gap:0;min-width:0;flex:1 1 auto}
+body.desk #hubT .hs{display:flex;align-items:center;gap:10px;padding:0 16px;border-right:1px solid #22343d;color:#e8f0f3;min-width:0;white-space:nowrap}
+body.desk #hubT .hs:first-child{padding-left:6px}
+body.desk #hubT b{display:block;font-size:14px;font-weight:700;letter-spacing:.01em}
+body.desk #hubT small{display:flex;align-items:center;gap:6px;font-size:11px;color:#8fa6b0;font-weight:600;letter-spacing:.03em}
+body.desk #hubT em{font-style:normal;color:#5fe0a0;font-weight:600}body.desk #hubT em.neg{color:#ff8a80}
+body.desk #topbar .brand,body.desk #topbar #tbCity,body.desk #topbar #tbMoney{display:none!important}
+body.desk #topbar .grow{display:none}
+#zoom button.off{opacity:.5}
+/* left / right rails with labels */
+body.desk .rail button span{font-size:10.5px;line-height:1.15;text-align:center;white-space:normal;max-width:76px}
+body.desk #railL,body.desk #railR{overflow-y:auto}
+/* Research & Dev window */
+.hubWin{position:fixed;inset:0;z-index:40;background:rgba(10,20,26,.5);display:grid;place-items:center;padding:12px}
+.hubWin[hidden]{display:none}
+.hubWin .hw{background:#fff;color:#163a44;border-radius:12px;width:min(560px,100%);max-height:88vh;overflow:auto;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.hubWin .hh{display:flex;justify-content:space-between;align-items:center;font-size:17px}.hubWin .hh button{border:0;background:#eef2f3;border-radius:8px;width:30px;height:30px;font-size:18px;cursor:pointer}
+.hubWin .hm{font-size:12.5px;color:#5d7178;margin:4px 0 8px}
+.hubWin .hr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #edf1f2}
+.hubWin .hr small{display:block;color:#5d7178;font-size:12px;margin-top:2px}
+.hubWin .hr button{flex:none;border:0;border-radius:8px;background:#2f80ed;color:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 12px;min-width:96px;cursor:pointer}
+.hubWin .hr button[disabled]{background:#b0bec5;cursor:default}.hubWin .hr button.own{background:#2fa86b}
+/* Station Telemetry & Automation panel */
+#telem{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:4;width:min(980px,calc(100% - 24px));background:rgba(16,28,34,.96);color:#e3edf0;border:1px solid #2a3f49;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:11.5px}
+#telem[hidden]{display:none}
+#telem .th{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid #2a3f49;font-size:11.5px;letter-spacing:.06em}
+#telem .th button{border:0;background:none;color:#8fa6b0;font-size:16px;cursor:pointer}
+#telem .tg{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1.5fr;gap:0}
+#telem section{padding:8px 12px;border-right:1px solid #22343d;min-width:0}#telem section:last-child{border-right:0}
+#telem h4{margin:0 0 6px;font-size:10px;letter-spacing:.08em;color:#8fa6b0;font-weight:700}
+#telem .tpl{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+#telem .tp{display:flex;align-items:center;gap:6px}#telem .tp span{font-weight:700;width:18px}
+#telem .tp i{flex:1;font-style:normal;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#telem .tp i.oc{background:#b3261e;color:#fff}#telem .tp i.ar{background:#c98d00;color:#fff}#telem .tp i.em{background:#22343d;color:#8fa6b0}#telem .tp i.lk{background:#1a262c;color:#5d7178}
+#telem .ts{display:flex;justify-content:space-between;align-items:center;margin:3px 0}
+#telem .ts b{width:28px;height:15px;border-radius:9px;background:#3b4b53;position:relative;cursor:pointer;flex:none}
+#telem .ts b::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#cfd8dc;transition:left .15s}
+#telem .ts b.on{background:#2fa86b}#telem .ts b.on::after{left:15px;background:#fff}
+#telem .tt2 b{font-size:18px;color:#fff}#telem .tt2 small{display:block;color:#8fa6b0}
+#telem .tbar{height:6px;background:#22343d;border-radius:3px;margin:6px 0 3px;overflow:hidden}#telem .tbar i{display:block;height:100%;background:#2fa86b}
+#telem small{color:#8fa6b0}
+#telem .sgs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+#telem .sd{display:flex;align-items:center;gap:5px;font-weight:700}#telem .sd i{width:9px;height:9px;border-radius:50%;background:#3b4b53}
+#telem .sd i.grn{background:#39d98a;box-shadow:0 0 6px #39d98a}#telem .sd i.red{background:#ff3b30;box-shadow:0 0 6px #ff3b30}#telem .sd i.yel{background:#ffca28}
+#telem .tev ul{list-style:none;margin:0;padding:0}#telem .tev li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 0;color:#cfdde2}#telem .tev li b{color:#ffd23f;margin-right:4px}
+body.telOn #ann{bottom:150px!important}body.telOn.desk #scnBar{bottom:150px}
+body.telOn #mBar{display:none}
+@media(max-width:1200px){#telem .tg{grid-template-columns:1.3fr 1fr 1fr 1.4fr}#telem .tg section:nth-child(4){display:none}}
