@@ -101,10 +101,17 @@ hudOrder();
 // whole-map zoom: zoom out until the full line fits; ⤢ button toggles fit / previous view
 function zFit(){return view.s0?(view.w/(MXR-MXL+120))/view.s0:.5}
 (()=>{const z=$('zoom');if(!z)return;const b=document.createElement('button');b.type='button';b.id='bFit';b.title='Fit the whole map (F)';b.setAttribute('aria-label','Fit the whole map');b.textContent='⤢';z.insertBefore(b,$('zin')||null);let prev=null;
- const fit=()=>{if(prev){cam.z=prev.z;cam.x=prev.x;cam.y=prev.y;prev=null;b.classList.remove('on')}else{prev={z:cam.z,x:cam.x,y:cam.y};cam.z=zFit();cam.x=null;b.classList.add('on')}sfx('click')};
+ const fit=()=>{if(prev){camGo({z:prev.z,x:prev.x,y:prev.y});prev=null;b.classList.remove('on')}else{prev={z:cam.z,x:cam.x,y:cam.y};const z=zFit(),vw=view.w/(view.s0*z);camGo({z,x:(MXL+MXR)/2-vw/2});b.classList.add('on')}sfx('click')};
  b.addEventListener('click',e=>{e.stopPropagation();fit()});
  addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)))fit()})})();
 // desktop drawers: a visible close tab on the open panel's edge, and Esc closes them
 (()=>{for(const [id,side] of [['side','l'],['panel','r']]){const d=$(id);if(!d)continue;const x=document.createElement('button');x.type='button';x.className='drX drX'+side;x.textContent=side==='l'?'‹':'›';x.setAttribute('aria-label','Close panel');x.title='Close panel (Esc)';d.appendChild(x);
   x.addEventListener('click',e=>{e.stopPropagation();drawer(id,false)})}
  addEventListener('keydown',e=>{if(e.key==='Escape'&&DESK&&$('settings').hidden){const o=['panel','side'].filter(i=>$(i).classList.contains('open'));if(o.length){drawer(o[0],false);e.preventDefault()}}})})();
+
+// smooth camera: camGo({x,y,z}) glides there (ease-out, ~0.45 s); any drag/scroll/pinch on the map takes over at once
+let CAMG=null;
+function camGo(t){if(cam.x==null)cam.x=view.L;if(cam.z==null)cam.z=1;const from={x:cam.x,y:cam.y,z:cam.z};CAMG={from,to:{x:t.x??from.x,y:t.y??from.y,z:t.z??from.z},t0:performance.now(),d:450}}
+function camStep(){if(!CAMG)return;const g=CAMG,k=Math.min(1,(performance.now()-g.t0)/g.d),e=1-Math.pow(1-k,3);
+ cam.z=g.from.z+(g.to.z-g.from.z)*e;cam.x=g.from.x+(g.to.x-g.from.x)*e;cam.y=g.from.y+(g.to.y-g.from.y)*e;if(k>=1)CAMG=null}
+(()=>{const cv=$('cv');if(!cv)return;const stop=()=>{CAMG=null};cv.addEventListener('pointerdown',stop);cv.addEventListener('wheel',stop,{passive:true})})();

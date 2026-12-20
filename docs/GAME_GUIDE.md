@@ -607,4 +607,5 @@ Platforms start long enough for **4 coaches**. Buy **Platform extension** in the
 ## Desktop view
 
 - **Whole map:** **⤢** in the top bar (or the **F** key) zooms out to show the whole line, station and both ends. Press it again to go back. You can also scroll out that far yourself.
+- **Smooth camera:** Fit map, the phone jump bar, Show me and Show on map glide to their view instead of jumping; dragging or scrolling takes over at once.
 - **Side panels:** the Board (left) and the tabs panel (right) slide over the map. Close one with the **‹ / ›** tab on its edge, its rail icon, or **Esc**.

@@ -3,7 +3,7 @@
 // now: a train waiting for a manual route (clearRoute), or a non-stop express waiting for "Clear main line". The bottom panel starts
 // folded and folds again when the map is touched. Bigger text/buttons are in style.css under body.mob.
 const isMob=()=>!DESK&&innerWidth<900;
-function camTo(cx,cy){const w=view.R-view.L,h=view.B-view.T;cam.x=cx-w/2;if(cy!=null)cam.y=cy-h*.35}
+function camTo(cx,cy){const w=view.R-view.L,h=view.B-view.T;camGo({x:cx-w/2,y:cy!=null?cy-h*.35:undefined})}
 function mJump(k){if(k==='st')camTo(W0/2,60);else if(k==='w')camTo(IL-420,10);else if(k==='e')camTo(IR+420,10);else if(k==='d'&&S.depot)camTo((DEPR.x0+DEPR.x1)/2,220);sfx('click')}
 function mWait(){return TR.filter(T=>opened(T)&&T.awaitRoute&&T.nx).sort((a,b)=>(a.sched||0)-(b.sched||0))[0]}
 function mRender(){let el=$('mBar');const on=isMob()&&!startOn;document.body.classList.toggle('mob',on);if(!on){if(el)el.hidden=true;return}

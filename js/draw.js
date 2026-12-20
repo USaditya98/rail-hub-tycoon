@@ -126,7 +126,7 @@ function zoomAt(nz,sx,sy){const s=view.s,wx=cam.x+sx/s,wy=cam.y+(sy-view.top)/s;
 const w2s=(x,y)=>[view.ox+x*view.s,view.oy+y*view.s];
 function flyCoins(x,y,n){const [sx,sy]=w2s(x,y),sr=stage.getBoundingClientRect(),cr=$('cIco').getBoundingClientRect(),tx=cr.left-sr.left+8,ty=cr.top-sr.top+8;for(let i=0;i<n;i++)flyc.push({sx:sx+(Math.random()*60-30),sy:sy+(Math.random()*20-10),tx,ty,t:0,d:i*.05})}
 
-function draw(){
+function draw(){if(typeof camStep==='function')camStep();
  resize();const {s,d,L,R}=view,Tp=view.T,B=view.B,cw=R-L;
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,cv.width,cv.height);
  ctx.setTransform(d*s,0,0,d*s,d*view.ox,d*view.oy);

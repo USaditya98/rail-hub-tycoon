@@ -3,7 +3,7 @@
 let TUT=null;
 function TU(){if(!S.tut)S.tut={s:0,done:(S.sent||0)>3};return S.tut}
 const tutTrain=()=>TR.find(T=>opened(T)&&T.awaitRoute)||TR.find(T=>opened(T)&&T.st!=='away'&&!T.frt);
-function tutLook(){const T=tutTrain();if(!T)return;const x=T.gx!=null?T.gx:T.x,w=view.R-view.L;cam.x=x-w/2;if(typeof save==='function')save()}
+function tutLook(){const T=tutTrain();if(!T)return;const x=T.gx!=null?T.gx:T.x,w=view.R-view.L;camGo({x:x-w/2});if(typeof save==='function')save()}
 const TSTEP=[
  {h:'Welcome, Station Master',p:()=>`You run ${(TH&&TH.name)||'this station'}. Trains follow a fixed timetable. You earn from tickets (each passenger pays once at the desk or gate), shops and parking.`,next:1},
  {h:'Time and money',p:()=>'1 real second = 1 game minute. The top bar shows the clock, your coins and Profit / min. Tap Profit / min any time to see where money comes from and goes.',next:1},

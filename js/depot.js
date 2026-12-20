@@ -101,7 +101,7 @@ function depRender(){const w=$('depWin');if(!w||w.hidden)return;const d=DEP(),{r
 function depAct(e){const b=e.target.closest('[data-a]'),w=$('depWin');if(!b){if(e.target===w){w.hidden=true}return}const a=b.dataset.a,k=b.dataset.k,d=DEP();
  if(a==='auto'){setTimeout(()=>{d.auto=b.checked?1:0;save()},0);return}e.preventDefault();
  if(a==='x'){w.hidden=true;return}
- if(a==='go'){cam.x=DEPR.x0+20;cam.y=60;w.hidden=true;return}
+ if(a==='go'){camGo({x:DEPR.x0+20,y:60});w.hidden=true;return}
  if(a==='lv'&&d.lv<3){const c=DUP[d.lv].c*cityM();if(S.coins<c){toast('Not enough coins');return}S.coins-=c;d.lv++;sfx('unlock');toast('Depot: '+DUP[d.lv-1].n+' built')}
  if(a==='w'&&!d.wash){const c=25000*cityM();if(S.coins<c){toast('Not enough coins');return}S.coins-=c;d.wash=1;sfx('unlock');toast('Wash plant built')}
  if(k){const cur=tStat(k);if(a!=='r'&&cur==='run'&&runningN()<=1){toast('Keep at least one train in service');return}
