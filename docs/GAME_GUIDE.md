@@ -576,5 +576,6 @@ Trains still wear half as fast once the depot is built.
 
 ## Trips, trains and routes
 
+- **Train numbers:** the first digits show the type (66xxx suburban/MEMU, 56xxx passenger, 16xxx express, 12xxx superfast, 20xxx premium, 52xxx hill train, 04xxx special). Each trip of the day adds 2 (66501, 66503…), and the same number is the same trip at the same time every day. Trips you add in Custom mode get the next free number.
 - **Trains and trips:** each train you own (a rake) runs many **trips** a day, and every trip has its own train number (odd numbers, as on Indian Railways). The Daily timetable says how many trips a day are run by how many trains you own. Tap a train's chip to see only its trips; each row shows "trip n of m".
 - **Real routes:** every city has its own real destinations. Suburban and local trains go to nearby places (for Mysuru: Bengaluru, Mandya, Chamarajanagar, Hassan, Arsikere). Expresses go long-distance (Chennai, Talguppa, Shivamogga, Mangaluru, Tirupati, Varanasi, Ajmer, Dharwad). Most trips start at your station, as at a real terminal; some are through trains.

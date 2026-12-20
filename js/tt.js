@@ -3,7 +3,8 @@
 const TT=()=>S.tt2||(S.tt2={mode:'auto',list:[]});
 let ttAuto=[],ttSig='',ttMap=new Map();
 const md=m=>((Math.round(m)%1440)+1440)%1440;
-function ttBuild(){const o=OPS(),f=fleet(),plats=TR.filter(opened),day=dayN()*1440;if(!f.length||!plats.length)return [];
+function ttBuild(){const o=OPS(),f=fleet(),plats=TR.filter(opened),day=(()=>{const d=dayN();for(let i=0;i<7;i++)if(!weekend((d+i)*1440+600))return (d+i)*1440;return d*1440})();// fixed weekday pattern: same trips and numbers every day
+if(!f.length||!plats.length)return [];
  const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440,raw=[];let n=0;
  plats.forEach((T,pi)=>{let m=a+2+pi*4;while(m<a+span-3){const ty=f[n%f.length];n++;raw.push({k:ty.k,dep:md(m),pl:TNUM.get(T),o:m});m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait*period(day+m).hw),18)}});
  raw.sort((x,y)=>x.o-y.o);const keep=o.day>0?raw.slice(0,o.day):raw,cnt={},here=cityName(S.city),cs=cityRoutes().far;
