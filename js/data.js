@@ -67,7 +67,7 @@ function applyLayout(i){if(LI===i)return;LI=i;LAY=LAYOUTS[i];for(const o of ROOM
  buildGrid();seedLitter();PC.clear();if(typeof resetSim==='function'&&TA)resetSim()}
 function nearestFree(c,r){if(!grid[r*GW+c])return [c,r];for(let k=1;k<10;k++)for(let dr=-k;dr<=k;dr++)for(let dc=-k;dc<=k;dc++){if(Math.max(Math.abs(dc),Math.abs(dr))!==k)continue;const nc=c+dc,nr=r+dr;if(nc>=0&&nr>=0&&nc<GW&&nr<GH&&!grid[nr*GW+nc])return [nc,nr]}return [c,r]}
 function lineFree(x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(d/3)),[sc,sr]=cellOf(x1,y1),[ec,er]=cellOf(x2,y2);for(let k=1;k<n;k++){const x=x1+(x2-x1)*k/n,y=y1+(y2-y1)*k/n;if(y<212||y>690||x<5||x>395)return false;const [c,r]=cellOf(x,y);if((c===sc&&r===sr)||(c===ec&&r===er))continue;if(grid[r*GW+c])return false}return true}
-const ncars=ty=>ty&&ty.cars||3,tlen=ty=>ncars(ty)*127-4,stopX=T=>T.dir<0?10:10-(ncars(T.ty)-3)*127;
+const ncars=ty=>Math.min(ty&&ty.cars||3,typeof platCap==='function'&&!(ty&&ty.special)?platCap():99),tlen=ty=>ncars(ty)*127-4,stopX=T=>{const L=tlen(T.ty);if(T.dir<0)return 10+L<=IR-10?10:Math.max(IL+10,IR-10-L);const F=387;return F-L>=IL+10?F-L:Math.min(IR-10,IL+10+L)-L};
 const NB=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
 function astar(sc,sr,gc,gr){const N=GW*GH,g=new Float32Array(N).fill(1e9),par=new Int32Array(N).fill(-1),done=new Uint8Array(N),s=sr*GW+sc,t=gr*GW+gc;g[s]=0;
  const hf=i=>{const dx=Math.abs(i%GW-gc),dy=Math.abs(((i/GW)|0)-gr);return Math.max(dx,dy)+.414*Math.min(dx,dy)};

@@ -3,8 +3,8 @@
 // S.dep {lv 1–3 = repair bays, wash, auto}. Trains in maintenance (tcfg st 'maint') take a bay (first `lv`, others queue) and repair
 // at 3×DREP[lv] %/game min (replaces maintTick); parked trains ('depot') and, outside service hours, idle trains stand in the sidings.
 // Wash plant: small mood lift. Auto-maintenance sends running trains at ≥70% wear when a bay is free. Window #depWin (tap the depot).
-const DX0=-1470,DLX=-720,DREP=[1,1.6,2.4];
-const DEPR={x0:-1500,x1:-740,y0:100,y1:520};
+let DX0=-1470,DLX=-720;const DREP=[1,1.6,2.4];
+let DEPR={x0:-1500,x1:-740,y0:100,y1:520};
 function DEP(){if(!S.dep)S.dep={lv:1,wash:0,auto:0};return S.dep}
 const owned=()=>allTrains().filter(t=>!t.cost||S.fleet[t.k]);
 function depPlan(){const d=DEP(),mv=k=>ECS.some(e=>e.k===k)||ECSQ.some(q=>q.k===k&&q.kind==='in');
@@ -24,8 +24,8 @@ function depTick(){if(!S.depot||!SPEED)return;const d=DEP();if(d.wash&&svcOpen()
 // Track layer (drawn before main B via the track() wrapper, so it never covers trains): yard ground, lead off main B, straight ladder,
 // 5 lines DSY: 0–1 stabling (1 has the wash plant), 2–3 pit lines (bays 1–2), 4 sick line with crane (bay 3); shed floor, pits, walkways.
 // Top layer (outsideDecor): rakes, shed walls/columns/trusses, crane, wash gantry, OHE masts, buffers, buildings, fence.
-const DY=[185,235,285,335,385],DBAY=[2,3,4],DG=14,SH={x0:-1430,x1:-1110,y0:258,y1:412};
-const LAD0=[-900,150],LAD1=[-1030,362],lx=y=>LAD0[0]+(y-LAD0[1])*(LAD1[0]-LAD0[0])/(LAD1[1]-LAD0[1]);
+const DY=[185,235,285,335,385],DBAY=[2,3,4],DG=14;let SH={x0:-1430,x1:-1110,y0:258,y1:412};
+let LAD0=[-900,150],LAD1=[-1030,362];const lx=y=>LAD0[0]+(y-LAD0[1])*(LAD1[0]-LAD0[0])/(LAD1[1]-LAD0[1]);
 // all paths drawn in three passes (ballast, sleepers, rails) so no path's ballast covers another path's rails
 function railPaths(list,g){const P=typeof ballastPat==='function'&&!MIN?ballastPat():null;ctx.lineJoin='round';ctx.lineCap='round';
  const nrm=(pts,i)=>{const n=pts.length,[a,b]=pts[Math.min(n-1,i+1)],[p,q]=pts[Math.max(0,i-1)],dx=a-p,dy=b-q,l=Math.hypot(dx,dy)||1;return [-dy/l,dx/l]};
@@ -74,10 +74,10 @@ function drawDepot(){if(!S.depot||view.R<DEPR.x0||view.L>DEPR.x1+80)return;const
  ['Pit 1','Pit 2','Sick line'].forEach((n,i)=>{const on=i<d.lv,y=DY[DBAY[i]];box(x1+4,y-12,38,9,2,on?'rgba(19,35,43,.85)':'rgba(120,144,156,.8)');txt(n+(on?'':' 🔒'),x1+23,y-5.5,5.5,on?'#ffe082':'#eceff1','center',700)});
  box(x0,y0-22,150,13,3,'#13232b');const tag=(typeof STCODE==='object'&&STCODE[cityName(S.city)])||'';txt('LOCO SHED'+(tag?' · '+tag:''),x0+75,y0-12.5,7,'#ffd23f','center',700);
  // fuel tanks + sand house between the main line and the yard
- if(!MIN){for(let i=0;i<2;i++){box(-1460+i*40,112,34,20,8,'#cfd8dc','#90a4ae',1);txt('HSD',-1443+i*40,125,5.5,'#455a64','center',700)}box(-1370,112,46,22,3,'#bcaaa4','#8d6e63',1);txt('Sand',-1347,126,5.5,'#4e342e','center',700)}
+ if(!MIN){for(let i=0;i<2;i++){box((DEPR.x0+40)+i*40,112,34,20,8,'#cfd8dc','#90a4ae',1);txt('HSD',(DEPR.x0+57)+i*40,125,5.5,'#455a64','center',700)}box((DEPR.x0+130),112,46,22,3,'#bcaaa4','#8d6e63',1);txt('Sand',(DEPR.x0+153),126,5.5,'#4e342e','center',700)}
  // office + stores below the yard
- box(-1480,440,140,60,5,MIN?'#e2e5e3':'#d7ccc8','#8d6e63',1.5);box(-1480,440,140,11,3,MIN?'#cfd5d2':'#a1887f');txt('Depot office',-1410,448,6.5,'#fff','center',700);for(let i=0;i<5;i++)box(-1470+i*26,460,15,12,2,'#90caf9');box(-1418,480,18,20,2,'#6d4c41');
- box(-1320,450,90,46,4,MIN?'#e2e5e3':'#cfd8dc','#78909c',1.2);txt('Stores',-1275,477,6.5,'#455a64','center',700);
+ box((DEPR.x0+20),440,140,60,5,MIN?'#e2e5e3':'#d7ccc8','#8d6e63',1.5);box((DEPR.x0+20),440,140,11,3,MIN?'#cfd5d2':'#a1887f');txt('Depot office',(DEPR.x0+90),448,6.5,'#fff','center',700);for(let i=0;i<5;i++)box((DEPR.x0+30)+i*26,460,15,12,2,'#90caf9');box((DEPR.x0+82),480,18,20,2,'#6d4c41');
+ box((DEPR.x0+180),450,90,46,4,MIN?'#e2e5e3':'#cfd8dc','#78909c',1.2);txt('Stores',(DEPR.x0+225),477,6.5,'#455a64','center',700);
  txt('Tap to open the depot',(DEPR.x0+DEPR.x1)/2-30,512,7,'#37474f','center',600)}
 {const _od=outsideDecor;outsideDecor=function(){_od();try{drawDepot()}catch(e){}}}
 // clear trees from the depot yard once built
@@ -119,7 +119,7 @@ setInterval(()=>{try{if(startOn)return;depTrees();depTick();depRender()}catch(e)
 // along the lead). 'out': the reverse, ending at the station. Night: at service close running trains stable here (S.stab), and run out
 // when service opens. One ECS on the main line at a time; it waits for westbound departures/images/ghosts and the eastbound P1 move,
 // and those wait for it (tickTrain wrapper).
-const ECS=[],ECSQ=[],SLOT=new Map(),EX0=-120;
+const ECS=[],ECSQ=[],SLOT=new Map();let EX0=-120;
 const STAB=()=>S.stab||(S.stab={});
 const ecsLen=t=>(Math.min(6,ncars(t))+1)*127;
 function ecsPath(slot){const g=depGeo(),y=DY[slot],m=seg([EX0,40],[DLX,40],8),lad=seg(LAD0,g.J[slot],6),cn=g.conn[slot].slice().reverse(),sd=seg([g.xe[slot],y],[DX0+10,y],8);
@@ -131,7 +131,7 @@ const dIn=(e,d)=>e.kind==='in'?d:e.P.L-d;
 function ecsOnMain(e){const L=ecsLen(e.t);if(e.kind==='in')return e.s>0&&e.s-L<e.P.lEnd;const f=e.P.L-e.s;return f<e.P.lEnd&&e.s-L<e.P.L&&e.go2}
 const anyOnMain=()=>ECS.some(ecsOnMain);
 function westBusy(a,b){return TR.some(U=>opened(U)&&U.ty&&U.dir<0&&!U.frt&&U.st==='out'&&U.x<b&&U.x+tlen(U.ty)>a)||DEPG.some(g=>g.dir<0&&g.x<b&&g.x+tlen(g.ty)>a)}
-const p1Busy=()=>TA.p1e&&((TA.st==='in'&&TA.ty&&TA.x+tlen(TA.ty)>P1W[0]-5&&TA.x<-300)||(TA.st==='away'&&TA.gx!=null));
+const p1Busy=()=>TA.p1e&&((TA.st==='in'&&TA.ty&&TA.x+tlen(TA.ty)>P1W[0]-5&&TA.x<IL-220)||(TA.st==='away'&&TA.gx!=null));
 function freeSlot(maint){const {sid}=depPlan(),used=new Set(ECS.filter(e=>e.kind==='in').map(e=>e.slot));const ok=j=>!sid[j]&&!used.has(j);
  const d=DEP(),bays=DBAY.slice(0,d.lv);return (maint?bays.concat([0,1,4,3,2]):[0,1,4,3,2]).find(ok)}
 function ecsQueue(k,kind,why){if(!S.depot||ECSQ.some(q=>q.k===k&&q.kind===kind)||ECS.some(e=>e.k===k&&e.kind===kind))return;
@@ -169,5 +169,5 @@ function ecsWatch(){if(!S.depot)return;for(const t of owned()){const st=tStat(t.
 {const _lt2=lineTick;lineTick=function(dt){_lt2(dt);try{ecsWatch();ecsTick(dt)}catch(e){}}}
 {const _df2=drawFreight;drawFreight=function(T){_df2(T);if(T===TA)try{ecsDraw()}catch(e){}}}
 {const _tx2=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx2(T,dt);if(!ECS.length)return;
- const hold=(T.dir<0&&T!==TA||T===TA&&!T.p1e)&&T.st==='out'&&T.x<-40&&T.x>-110&&anyOnMain()||T===TA&&T.p1e&&T.st==='in'&&T.ty&&T.x+tlen(T.ty)<=P1W[0]+8&&anyOnMain();
+ const hold=(T.dir<0&&T!==TA||T===TA&&!T.p1e)&&T.st==='out'&&T.x<IL+40&&T.x>IL-30&&anyOnMain()||T===TA&&T.p1e&&T.st==='in'&&T.ty&&T.x+tlen(T.ty)<=P1W[0]+8&&anyOnMain();
  if(hold){T.x=px;if(T.v)T.v=Math.min(T.v,10)}}}

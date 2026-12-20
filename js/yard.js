@@ -1,7 +1,7 @@
 // ---------- yard layout: double-track main line outside the station, 4 platform tracks inside ----------
 // Mains: B (westbound, platforms 1+2 enter from the right) and C (eastbound, platforms 3+4 enter from the left) run the whole map.
 // Outer tracks A and D exist only inside the station (IL..IR) and curve onto the mains through the throat (THR long).
-const PEND=80,THR=560,IL=-PEND,IR=W0+PEND;
+const PEND=80,THR=560;let IL=-PEND,IR=W0+PEND;
 const ease=t=>t*t*(3-2*t);
 const mainOf=y0=>y0===TA.y0?TB.y0:y0===TD.y0?TC.y0:y0;
 function yardOff(y0,x){const d=mainOf(y0)-y0;if(!d)return 0;const t=x>IR?(x-IR)/THR:x<IL?(IL-x)/THR:0;return d*ease(cl(t,0,1))}

@@ -589,3 +589,8 @@ Trains still wear half as fast once the depot is built.
 - **Trip limit:** the most trips you can run in one day is 45, plus 5 for every station level above 1, plus 10 for every grade above NSG-6. The timetable header shows your busiest day against the limit. (The old "Trains per day" and "Train frequency" settings are gone: the timetable is yours.)
 - **Trains and trips:** each train you own (a rake) runs many **trips** a day, and every trip has its own train number (odd numbers, as on Indian Railways). The Daily timetable says how many trips a day are run by how many trains you own. Tap a train's chip to see only its trips; each row shows "trip n of m".
 - **Real routes:** every city has its own real destinations. Suburban and local trains go to nearby places (for Mysuru: Bengaluru, Mandya, Chamarajanagar, Hassan, Arsikere). Expresses go long-distance (Chennai, Talguppa, Shivamogga, Mangaluru, Tirupati, Varanasi, Ajmer, Dharwad). Most trips start at your station, as at a real terminal; some are through trains.
+
+
+## Platform extension
+
+Platforms start long enough for **4 coaches**. Buy **Platform extension** in the Station tab to lengthen every platform by 2 coaches at each end: **8**, then **12**, then **16** coaches. The curves, signals, crossovers and depot move out with them. A train with more coaches than the platforms can hold runs with only as many coaches as fit (the card lists which trains are cut short) until you extend.

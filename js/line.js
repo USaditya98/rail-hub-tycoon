@@ -1,7 +1,7 @@
 // ---------- long line: extended map, approach/departure along the line, home + distant signals ----------
 // Timetable timing is unchanged: trains become real (st 'in') at the home signal; before that an approach image runs
 // along the line (T.gx), and after leaving a departure image (DEPG) runs out to the end of the map.
-const LINE=1500,MXL=-1600,MXR=2000,LHOME=680,DIST=1150,APPW=1.3;
+let LINE=1500,MXL=-1600,MXR=2000,LHOME=680,DIST=1150;const APPW=1.3;
 const DEPG=[],GAP=40;
 const homeX=d=>d<0?W0+LHOME-10:-LHOME+10,distX=d=>d<0?W0+DIST:-DIST;
 function lineTick(dt){const now=NOW();

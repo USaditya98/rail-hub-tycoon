@@ -62,7 +62,7 @@ function coachCode(y,i,NC){const k=y&&y.k;if(!y||y.special||k==='heritage'||k===
  box(x+47,Y+22,28,9,2,'rgba(20,30,40,.78)');txt(c,x+61,Y+29,c.length>4?5.5:6.5,c==='LADIES'?'#ffb3d1':/^(A\d|H\d|E\d|FIRST)$/.test(c)?'#ffe27a':'#ffffff','center')}}
 function coachBoards(){if(view.s<.45)return;const now=NOW();
  for(const T of TR){if(!opened(T)||T.frt)continue;const show=T.st==='in'||T.st==='stop'||T.st==='closing'||(T.st==='away'&&T.nx&&T.dep!=null&&T.dep-now<(T.nx.dwell||8)+16);if(!show)continue;
-  const y=T.st==='away'?T.nx:T.ty;if(!y)continue;const NC=ncars(y),sx=T.dir<0?10:10-(NC-3)*127,up=T.y0===140||T.y0===-50,by=up?T.y0-13:T.y0+64;
+  const y=T.st==='away'?T.nx:T.ty;if(!y)continue;const NC=ncars(y),sx=stopX({dir:T.dir,ty:y}),up=T.y0===140||T.y0===-50,by=up?T.y0-13:T.y0+64;
   for(let k=0;k<NC;k++){const cx=sx+k*127+61;if(cx<IL+10||cx>IR-10)continue;const i=T.dir<0?k:NC-1-k,c=coachCode(y,i,NC);
    box(cx-13,by,26,9,2,'#11161a');txt(c,cx,by+7,c.length>4?5:6,'#ffb300','center')}}}
 {const _fb=footbridges;footbridges=function(){coachBoards();return _fb()}}
@@ -82,7 +82,7 @@ function ptkCard(){const P=PT(),o=PTK[P.p],nx=PTK[(P.p+1)%PTK.length];
 //    (where B is still straight, before loop A branches off), run into P1 eastbound, then leave east: loop A rejoins B and the
 //    crossover P1E takes them back to C. Every coach follows the rails (trkOff = yardOff + p1Off per x). The eastbound home signal
 //    stands west of P1W; approach images stop there (lineTick wrapper). Crossovers are interlocked with westbound trains (xBlock).
-const P1W=[-1010,-1010+XOL],P1E=[1050,1050+XOL];
+let P1W=[-1010,-1010+XOL],P1E=[1050,1050+XOL];
 function p1Off(x){if(x<=P1W[0])return -60;if(x<P1W[1])return -60*(1-ease((x-P1W[0])/XOL));if(x<=P1E[0])return 0;if(x<P1E[1])return -60*ease((x-P1E[0])/XOL);return -60}
 function trkOff(T,x){return yardOff(T.y0,x)+(T.p1e?p1Off(x):0)}
 {const _res=reserve;reserve=function(T){const r=_res(T);if(T===TA&&T.nx&&!T.xov&&T.sched!=null){const east=((Math.floor(T.sched)*7919)>>>0)%10<5&&!(typeof FRW!=='undefined'&&FRW&&FRW.T===TA);T.p1e=east;T.dir=east?1:-1}return r}}
@@ -97,14 +97,14 @@ const occ=(x,L,a,b)=>x<b&&x+L>a;
 const westOn=(a,b,sts)=>TR.some(U=>U!==TA&&opened(U)&&U.ty&&U.dir<0&&!U.frt&&sts.includes(U.st)&&occ(U.x,tlen(U.ty),a,b));
 const westImg=(a,b)=>TR.some(U=>U.st==='away'&&U.gx!=null&&U.nx&&(U.gd||U.dir)<0&&occ(U.gx,tlen(U.nx),a,b));
 const westGhost=(a,b)=>DEPG.some(g=>g.dir<0&&occ(g.x,tlen(g.ty),a,b));
-const p1West=()=>TA.p1e&&TA.ty&&TA.st==='in'&&occ(TA.x,tlen(TA.ty),P1W[0]-5,-300);
-const p1East=()=>TA.p1e&&TA.ty&&TA.st==='out'&&occ(TA.x,tlen(TA.ty),760,P1E[1]+5);
+const p1West=()=>TA.p1e&&TA.ty&&TA.st==='in'&&occ(TA.x,tlen(TA.ty),P1W[0]-5,IL-220);
+const p1East=()=>TA.p1e&&TA.ty&&TA.st==='out'&&occ(TA.x,tlen(TA.ty),IR+280,P1E[1]+5);
 function xBlock(T){if(!T.ty||!opened(T))return false;const L=tlen(T.ty);
  if(T===TA&&T.p1e&&T.dir>0){
-  if(T.st==='in'&&T.x+L<=P1W[0]+8)return westOn(P1W[0]-20,-60,['out'])||westGhost(P1W[0]-20,-60);
-  if(T.st==='out'&&T.x+L<=770&&T.x+L>=700)return westOn(740,P1E[1]+80,['in'])||westImg(740,P1E[1]+160)}
+  if(T.st==='in'&&T.x+L<=P1W[0]+8)return westOn(P1W[0]-20,IL+20,['out'])||westGhost(P1W[0]-20,IL+20);
+  if(T.st==='out'&&T.x+L<=IR+290&&T.x+L>=IR+220)return westOn(IR+260,P1E[1]+80,['in'])||westImg(IR+260,P1E[1]+160)}
  if(T!==TA&&T.dir<0){
-  if(T.st==='out'&&T.x<-40&&T.x>-110)return p1West()||(TA.p1e&&TA.st==='away'&&TA.gx!=null&&TA.gx+tlen(TA.nx||TA.ty)>P1W[0]-10);
+  if(T.st==='out'&&T.x<IL+40&&T.x>IL-30)return p1West()||(TA.p1e&&TA.st==='away'&&TA.gx!=null&&TA.gx+tlen(TA.nx||TA.ty)>P1W[0]-10);
   if(T.st==='in'&&T.x<=P1E[1]+60&&T.x>P1E[1]-20)return p1East()}
  return false}
 {const _tx=tickTrain;tickTrain=function(T,dt){const px=T.x;_tx(T,dt);if(T.p1e)T.yo=0;if((T.st==='in'||T.st==='out')&&xBlock(T)){T.x=px;if(T.v)T.v=Math.min(T.v,10);T.xWait=(T.xWait||0)+dt}else T.xWait=0}}
