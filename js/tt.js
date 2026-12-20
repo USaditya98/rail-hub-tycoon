@@ -11,7 +11,9 @@ if(!f.length||!plats.length)return [];
  const near=cityRoutes().loc;return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=loc?near:cs,to=ty.to||pool[(i*3+1)%pool.length],oth=loc?near.filter(n=>n!==to):near.includes(to)?cs:near;let fr=ty.from||(i%5<3||!oth.length?here:oth[(i*7+4)%oth.length]);if(fr===to)fr=here;
   return {no:String((TNB[s.k]||11001)+2*(c-1)).padStart(5,'0'),k:s.k,dep:s.dep,pl:s.pl,from:fr,to}}).sort((x,y)=>x.dep-y.dep)}
 function ttList(){const t=TT();if(t.mode==='custom')return t.list;const o=OPS(),sig=[fleet().map(x=>x.k).join(),TR.filter(opened).length,Math.round(interval()*10),o.a,o.b,o.day,o.f,TF].join('|');
- if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}return ttAuto}
+ if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}
+ // manual timetable only: the automatic list is used once as a starter, then it is the player's own list
+ if(ttAuto.length){t.list=ttAuto.map(s=>({...s}));t.mode='custom';return t.list}return ttAuto}
 const svcAt=(ty,sched)=>{if(!ty||sched==null)return null;const l=ttList();if(TT().mode==='custom')return l.find(s=>s.k===ty.k&&s.dep===md(sched));return ttMap.get(ty.k+'@'+md(sched))};
 const tyOf=k=>allTrains().find(t=>t.k===k);
 const done=()=>S.ttDone||(S.ttDone={});
@@ -40,11 +42,12 @@ function ttFillAdd(){const own=fleet(),here=cityName(S.city),cs=cityRoutes().all
 let TTF='';
 function ttRender(){const t=TT(),l=ttList();for(const b of document.querySelectorAll('#ttMode button'))b.setAttribute('aria-pressed',b.dataset.v===t.mode);
  const live=s=>{const ty=tyOf(s.k);return ty&&!(tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))},per={};l.forEach(s=>{if(live(s))per[s.k]=(per[s.k]||0)+1});const nT=Object.keys(per).length,nTr=Object.values(per).reduce((a,b)=>a+b,0);
- $('ttbN').innerHTML='<b>'+nTr+' trips a day</b> by <b>'+nT+' train'+(nT===1?'':'s')+'</b> you own'+(t.mode==='auto'?' · built from your upgrades':' · your own timetable');
- let fl=$('ttFil');if(!fl){fl=document.createElement('div');fl.id='ttFil';const tb=$('ttbRows').closest('table');tb.parentNode.insertBefore(fl,tb);fl.addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;TTF=c.dataset.k;sfx('click');ttRender()})}
+ $('ttbN').innerHTML='<b>'+nTr+' trips a day</b> by <b>'+nT+' train'+(nT===1?'':'s')+'</b> you own'+' · your own timetable';
+ let fl=$('ttFil');if(!fl){fl=document.createElement('div');fl.id='ttFil';const tb=$('ttbRows').closest('table');tb.parentNode.insertBefore(fl,tb);fl.addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.a==='fill'){ttFill(TTF);return}if(c.dataset.a==='clr'){const l=ttCustom(),n0=l.length;for(let i=l.length-1;i>=0;i--)if(l[i].k===TTF)l.splice(i,1);toast('Removed '+(n0-l.length)+' trips');sig='';ttRender();return}TTF=c.dataset.k;sfx('click');ttRender()})}
  if(TTF&&!l.some(s=>s.k===TTF))TTF='';const ks=[...new Set(l.map(s=>s.k))];
- fl.innerHTML='<p class="ttx">Each row is one <b>trip</b>. A train you own runs several trips a day, and every trip gets its own number (odd numbers, as on Indian Railways). Tap a train to see only its trips.</p>'+
-  '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+(off?' (parked)':'')+'</button>'}).join('');
+ const own=fleet().map(t=>t.k);for(const k of own)if(!ks.includes(k))ks.push(k);
+ fl.innerHTML='<p class="ttx">Each row is one <b>trip</b>. A train you own runs several trips a day, and every trip gets its own number (odd numbers, as on Indian Railways). The timetable only changes when you add or remove trips. Tap a train to see only its trips.</p>'+
+  '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+(off&&n?' (parked)':'')+'</button>'}).join('')+'<span class="ttact"><button type="button" data-a="fill">＋ Fill free slots'+(TTF?' for '+((tyOf(TTF)||{}).name||''):'')+'</button>'+(TTF?'<button type="button" data-a="clr">Remove all its trips</button>':'')+'</span>';
  const idx={},tot={};l.forEach(s=>tot[s.k]=(tot[s.k]||0)+1);
  $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const off=!live(s);return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+'</small></td><td>'+s.from+' → '+s.to+'</td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
 function ttCustom(){const t=TT();if(t.mode!=='custom'){t.list=ttList().map(s=>({...s}));t.mode='custom'}return t.list}
@@ -109,3 +112,16 @@ for(const id of ['ttbox','netbox','sigbox'])$(id).addEventListener('click',e=>{i
 // delay refund: 5 min grace, then 5% of the fares on board per extra minute, at most 50%; booked as negative ticket income
 function delayRefund(T){const late=T.delay||0,pct=Math.min(.5,Math.max(0,late-5)*.05),f=T.fares||0;T.fares=0;if(!pct||!f)return;const a=Math.min(S.coins,f*pct);if(!(a>0))return;
  S.coins-=a;S.earned-=a;S.life-=a;log.push([simT,-a,0]);S.refunds=(S.refunds||0)+a;if(pops.length<40)pops.push({x:200,y:T.y0+24,s:'−'+fmt(a)+' delay refund ('+Math.round(pct*100)+'%)',t:0,c:'#ff8a65'})}
+
+// fill free platform slots with trips for one train (or every train in service), spaced like a normal timetable
+function ttFill(k){const l=ttCustom(),o=OPS(),types=fleet().filter(t=>!k||t.k===k),plats=TR.filter(opened);if(!types.length){toast('That train is not in service');return}
+ const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440;let added=0,n=0;
+ plats.forEach((T,pi)=>{const pl=TNUM.get(T);let m=a+2+pi*4;while(m<a+span-3){const ty=types[n%types.length],dep=md(m);
+  if(!ttBusy(l,pl,dep,ty)&&!(o.day>0&&l.length>=o.day)){const R=cityRoutes(),loc=ty.k==='commuter'||ty.local,pool=loc?R.loc:R.far,to=ty.to||pool[(l.length*3+1)%pool.length]||R.all[0],nums=l.filter(s=>s.k===ty.k).map(s=>+s.no);
+   l.push({no:String(nums.length?Math.max(...nums)+2:(TNB[ty.k]||11001)).padStart(5,'0'),k:ty.k,dep,pl,from:ty.from||cityName(S.city),to});added++;n++}
+  m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait),18)}});
+ l.sort((x,y)=>x.dep-y.dep);sfx(added?'buy':'click');toast(added?'Added '+added+' trips':'No free slots left on your platforms');sig='';ttRender()}
+// reminders: a train in service or an open platform with no trips
+{const W=new Set();setInterval(()=>{try{if(startOn||TT().mode!=='custom')return;const l=TT().list;
+ for(const t of fleet())if(!l.some(s=>s.k===t.k)&&!W.has(t.k)){W.add(t.k);toast('🚆 '+t.name+' has no trips yet. Open the Daily timetable and tap Fill free slots.');return}
+ for(const T of TR.filter(opened)){const p=TNUM.get(T);if(!l.some(s=>s.pl===p)&&!W.has('p'+p)){W.add('p'+p);toast('Platform '+p+' has no trips yet. Add trips for it in the Daily timetable.');return}}}catch(e){}},4000)}
