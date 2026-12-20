@@ -627,4 +627,9 @@ Some older sections of this guide still mention those features; they are no long
 - Zoom out past about 60% and the station roof and entrance porch appear over the ticket hall, labelled with the junction name; zoom in again to see inside.
 - With the RPF Post built, two RPF officers patrol the concourse and Platform 1. Each cleaner you hire (up to 3 shown) sweeps the hall.
 - The main line outside the station carries overhead electrification: portal gantries across both tracks with cantilever masts in between. Platforms have concrete paving and the roads are asphalt.
+- People face the way they walk (front, back, left or right), and some passengers use wheelchairs. Staff are on duty: RPF officers on patrol, cleaners, the Station Master on Platform 1, a TTE beside every stopped train, a porter and a platform vendor.
+- Busy platforms fill with seated and waiting passengers; each island has indicator boards, bins, fire buckets, CCTV and trolleys.
+- Along the line east of the station you'll see the signal cabin, traction substation, water tower and staff quarters; to the west a permanent-way gang works beside the track.
+- Diesel locomotives leave exhaust smoke and the heritage steam loco puffs steam. At night trains run with headlight beams, and in the rain splashes show on the plaza and platform ends.
+- Built forecourt areas get their own details: auto shelter, prepaid taxi booth and cycle rickshaws at the auto bay, food carts at the food plaza, two-wheelers in the parking, and a police jeep by the RPF post.
 - Passengers play their walking animation only while they move; anyone queuing or waiting on a platform stands still.

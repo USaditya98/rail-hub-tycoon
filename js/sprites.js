@@ -28,7 +28,7 @@ function spCoach(T,y,k,NC,x,Y,dr){const i=dr<0?k:NC-1-k,n=coachSprite(y,i,NC);if
 {const _df3=drawFreight;drawFreight=function(T){const f=T.frt;if(!f||MIN||!spOk('wag'))return _df3(T);const Y0=T.y0+2,dr=T.dir;let x=f.x;
  const vb=f.exp&&/Vande/.test(f.cons||''),n=f.n||8,parts=[];
  if(f.exp){parts.push({w:vb?123:110,s:vb?'vb_front':'wap7'});for(let i=0;i<n;i++)parts.push({w:123,s:vb?(i===n-1?'vb_end':'vb_mid'):i===n-1?'lhb_eog':['lhb_a','lhb_b','lhb_c'][i%3]})}
- else{const lc=/^(WDG|WDM)/.test(f.loco||'')?'wdm':'wag';parts.push({w:104,s:lc});(f.cols||[]).forEach((c,i)=>parts.push({w:66,s:['boxn','bcn','tank','flat'][(i*7+(c||'').length)%4]}))}
+ else{const lc=/^(WDG|WDM)/.test(f.loco||'')?(spOk('l_wdm3a')?'l_wdm3a':'wdm'):'wag';parts.push({w:104,s:lc});(f.cols||[]).forEach((c,i)=>parts.push({w:66,s:['boxn','bcn','tank','flat','w_hopper'][(i*7+(c||'').length)%(spOk('w_hopper')?5:4)]}))}
  if(dr>0)parts.reverse();
  for(const p of parts){const xr=advance(T.y0,x,p.w),yA=yardOff(T.y0,x),yB=yardOff(T.y0,xr);ctx.save();ctx.translate((x+xr)/2,Y0+20+(yA+yB)/2);ctx.rotate(Math.atan2(yB-yA,xr-x));ctx.translate(-(x+p.w/2),-(Y0+20));
   if(spOk(p.s))spImg(p.s,x,Y0+20,p.w,dr>0,40);else box(x,Y0,p.w,40,6,'#777');ctx.restore();x=advance(T.y0,xr,4)}}}
