@@ -609,3 +609,15 @@ Platforms start long enough for **4 coaches**. Buy **Platform extension** in the
 - **Whole map:** **⤢** in the top bar (or the **F** key) zooms out to show the whole line, station and both ends. Press it again to go back. You can also scroll out that far yourself.
 - **Smooth camera:** Fit map, the phone jump bar, Show me and Show on map glide to their view instead of jumping; dragging or scrolling takes over at once.
 - **Side panels:** the Board (left) and the tabs panel (right) slide over the map. Close one with the **‹ / ›** tab on its edge, its rail icon, or **Esc**.
+
+
+## Professional mode
+
+Rail Hub Tycoon is an advanced railway and platform management game for adults. There are no arcade extras:
+- no reward popups (rewards appear as a one-line notice), daily login gifts, gems or crates;
+- no particle bursts or flying coins;
+- no VIP riders or lost bags to tap, and no royal story;
+- no emoji in the interface;
+- a plain professional font.
+
+Some older sections of this guide still mention those features; they are no longer in the game.

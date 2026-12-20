@@ -4,7 +4,7 @@ const cam={x:null,y:-30,z:null};
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function box(x,y,w,h,r,f,st,lw){rr(x,y,w,h,r);if(f){ctx.fillStyle=f;ctx.fill()}if(st){ctx.strokeStyle=st;ctx.lineWidth=lw||1;ctx.stroke()}}
 function circ(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=f;ctx.fill()}
-function txt(s,x,y,sz,c,al,wt){ctx.font=(wt||600)+' '+sz+'px Fredoka,system-ui,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=c;ctx.fillText(s,x,y)}
+function txt(s,x,y,sz,c,al,wt){ctx.font=(wt||600)+' '+sz+'px Inter,"Segoe UI",Roboto,system-ui,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=c;ctx.fillText(s,x,y)}
 function coin(x,y,r){circ(x,y,r,'#e9a300');circ(x,y,r*.72,'#ffc531')}
 function person(x,y,c,s,bag,a,vip){ctx.globalAlpha=a==null?1:a;ctx.beginPath();ctx.ellipse(x,y+3.6,4.2,2,0,0,7);ctx.fillStyle='rgba(0,0,0,.16)';ctx.fill();
  if(vip){const g=.5+.5*Math.sin(simT*5);ctx.globalAlpha*=.35+.3*g;circ(x,y-1,9,'#ffe27a');ctx.globalAlpha=a==null?1:a}
@@ -193,13 +193,13 @@ function draw(){if(typeof camStep==='function')camStep();
  if(bag){const b=Math.sin(simT*5)*1.5,a=bag.end-simT<4?.5+.5*Math.sin(simT*14):1;ctx.globalAlpha=a;circ(bag.x,bag.y+6,7,'rgba(0,0,0,.12)');box(bag.x-7,bag.y-6+b,14,11,3,'#8d5b3e');box(bag.x-3,bag.y-9+b,6,4,2,null,'#5d3b28',1.5);ctx.fillStyle='#ffd23f';ctx.fillRect(bag.x-7,bag.y-1+b,14,2);
   box(bag.x+4,bag.y-22+b,12,12,6,'#ff5a3c');txt('!',bag.x+10,bag.y-12.5+b,10,'#fff','center',700);ctx.globalAlpha=1}
  // track countdowns
- {for(const [T,cy,pl] of [[TA,170,'1'],[TB,40,'2'],[TC,-20,'3'],[TD,-150,'4']]){if(!opened(T))continue;if(T.st!=='away')continue;if(!T.nx)continue;const nt=T.nx,lab='P'+pl+' · '+nt.name+' '+clk(T.sched)+(T.delay?' (+'+T.delay+' late)':'')+' · in '+mmss(T.dep-(nt.dwell*TF)-ARR-NOW());ctx.font='600 10px Fredoka,system-ui,sans-serif';const w=ctx.measureText(lab).width+26;
+ {for(const [T,cy,pl] of [[TA,170,'1'],[TB,40,'2'],[TC,-20,'3'],[TD,-150,'4']]){if(!opened(T))continue;if(T.st!=='away')continue;if(!T.nx)continue;const nt=T.nx,lab='P'+pl+' · '+nt.name+' '+clk(T.sched)+(T.delay?' (+'+T.delay+' late)':'')+' · in '+mmss(T.dep-(nt.dwell*TF)-ARR-NOW());ctx.font='600 10px Inter,"Segoe UI",Roboto,system-ui,sans-serif';const w=ctx.measureText(lab).width+26;
   box(200-w/2,cy-10,w,20,10,'rgba(19,35,43,.88)');circ(200-w/2+11,cy,4,nt.col);txt(lab,200+7,cy+3.5,10,'#ffd23f','center')}}
  // riders
  const list=riders.slice().sort((a,b)=>a.y-b.y);
  for(const r of list){const bob=r.mv?Math.sin(simT*14+r.ph)*.6:0;let a=Math.min(1,r.age*3);if(r.st==='down')a*=cl((r.y-216)/24,0,1);if(r.st==='up')a*=cl((r.y-(r.isl===2?-98:92))/22,0,1);if(r.acc){ctx.globalAlpha=a;if(r.acc==='wheel'){ctx.strokeStyle='#636e72';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(r.x,r.y+2,5,0,7);ctx.stroke()}else box(r.x+4,r.y-1,7,6,2,'#74b9ff');ctx.globalAlpha=1}person(r.x,r.y+bob,r.c,r.s,r.bag,a,r.vip);if(r.tcol&&(r.st==='plat'||r.st==='board'||r.st==='up')){ctx.globalAlpha=a;circ(r.x,r.y-10,1.8,r.tcol);ctx.globalAlpha=1}}
  for(const p of fx){ctx.globalAlpha=1-p.t/.9;ctx.fillStyle=p.c;ctx.fillRect(p.x-2,p.y-2,4,4)}
- for(const p of pops){const a=1-Math.max(0,p.t-.6)/.5,y=p.y-p.t*20;ctx.globalAlpha=Math.max(0,a);ctx.font='700 12px Fredoka,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(20,40,48,.85)';ctx.strokeText(p.s,p.x,y);ctx.fillStyle=p.c;ctx.fillText(p.s,p.x,y)}
+ for(const p of pops){if(p.s[0]==='+')continue;const a=1-Math.max(0,p.t-.6)/.5,y=p.y-p.t*20;ctx.globalAlpha=Math.max(0,a);ctx.font='700 12px Inter,"Segoe UI",Roboto,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(20,40,48,.85)';ctx.strokeText(p.s,p.x,y);ctx.fillStyle=p.c;ctx.fillText(p.s,p.x,y)}
  ctx.globalAlpha=1;
  drawWeather();
  if(CEV){if(CEV.fx==='fog'){ctx.fillStyle='rgba(236,241,246,.42)';ctx.fillRect(L,Tp,cw,B-Tp)}else if(CEV.fx==='sand'){ctx.fillStyle='rgba(225,165,90,.2)';ctx.fillRect(L,Tp,cw,B-Tp)}else if(CEV.k==='storm'){ctx.fillStyle='rgba(30,40,60,.14)';ctx.fillRect(L,Tp,cw,B-Tp);if(CEV.fx==='rain'&&!RM&&Math.sin(simT*1.7)>.995){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(L,Tp,cw,B-Tp)}}

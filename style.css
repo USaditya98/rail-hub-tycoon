@@ -2,7 +2,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,"Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #tt .tth button{border:0;background:#1d3340;color:#9fb6c0;border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1}
 #tt table{width:100%;border-collapse:collapse;font-size:13px}
 #tt .ttv{display:flex;gap:4px;margin:2px 0 6px}
-#tt .ttv button{border:0;background:#1d3340;color:#9fb6c0;border-radius:8px;padding:0 10px;min-height:30px;font:600 12px Fredoka,system-ui,sans-serif}
+#tt .ttv button{border:0;background:#1d3340;color:#9fb6c0;border-radius:8px;padding:0 10px;min-height:30px;font:600 12px Inter,"Segoe UI",Roboto,system-ui,sans-serif}
 #tt .ttv button[aria-selected=true]{background:#ffd23f;color:#13232b}
 #tt .ttscroll{max-height:min(46vh,330px);overflow:auto}
 #tt .ttscroll[hidden]{display:none}
@@ -124,7 +124,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card button.gemb:disabled{background:#9fb2bf;box-shadow:0 3px 0 #7d909c}
 .card button.claim{background:#1a9e5a;box-shadow:0 3px 0 #127343}
 .card button.claim:disabled{background:#9fb2bf;box-shadow:0 3px 0 #7d909c}
-.card button.chip{display:inline-grid;box-shadow:none;transform:none;justify-content:start;gap:0 6px;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;text-align:left;margin:6px 6px 0 0;padding:5px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font:600 13px/1.15 Fredoka,system-ui,sans-serif;color:var(--ink);min-height:40px;cursor:pointer}
+.card button.chip{display:inline-grid;box-shadow:none;transform:none;justify-content:start;gap:0 6px;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;text-align:left;margin:6px 6px 0 0;padding:5px 10px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font:600 13px/1.15 Inter,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);min-height:40px;cursor:pointer}
 .card button.chip i{grid-row:span 2;width:12px;height:12px;border-radius:4px;background:var(--c)}
 .card button.chip small{font-weight:500;font-size:11px;color:var(--mute)}
 .card button.chip.here{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
@@ -161,9 +161,9 @@ body.desk #topbar #zoom button.on{background:#ffd23f;color:#13232b}
 body.desk #topbar #zoom .gap{display:none}
 body.desk #topbar #zoom #bTT{display:none}
 body.desk .speed{display:flex;background:#0f1c24;border-radius:10px;padding:3px;gap:2px}
-body.desk .speed button{border:0;background:none;color:#9fb6c0;border-radius:8px;min-width:36px;height:32px;font:700 13px Fredoka,system-ui,sans-serif;display:grid;place-items:center}
+body.desk .speed button{border:0;background:none;color:#9fb6c0;border-radius:8px;min-width:36px;height:32px;font:700 13px Inter,"Segoe UI",Roboto,system-ui,sans-serif;display:grid;place-items:center}
 body.desk .speed button[aria-pressed=true]{background:#ffd23f;color:#13232b}
-body.desk #bHelp{border:0;background:#1d3340;color:#fff;border-radius:10px;width:36px;height:36px;font:700 16px Fredoka,system-ui,sans-serif}
+body.desk #bHelp{border:0;background:#1d3340;color:#fff;border-radius:10px;width:36px;height:36px;font:700 16px Inter,"Segoe UI",Roboto,system-ui,sans-serif}
 body.desk #side{display:flex;flex-direction:column;gap:10px;background:#0f1c24;padding:10px;min-height:0;overflow:auto;border-right:1px solid #1d3340}
 body.desk #side #tt{position:static;display:block;max-width:none;box-shadow:none;border-radius:12px;background:#13232b}
 body.desk #side #tt[hidden]{display:block}
@@ -187,7 +187,7 @@ body.desk .rail{display:flex;flex-direction:column;gap:6px;padding:8px 6px;backg
 body.desk #railL{grid-column:1;border-right:1px solid #1d3340}
 body.desk #railR{grid-column:3;border-left:1px solid #1d3340}
 body.desk #stage{grid-column:2;grid-row:2}
-body.desk .rail button{position:relative;border:0;background:none;color:#9fb6c0;border-radius:10px;padding:7px 0 5px;display:grid;justify-items:center;gap:2px;font:600 10px Fredoka,system-ui,sans-serif;cursor:pointer}
+body.desk .rail button{position:relative;border:0;background:none;color:#9fb6c0;border-radius:10px;padding:7px 0 5px;display:grid;justify-items:center;gap:2px;font:600 10px Inter,"Segoe UI",Roboto,system-ui,sans-serif;cursor:pointer}
 body.desk .rail button:hover{background:#1d3340;color:#fff}
 body.desk .rail button[aria-pressed=true]{background:#ffd23f;color:#13232b}
 body.desk .rail button.dot::after{content:"";position:absolute;top:5px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
@@ -722,3 +722,11 @@ body.desk #side.open .drXl{right:-22px;border-radius:0 10px 10px 0}
 body.desk #panel.open .drXr{left:-22px;border-radius:10px 0 0 10px}
 body.desk #side.open,body.desk #panel.open{overflow:visible}
 #bFit.on{background:#13232b;color:#ffd23f}
+/* professional mode: no gems, no cartoon art, calmer type */
+#wallet .sep,#wallet .gem,#gems{display:none!important}
+#reward{display:none!important}
+#mArt{display:none!important}
+body{letter-spacing:-.005em}
+body:not(.desk) #moodB::before,body:not(.desk) #moodB.mood-g::before,body:not(.desk) #moodB.mood-r::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffb300;display:inline-block}
+body:not(.desk) #moodB.mood-g::before{background:#2fa86b}body:not(.desk) #moodB.mood-r::before{background:#e53935}
+body:not(.desk) #seaB b{display:inline!important;font-size:12.5px}
