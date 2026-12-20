@@ -106,7 +106,8 @@ const wageD=()=>12*tb(),wageC=()=>6*tb();
 // drivers, cleaners, depot, wear
 const inService=()=>TR.filter(T=>opened(T)&&T.st!=='away').length;
 const nPlat=()=>1+(S.plat2?1:0)+(S.plat3?1:0)+(S.plat4?1:0);
-const drivers=()=>Math.max(1,nPlat()-1)+(S.xdrivers||0);
+const crewOff=()=>{const c=S.crewSick;return c&&NOW()<c.until?c.n:0};
+const drivers=()=>Math.max(1,nPlat()-crewOff())+(S.xdrivers||0);
 const hireD=()=>2500*2**(S.xdrivers||0),hireC=()=>1500*1.8**(S.cleaners||0);
 const wear=k=>(S.wear||{})[k]||0;
 const svcCost=tr=>Math.max(200,(tr.cost||800)*.05);

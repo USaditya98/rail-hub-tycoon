@@ -355,7 +355,7 @@ Seasons rotate every 3 game days, or you can fix one in Settings → Display →
   - **Shop manager:** higher shop income.
   - **Conductor:** higher fares.
   - Staff are paid in gems and carry over when you move city.
-- **Drivers:** each train moving or at a platform needs one. Too few means "No driver" delays.
+- **Drivers:** each train moving or at a platform needs one. Every platform comes with its own driver. The "Driver called in sick" incident can leave you one crew short for 3 game hours ("No driver" delays) unless you pay overtime or have hired a relief driver.
 - **Cleaners:** keep litter down, which protects your rating.
 - **Maintenance depot:** halves train wear and repairs trains over time. Worn trains can break down and be cancelled.
 - **Operations (Settings):** train service hours, frequency (Relaxed, Normal or Busy), trains per day, passenger limit, shop hours, and a "real-world hours" preset.

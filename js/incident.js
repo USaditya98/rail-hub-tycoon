@@ -36,6 +36,9 @@ const INCS=[
  {id:'child',ic:'🧒',h:'Lost child',w:()=>riders.length>10,p:()=>'A child has lost their parents on the concourse.',
   o:()=>[{t:'Announce and help',d:'mood +4',f:()=>{incMood(4);if(typeof speakIR==='function')try{speakIR('Attention please. A lost child is waiting at the enquiry counter.')}catch(e){}}},
          {t:'Ignore',d:'mood −5',f:()=>incMood(-5)}]},
+ {id:'sick',ic:'🤒',h:'Driver called in sick',w:()=>nPlat()>=2&&!crewOff(),p:()=>'A loco pilot has reported sick for the next shift.'+((S.xdrivers||0)?' Your relief driver can cover.':' Without a relief driver, one platform will wait for a crew.'),
+  o:()=>[{t:'Call a spare crew on overtime',d:`−${incC(15)} coins · no shortage`,f:()=>spend(incC(15),'Wages')},
+         {t:'Run one crew short',d:(S.xdrivers||0)?'relief driver covers it':'3 h: one train may wait for a driver',f:()=>{S.crewSick={n:1,until:NOW()+180}}}]},
  {id:'water',ic:'🌧️',h:'Water-logging',w:()=>S.season==='monsoon',p:()=>'Heavy rain is flooding the subway and platform ends.',
   o:()=>[{t:'Run the pumps',d:`−${incC(15)} coins`,f:()=>spend(incC(15),'Upkeep')},
          {t:'Wait it out',d:'mood −5, trains +2 min',f:()=>{incMood(-5);incT().filter(T=>T.st==='away'&&T.nx).forEach(T=>incLate(T,2))}}]}];
