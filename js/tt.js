@@ -8,7 +8,7 @@ if(!f.length||!plats.length)return [];
  const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440,raw=[];let n=0;
  plats.forEach((T,pi)=>{let m=a+2+pi*4;while(m<a+span-3){const ty=f[n%f.length];n++;raw.push({k:ty.k,dep:md(m),pl:TNUM.get(T),o:m});m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait*period(day+m).hw),18)}});
  raw.sort((x,y)=>x.o-y.o);const keep=o.day>0?raw.slice(0,o.day):raw,cnt={},here=cityName(S.city),cs=cityRoutes().far;
- const near=cityRoutes().loc;return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=loc?near:cs,to=ty.to||pool[(i*3+1)%pool.length],oth=loc?near.filter(n=>n!==to):near.includes(to)?cs:near;let fr=ty.from||(i%5<3||!oth.length?here:oth[(i*7+4)%oth.length]);if(fr===to)fr=here;
+ const near=cityRoutes().loc;return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=s.k==='commuter'?ttNear2():loc?near:cs,to=ty.to||pool[(s.k==='commuter'?c:i*3+1)%pool.length],oth=loc?near.filter(n=>n!==to):near.includes(to)?cs:near;let fr=ty.from||(i%5<3||!oth.length?here:oth[(i*7+4)%oth.length]);if(fr===to)fr=here;
   return {no:String((TNB[s.k]||11001)+2*(c-1)).padStart(5,'0'),k:s.k,dep:s.dep,pl:s.pl,from:fr,to}}).sort((x,y)=>x.dep-y.dep)}
 function ttList(){const t=TT();if(t.mode==='custom')return t.list;const o=OPS(),sig=[fleet().map(x=>x.k).join(),TR.filter(opened).length,Math.round(interval()*10),o.a,o.b,o.day,o.f,TF].join('|');
  if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}
@@ -49,7 +49,7 @@ function ttRender(){const t=TT(),l=ttList();for(const b of document.querySelecto
  fl.innerHTML='<p class="ttx">Each row is one <b>trip</b>. A train you own runs several trips a day, and every trip gets its own number (odd numbers, as on Indian Railways). The timetable only changes when you add or remove trips. Tap a train to see only its trips.</p>'+
   '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+' (max '+tLim(k)+'/day)'+(off&&n?' (parked)':'')+'</button>'}).join('')+'<span class="ttact"><button type="button" data-a="fill">＋ Fill free slots'+(TTF?' for '+((tyOf(TTF)||{}).name||''):'')+'</button>'+(TTF?'<button type="button" data-a="clr">Remove all its trips</button>':'')+'</span>';
  const idx={},tot={};l.forEach(s=>tot[s.k]=(tot[s.k]||0)+1);
- $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const ovr=[0,1,2,3,4,5,6].every(w=>!((s.days??127)>>w&1)||!ttAllowed(s,w)),wy=ovr?[0,1,2,3,4,5,6].map(w=>ttWhy(s,w)).find(Boolean):'',off=!live(s)||ovr;return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+(ovr?(wy==='busy'?' · train still away on another trip':' · over the train\'s daily limit'):'')+'</small></td><td>'+s.from+' → '+s.to+'<small class="km">'+tripKm(s)+' km · round trip '+durTxt(rakeMin(s))+'</small><button type="button" class="dd" data-d="'+i+'" title="Tap to change running days">'+ttDaysLab(s.days)+'</button></td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
+ $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const ovr=[0,1,2,3,4,5,6].every(w=>!((s.days??127)>>w&1)||!ttAllowed(s,w)),wy=ovr?[0,1,2,3,4,5,6].map(w=>ttWhy(s,w)).find(Boolean):'',off=!live(s)||ovr;return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+(ovr?(wy==='busy'?' · train still away on another trip':' · over the train\'s daily limit'):'')+'</small></td><td>'+s.from+' → '+s.to+'<small class="km">'+ttEst(s)+'</small><button type="button" class="dd" data-d="'+i+'" title="Tap to change running days">'+ttDaysLab(s.days)+'</button></td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
 function ttCustom(){const t=TT();if(t.mode!=='custom'){t.list=ttList().map(s=>({...s}));t.mode='custom'}return t.list}
 $('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const l=ttCustom();l.splice(+b.dataset.i,1);sfx('click');ttRender();sig=''});
 const ttGap=ty=>Math.ceil(ARR+ty.dwell*TF+OUTT);
@@ -117,7 +117,7 @@ function delayRefund(T){const late=T.delay||0,pct=Math.min(.5,Math.max(0,late-5)
 function ttFill(k){const here0=cityName(S.city),l=ttCustom(),o=OPS(),types=fleet().filter(t=>!k||t.k===k),plats=TR.filter(opened);if(!types.length){toast('That train is not in service');return}
  const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440;let added=0,n=0;
  plats.forEach((T,pi)=>{const pl=TNUM.get(T);let m=a+2+pi*4;while(m<a+span-3){const ty=types[n%types.length],dep=md(m);
-  const R=cityRoutes(),loc=ty.k==='commuter'||ty.local,pool=loc?R.loc:R.far,to=ty.to||pool[(l.length*3+1)%pool.length]||R.all[0];if(!ttBusy(l,pl,dep,ty)&&ttCapOk(l,127,1)&&tLimOk(l,ty.k,127,1)&&ttFits(l,{no:'00000',k:ty.k,dep,pl,from:here0,to})){const nums=l.filter(s=>s.k===ty.k).map(s=>+s.no);
+  const R=cityRoutes(),loc=ty.k==='commuter'||ty.local,pool=ty.k==='commuter'?ttNear2():loc?R.loc:R.far,to=ty.to||pool[(l.length*3+1)%pool.length]||R.all[0];if(!ttBusy(l,pl,dep,ty)&&ttCapOk(l,127,1)&&tLimOk(l,ty.k,127,1)&&ttFits(l,{no:'00000',k:ty.k,dep,pl,from:here0,to})){const nums=l.filter(s=>s.k===ty.k).map(s=>+s.no);
    l.push({no:String(nums.length?Math.max(...nums)+2:(TNB[ty.k]||11001)).padStart(5,'0'),k:ty.k,dep,pl,from:ty.from||cityName(S.city),to,_new:1});added++;n++}
   m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait),18)}});
  l.sort((x,y)=>x.dep-y.dep);
@@ -157,8 +157,10 @@ const tLim=k=>(TLIM[k]||8)+Math.floor(Math.max(0,(S.slv||1)-1)/2)+(S.grade|0);
 // ---------- distance: round-trip rake usage ----------
 // A trip keeps its train busy from departure for its round trip: there and back at the type's speed (SPD, km/h), compressed to game
 // time by JT, plus a turnaround. tripKm uses real rail distance (kmBetween, already ×1.25) from this station to the destination.
-const JT=.35,tripKm=s=>Math.max(8,kmBetween(cityName(S.city).replace(/ [IVX]+$/,''),s.to)||40);
-function rakeMin(s){const km=tripKm(s),v=SPD[s.k]||60,turn=km<200?10:km<800?30:60;return Math.max(25,Math.round(JT*2*km/v*60)+turn)}
+const JT=1,tSpd=k=>Math.max(20,Math.min(SPD[k]||60,typeof locoSpd==='function'?locoSpd(k):999)),oneWay=s=>Math.round(tripKm(s)/tSpd(s.k)*60),tripKm=s=>Math.max(8,kmBetween(cityName(S.city).replace(/ [IVX]+$/,''),s.to)||40);
+function rakeMin(s){const km=tripKm(s),v=tSpd(s.k),turn=km<200?10:km<800?30:60;return Math.max(25,Math.round(JT*2*km/v*60)+turn)}
+const plusD=(m)=>{const d=Math.floor(m/1440);return d>0?' (+'+d+')':''};
+const ttEst=s=>{const ow=oneWay(s),rt=rakeMin(s);return tripKm(s)+' km at '+tSpd(s.k)+' km/h · arrives '+s.to+' '+clk((s.dep+ow)%1440)+plusD(s.dep+ow)+' · back here '+clk((s.dep+rt)%1440)+plusD(s.dep+rt)};
 const durTxt=m=>m>=1440?(m/1440).toFixed(m>=2880?0:1).replace('.0','')+' day'+(m>=2880?'s':''):m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' m':''):m+' m';
 let TAC={key:'',set:null,why:null};
 // which trip occurrences actually run each weekday: in week order, a train starts a trip only when it is back from the last one
@@ -181,3 +183,13 @@ const distF=dest=>{if(!dest)return 1;const km=kmBetween(cityName(S.city).replace
 // add form: suggest running days for long routes
 (()=>{const sug=()=>{const k=$('taTy').value,to=$('taTo').value,sel=$('taDays');if(!k||!to||!sel)return;const R=rakeMin({k,to});sel.value=R>2880?'1':R>1440?'42':'127'};
  for(const id of ['taTy','taTo'])$(id).addEventListener('change',sug)})();
+
+// live estimate under the add form: arrival at the destination and when the train is back, from distance and the train's speed
+(()=>{const box=$('taSug');if(!box||$('taEst'))return;const e=document.createElement('div');e.id='taEst';box.insertAdjacentElement('beforebegin',e);
+ const upd=()=>{const k=$('taTy').value,to=$('taTo').value,dep=toM($('taDep').value||'06:00');if(!k||!to){e.textContent='';return}const ty=tyOf(k),s={k,to,dep};
+  e.innerHTML='⏱ <b>'+clk(dep)+' '+cityName(S.city)+' → '+to+' '+clk((dep+oneWay(s))%1440)+plusD(dep+oneWay(s))+'</b> · '+tripKm(s)+' km at '+tSpd(k)+' km/h ('+durTxt(oneWay(s))+' each way) · '+(ty?ty.name:'train')+' back here '+clk((dep+rakeMin(s))%1440)+plusD(dep+rakeMin(s))};
+ for(const id of ['taTy','taTo','taDep'])$(id).addEventListener('input',upd),$(id).addEventListener('change',upd);
+ const _o=openTTBox;openTTBox=function(){_o();upd()}})();
+
+// suburban services run short hops: the two nearest local stations
+function ttNear2(){const here=cityName(S.city).replace(/ [IVX]+$/,''),L=cityRoutes().loc.slice().sort((a,b)=>kmBetween(here,a)-kmBetween(here,b));return L.slice(0,2).length?L.slice(0,2):cityRoutes().all.slice(0,2)}
