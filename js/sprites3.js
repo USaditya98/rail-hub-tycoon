@@ -53,7 +53,6 @@ function lineBuildings(){if(MIN)return;const E=IR+(typeof THR==='number'?THR:560
 function foreSprites(){if(MIN)return;
  if(FL('auto')){sp3('au_shelter',-110,300,44);sp3('v_booth',-30,300,16);sp3('cr1',-140,350,15);sp3('cr2',-124,352,15,1,true);sp3('sign_taxi',-22,262,10)}
  if(FL('bus'))sp3('sign_bus',-22,404,6);
- if(FL('food')){const C=['cart_tea','cart_snack','cart_dosa','cart_fruit'];C.forEach((c,i)=>sp3(c,430+i*36,330,28))}
  try{const P=PK();if(P.built){const n=Math.min(12,Math.round((P.twoWheelers?P.twoWheelers.occupied/(P.twoWheelers.slots||1):.5)*12)),B=['bk_r','sc_y','bk_b','sc_w','bk_k','sc_r','bk_y','sc_b'];
   for(let i=0;i<n;i++)sp3(B[i%8],-150+i*11.5,676,12)}}catch(e){}
  if(S.rpf)sp3('v_jeep',570,812,28)}
@@ -81,3 +80,34 @@ function rainFx(){if(SET().wx===0||wxKind()!=='rain')return;for(let i=0;i<14;i++
 // Station Master office and RPF post buildings (ops3 office())
 {const _of=office;office=function(x,y,w,name,col){const s=/RPF/.test(name)?'b_rpf':(nightAmt()>.15&&spOk('b_smo_n')?'b_smo_n':'b_smo');if(!spOk(s))return _of(x,y,w,name,col);
  sp3(s,x+w/2,y+42,w+8);box(x+w/2-30,y+42,60,8,2,'rgba(17,22,26,.82)');txt(name.replace(' / OPS',''),x+w/2,y+48,5,'#ffd23f','center',700)}}
+
+// ---------- consistent facility styling: interiors fill the room, compact dark name tags, paved forecourt areas ----------
+function tag(x,y,name,lv){const w=name.length*4.7+(lv?30:12);box(x,y,w,13,3,'rgba(17,22,26,.86)');txt(name,x+5,y+9.4,7.5,'#e8eef1','left',700);if(lv)txt('L'+lv,x+w-5,y+9.4,7,'#ffd23f','right',700)}
+foreLabel=function(o,l){tag(o.x+5,o.y+5,o.name,l)};
+{const _dr=drawRoom;drawRoom=function(o){const lv=S.rooms[o.k],n=typeof RSP!=='undefined'&&RSP[o.k];if(lv&&!MIN&&!n&&ROOMS.includes(o)&&spOk('f_taps')){roomPlain(o,lv);return}if(!lv||MIN||!n||!spOk(n))return _dr(o);
+ const i=SP[n],s=Math.max(o.w/i.naturalWidth,o.h/i.naturalHeight),dw=i.naturalWidth*s,dh=i.naturalHeight*s;
+ box(o.x+2,o.y+3,o.w,o.h,4,'rgba(0,0,0,.25)');ctx.save();rr(o.x,o.y,o.w,o.h,4);ctx.clip();ctx.fillStyle='#2a3238';ctx.fillRect(o.x,o.y,o.w,o.h);
+ ctx.drawImage(i,o.x+(o.w-dw)/2,o.y+(o.h-dh)/2,dw,dh);ctx.fillStyle='rgba(10,16,20,.10)';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.restore();
+ box(o.x,o.y,o.w,o.h,4,null,'#1b252b',2);tag(o.x+5,o.y+5,o.name,lv);
+ if(!shopOpen()){const cx=o.x+o.w/2,cy=o.y+o.h/2;box(o.x,o.y,o.w,o.h,4,'rgba(12,18,22,.62)');txt('Closed',cx,cy-2,11,'#fff','center',700);txt('Opens '+hm(OPS().sa),cx,cy+12,8,'#cfd8dc','center')}}}
+function roomPlain(o,lv){box(o.x+2,o.y+3,o.w,o.h,4,'rgba(0,0,0,.25)');box(o.x,o.y,o.w,o.h,4,paveFill(),'#1b252b',2);box(o.x+6,o.y+22,o.w-12,3,1,'#37474f');
+ sp3('f_taps',o.x+o.w*.36,o.y+o.h*.72,o.w*.5);sp3('f_bin_g',o.x+o.w*.78,o.y+o.h*.72,9);sp3('f_bin_b',o.x+o.w*.86,o.y+o.h*.72,9);box(o.x+o.w-34,o.y+o.h-24,26,14,2,'rgba(17,22,26,.85)');txt('WC',o.x+o.w-21,o.y+o.h-14,7,'#ffd23f','center',700);tag(o.x+5,o.y+5,o.name,lv);
+ if(!shopOpen()){box(o.x,o.y,o.w,o.h,4,'rgba(12,18,22,.62)');txt('Closed',o.x+o.w/2,o.y+o.h/2,11,'#fff','center',700)}}
+// plaza kiosks: food carts when open, slate placeholders when not
+{const _dk=drawKiosk;drawKiosk=function(o){if(MIN||!spOk('cart_tea'))return _dk(o);const lv=S.rooms[o.k],{x,y,w,h}=o,cx=x+w/2,i=KIOSKS.indexOf(o);
+ if(!lv){box(x,y,w,h,3,'rgba(38,52,60,.28)','rgba(125,143,151,.8)',1);txt(o.name,cx,y+11,6.5,'#e3eaed','center',700);const can=S.coins>=o.unlock;box(cx-24,y+h-18,48,13,3,can?'#1f3540':'#5d6f78');txt('₹'+fmt(o.unlock),cx,y+h-8.5,7.5,can?'#ffd23f':'#e3eaed','center',700);return}
+ sp3(['cart_tea','cart_snack','cart_dosa','cart_fruit'][i%4],cx,y+h,Math.min(w,h*1.1));tag(x,y-6,o.name,lv)}}
+const PAVE={};function paveFill(){if(PAVE.p||!spOk('tile_floor'))return PAVE.p||'#4a5258';const k=3,c=document.createElement('canvas');c.width=c.height=36*k;const g=c.getContext('2d');g.drawImage(SP.tile_floor,0,0,c.width,c.height);g.fillStyle='rgba(30,36,40,.28)';g.fillRect(0,0,c.width,c.height);
+ const p=ctx.createPattern(c,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scale(1/k));return PAVE.p=p}
+const ADS=[['FILTER COFFEE','since 1952'],['SILK SAREES','pure Mysore silk'],['HOME LOANS','8.4% p.a.'],['5G MOBILE','unlimited data']];
+function foreAreas(){if(MIN)return;for(const o of FORE){const l=FL(o.k);if(!l||o.x+o.w<view.L-10||o.x>view.R+10)continue;const cx=o.x+o.w/2;
+ if(o.k==='food'&&spOk('cart_tea')){box(o.x,o.y,o.w,o.h,4,paveFill(),'#1b252b',1.5);['cart_tea','cart_snack','cart_dosa','cart_fruit'].forEach((c,i)=>sp3(c,o.x+20+i*35,o.y+56,30));
+  for(const t of ftables(l)){circ(t[0],t[1]+1.5,8,'rgba(0,0,0,.25)');circ(t[0],t[1],7,'#6d4c41');circ(t[0],t[1],5.2,'#8d6e63');for(const dx of [-12,12])box(t[0]+dx-3,t[1]-3,6,6,1.5,'#455a64')}tag(o.x+5,o.y+5,o.name,l)}
+ else if(o.k==='cloak'&&spOk('f_enq')){box(o.x,o.y,o.w,o.h,4,paveFill(),'#1b252b',1.5);box(o.x+8,o.y+22,o.w-16,4,1,'#37474f');sp3('f_enq',cx,o.y+66,52);
+  for(let i=0;i<Math.min(3,1+Math.floor(l/3));i++)sp3('f_trolley_l',o.x+22+i*24,o.y+o.h-8,20);sp3('f_parcel',o.x+o.w-26,o.y+o.h-8,24);tag(o.x+5,o.y+5,o.name,l)}
+ else if(o.k==='ads'){const n=Math.min(4,1+Math.floor(l/4));box(o.x,o.y,o.w,o.h,4,TH.ground);box(o.x,o.y,o.w,o.h,4,'rgba(20,30,36,.18)','#1b252b',1);
+  for(let i=0;i<4;i++){const bx=o.x+38+(i%2)*68,by=o.y+30+Math.floor(i/2)*62,on=i<n;box(bx-16,by+30,3,16,1,'#5d6b73');box(bx+13,by+30,3,16,1,'#5d6b73');box(bx-29,by+2,60,30,2,'rgba(0,0,0,.25)');
+   box(bx-30,by,60,30,2,on?'#1c2429':'#3a464d','#5d6b73',1.5);
+   if(on){const [a,b]=ADS[(i+adShift)%4];ctx.fillStyle='#ffd23f';ctx.fillRect(bx-30,by+24,60,2);txt(a,bx,by+13,7,'#f1f5f7','center',700);txt(b,bx,by+21,5.5,'#ffd23f','center')}else txt('TO LET',bx,by+18,6.5,'#90a4ae','center',700)}tag(o.x+5,o.y+5,o.name,l)}}}
+{const _fd4=drawFore;drawFore=function(){const r=_fd4.apply(this,arguments);try{foreAreas()}catch(e){}return r}}
+{const _rg=rangoli;rangoli=function(){if(MIN)return _rg.apply(this,arguments)}}

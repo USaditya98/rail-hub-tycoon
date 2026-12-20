@@ -632,4 +632,5 @@ Some older sections of this guide still mention those features; they are no long
 - Along the line east of the station you'll see the signal cabin, traction substation, water tower and staff quarters; to the west a permanent-way gang works beside the track.
 - Diesel locomotives leave exhaust smoke and the heritage steam loco puffs steam. At night trains run with headlight beams, and in the rain splashes show on the plaza and platform ends.
 - Built forecourt areas get their own details: auto shelter, prepaid taxi booth and cycle rickshaws at the auto bay, food carts at the food plaza, two-wheelers in the parking, and a police jeep by the RPF post.
+- Shops and facilities show their interiors edge to edge with a small name and level tag; the forecourt food plaza, cloak room and hoardings use paved, realistic layouts.
 - Passengers play their walking animation only while they move; anyone queuing or waiting on a platform stands still.
