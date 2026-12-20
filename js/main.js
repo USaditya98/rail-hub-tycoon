@@ -89,3 +89,11 @@ if(document.fonts)document.fonts.ready.then(()=>{sig='';renderPanel()});
 function hudOrder(){if(DESK)return;const h=document.querySelector('.hud');if(!h)return;for(const sel of ['#wallet','.pill.city','#moodB','#seaB','#prog','.pill.inc']){const el=document.querySelector(sel);if(el){h.appendChild(el);if(typeof HOME!=='undefined'&&HOME.has(el))HOME.set(el,[h,null])}}}
 {const _sd=setDesk;setDesk=function(on){_sd(on);hudOrder()}}
 hudOrder();
+
+// tablets / phones in landscape: toggle the side panel (state in localStorage; short screens start closed)
+(()=>{const b=document.createElement('button');b.type='button';b.id='pTog';$('stage').appendChild(b);
+ const set=c=>{document.body.classList.toggle('pclosed',c);b.textContent=c?'‹':'›';b.setAttribute('aria-label',c?'Show panel':'Hide panel');try{localStorage.setItem('rht-pc',c?'1':'0')}catch(e){}};
+ let v=null;try{v=localStorage.getItem('rht-pc')}catch(e){}set(v==null?innerHeight<600:v==='1');
+ b.addEventListener('click',e=>{e.stopPropagation();set(!document.body.classList.contains('pclosed'))});
+ // opening a tab from elsewhere re-opens the panel
+ for(const t of document.querySelectorAll('.tabs button'))t.addEventListener('click',()=>{if(!DESK)set(false)})})();

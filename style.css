@@ -660,3 +660,19 @@ body.minimal #expBar{background:#fff;color:#2f3a40;border:1.5px solid #d5dbd9;bo
 #depWin button[disabled]{background:#b0bec5;cursor:default}
 #depWin .du{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#depWin .du button{margin-left:0}
 body.minimal #depWin .dw{border-radius:8px;border:1.5px solid #d5dbd9}body.minimal #depWin button:not([data-a=x]){background:#12808f}
+
+/* tablets / phones in landscape (≥860px, not desktop): the side panel can be toggled */
+#pTog{display:none}
+@media(min-width:860px){
+ body:not(.desk) #pTog{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;width:24px;height:64px;border:0;border-radius:10px 0 0 10px;background:#13232b;color:#ffd23f;font-size:16px;font-weight:700;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.25)}
+ body:not(.desk).pclosed #app{grid-template-columns:minmax(0,1fr) 0}
+ body:not(.desk).pclosed #panel{display:none}
+}
+body.minimal #pTog{background:#fff;color:#12808f;border:1.5px solid #d5dbd9;border-right:0}
+/* departures board header on narrow / short screens */
+body:not(.desk) #tt .tth{flex-wrap:wrap;row-gap:4px}
+body:not(.desk) #tt .tsys button,body:not(.desk) #tt .vb{white-space:nowrap}
+@media(max-height:600px) and (orientation:landscape){body:not(.desk) #ttPer{display:none}body:not(.desk) #tt{max-width:min(520px,58vw);max-height:calc(100% - 70px);overflow:auto}}
+#tt .tth .tsys button{width:auto;height:auto;padding:4px 8px;font-size:11.5px;line-height:1.2;background:#ffd23f;color:#13232b}
+#tt .tth .vb{width:auto;padding:0 10px}
+body.minimal #tt .tth .tsys button{background:#12808f;color:#fff}
