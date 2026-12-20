@@ -676,3 +676,9 @@ body:not(.desk) #tt .tsys button,body:not(.desk) #tt .vb{white-space:nowrap}
 #tt .tth .tsys button{width:auto;height:auto;padding:4px 8px;font-size:11.5px;line-height:1.2;background:#ffd23f;color:#13232b}
 #tt .tth .vb{width:auto;padding:0 10px}
 body.minimal #tt .tth .tsys button{background:#12808f;color:#fff}
+
+#ttFil{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+#ttFil .ttx{flex-basis:100%;margin:0 0 2px;font-size:12px;opacity:.8;line-height:1.35}
+#ttFil button{border:1.5px solid rgba(127,140,150,.35);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+#ttFil button.on{background:#2f80ed;border-color:#2f80ed;color:#fff}
+#ttbRows small.trip{display:block;font-size:10.5px;opacity:.65;font-weight:500}

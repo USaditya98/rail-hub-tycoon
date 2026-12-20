@@ -10,7 +10,7 @@ function maintTick(dt){if(!S.tcfg)return;for(const k in S.tcfg){const c=S.tcfg[k
 let teK=null;
 function openTE(k){const own=allTrains().filter(t=>!t.cost||S.fleet[t.k]);teK=k&&own.some(t=>t.k===k)?k:(teK&&own.some(t=>t.k===teK)?teK:own[0].k);
  $('teSel').innerHTML=own.map(t=>'<option value="'+t.k+'">'+t.name.replace(/</g,'')+'</option>').join('');$('teSel').value=teK;
- const here=THEMES[S.city%THEMES.length].name,cities=THEMES.map(x=>x.name).filter(n=>n!==here);
+ const here=THEMES[S.city%THEMES.length].name,cities=cityRoutes().all;
  $('teFrom').innerHTML='<option value="">Starts here ('+here+')</option>'+cities.map(n=>'<option>'+n+'</option>').join('');
  $('teTo').innerHTML='<option value="">Varies by service</option>'+cities.map(n=>'<option>'+n+'</option>').join('');teFill();$('tedit').hidden=false;$('teX').focus()}
 function teFill(){const b=allTrains().find(t=>t.k===teK),t=tcfgApply(b),c=TCF(teK),base=b.cars||3,seats=Math.round(F.cap(S.lv.cap)*t.seat*tierSeat(t));

@@ -6,8 +6,8 @@ const md=m=>((Math.round(m)%1440)+1440)%1440;
 function ttBuild(){const o=OPS(),f=fleet(),plats=TR.filter(opened),day=dayN()*1440;if(!f.length||!plats.length)return [];
  const a=o.a===o.b?0:o.a,span=o.a===o.b?1440:(((o.b-o.a)%1440)+1440)%1440||1440,raw=[];let n=0;
  plats.forEach((T,pi)=>{let m=a+2+pi*4;while(m<a+span-3){const ty=f[n%f.length];n++;raw.push({k:ty.k,dep:md(m),pl:TNUM.get(T),o:m});m+=Math.max(Math.ceil(ARR+ty.dwell*TF+OUTT+1.5),Math.round(interval()*ty.wait*period(day+m).hw),18)}});
- raw.sort((x,y)=>x.o-y.o);const keep=o.day>0?raw.slice(0,o.day):raw,cnt={},here=cityName(S.city),cs=THEMES.map(t=>t.name).filter(c=>c!==here);
- const near=cs.slice().sort((x,y)=>kmBetween(here,x)-kmBetween(here,y)).slice(0,3);return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=loc?near:cs,to=ty.to||pool[(i*3+1)%pool.length];let fr=ty.from||pool[(i*7+4)%pool.length];if(fr===to)fr=pool[(pool.indexOf(to)+1)%pool.length];
+ raw.sort((x,y)=>x.o-y.o);const keep=o.day>0?raw.slice(0,o.day):raw,cnt={},here=cityName(S.city),cs=cityRoutes().far;
+ const near=cityRoutes().loc;return keep.map((s,i)=>{const ty=f.find(t=>t.k===s.k),c=cnt[s.k]=(cnt[s.k]||0)+1,loc=s.k==='commuter'||ty.local,pool=loc?near:cs,to=ty.to||pool[(i*3+1)%pool.length],oth=loc?near.filter(n=>n!==to):near.includes(to)?cs:near;let fr=ty.from||(i%5<3||!oth.length?here:oth[(i*7+4)%oth.length]);if(fr===to)fr=here;
   return {no:String((TNB[s.k]||11001)+2*(c-1)).padStart(5,'0'),k:s.k,dep:s.dep,pl:s.pl,from:fr,to}}).sort((x,y)=>x.dep-y.dep)}
 function ttList(){const t=TT();if(t.mode==='custom')return t.list;const o=OPS(),sig=[fleet().map(x=>x.k).join(),TR.filter(opened).length,Math.round(interval()*10),o.a,o.b,o.day,o.f,TF].join('|');
  if(sig!==ttSig){ttSig=sig;ttAuto=ttBuild();ttMap=new Map(ttAuto.map(s=>[s.k+'@'+s.dep,s]))}return ttAuto}
@@ -32,13 +32,20 @@ function ttUpcoming(now,n,rows){const act=new Set();for(const T of TR){if(T.svc)
  return out.sort((a,b)=>a.dep-b.dep).slice(0,n)}
 // ---------- timetable dialog ----------
 function openTTBox(){ttFillAdd();ttRender();$('ttbox').hidden=false;$('ttbX').focus()}
-function ttFillAdd(){const own=fleet(),here=cityName(S.city),cs=THEMES.map(t=>t.name).filter(c=>c!==here);
+function ttFillAdd(){const own=fleet(),here=cityName(S.city),cs=cityRoutes().all;
  $('taTy').innerHTML=own.map(t=>'<option value="'+t.k+'">'+t.name.replace(/</g,'')+'</option>').join('');
  $('taPl').innerHTML=TR.filter(opened).map(T=>'<option>'+TNUM.get(T)+'</option>').join('');
- $('taFr').innerHTML=cs.map(c=>'<option>'+c+'</option>').join('');$('taTo').innerHTML=cs.map(c=>'<option>'+c+'</option>').join('');$('taTo').selectedIndex=Math.min(2,cs.length-1)}
+ $('taFr').innerHTML=[here].concat(cs).map(c=>'<option>'+c+'</option>').join('');$('taTo').innerHTML=cs.map(c=>'<option>'+c+'</option>').join('');$('taTo').selectedIndex=Math.min(2,cs.length-1)}
+let TTF='';
 function ttRender(){const t=TT(),l=ttList();for(const b of document.querySelectorAll('#ttMode button'))b.setAttribute('aria-pressed',b.dataset.v===t.mode);
- $('ttbN').textContent=l.length+' services a day'+(t.mode==='auto'?' · built from your upgrades':' · your own timetable');
- $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';const off=tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]);return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'</td><td>'+s.from+' → '+s.to+'</td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
+ const live=s=>{const ty=tyOf(s.k);return ty&&!(tStat(s.k)!=='run'||(ty.cost&&!S.fleet[ty.k]))},per={};l.forEach(s=>{if(live(s))per[s.k]=(per[s.k]||0)+1});const nT=Object.keys(per).length,nTr=Object.values(per).reduce((a,b)=>a+b,0);
+ $('ttbN').innerHTML='<b>'+nTr+' trips a day</b> by <b>'+nT+' train'+(nT===1?'':'s')+'</b> you own'+(t.mode==='auto'?' · built from your upgrades':' · your own timetable');
+ let fl=$('ttFil');if(!fl){fl=document.createElement('div');fl.id='ttFil';const tb=$('ttbRows').closest('table');tb.parentNode.insertBefore(fl,tb);fl.addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;TTF=c.dataset.k;sfx('click');ttRender()})}
+ if(TTF&&!l.some(s=>s.k===TTF))TTF='';const ks=[...new Set(l.map(s=>s.k))];
+ fl.innerHTML='<p class="ttx">Each row is one <b>trip</b>. A train you own runs several trips a day, and every trip gets its own number (odd numbers, as on Indian Railways). Tap a train to see only its trips.</p>'+
+  '<button type="button" data-k=""'+(TTF?'':' class="on"')+'>All trips · '+l.length+'</button>'+ks.map(k=>{const ty=tyOf(k);if(!ty)return '';const n=l.filter(s=>s.k===k).length,off=!per[k];return '<button type="button" data-k="'+k+'"'+(TTF===k?' class="on"':'')+'><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name.replace(/</g,'')+' · '+n+' trip'+(n===1?'':'s')+(off?' (parked)':'')+'</button>'}).join('');
+ const idx={},tot={};l.forEach(s=>tot[s.k]=(tot[s.k]||0)+1);
+ $('ttbRows').innerHTML=l.map((s,i)=>{const ty=tyOf(s.k);if(!ty)return '';idx[s.k]=(idx[s.k]||0)+1;if(TTF&&s.k!==TTF)return '';const off=!live(s);return '<tr'+(off?' class="off"':'')+'><td class="num">'+s.no+'</td><td><i class="tdot" style="background:'+ty.col+'"></i>'+ty.name+'<small class="trip">trip '+idx[s.k]+' of '+tot[s.k]+'</small></td><td>'+s.from+' → '+s.to+'</td><td class="num">'+clk(s.dep-ty.dwell*TF)+'</td><td class="num">'+clk(s.dep)+'</td><td class="num">'+s.pl+'</td><td><button type="button" class="del" data-i="'+i+'" aria-label="Remove '+s.no+'">✕</button></td></tr>'}).join('')}
 function ttCustom(){const t=TT();if(t.mode!=='custom'){t.list=ttList().map(s=>({...s}));t.mode='custom'}return t.list}
 $('ttbRows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const l=ttCustom();l.splice(+b.dataset.i,1);sfx('click');ttRender();sig=''});
 const ttGap=ty=>Math.ceil(ARR+ty.dwell*TF+OUTT);

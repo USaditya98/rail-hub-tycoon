@@ -13,7 +13,7 @@ function odCtl(T){const p=TNUM.get(T),ty=T.st==='away'?T.nx:T.ty;if(!ty||ty.spec
  else if(T.st==='stop')h+='<button type="button" class="odc'+(T.platHold?' on':'')+'" data-od="plat" data-p="'+p+'">'+(T.platHold?'Release':'Hold')+'</button>';return h}
 function odLiveHTML(k){const L=odLive(k);if(!L.length)return '<span class="odmute">Not at the station now</span>';
  return L.map(T=>'<div class="odlive"><b>P'+TNUM.get(T)+'</b> '+trainNo(T.st==='away'?T.nx:T.ty,T.sched)+' · '+odState(T)+' '+odBadges(T)+'<span class="odctl">'+odCtl(T)+'</span></div>').join('')}
-const odCities=()=>{const here=cityName(S.city);return THEMES.map(t=>t.name).filter(n=>n!==here)};
+const odCities=()=>cityRoutes().all;
 function odOwned(){return allTrains().filter(t=>!t.cost||S.fleet[t.k])}
 function odPass(k){const L=odLive(k),st=tStat(k);switch(OD.filter){case 'active':return L.some(T=>T.st!=='away');case 'wait':return L.some(odWait);case 'depot':return st==='depot';case 'maint':return st==='maint';default:return true}}
 function odTrains(){const cs=odCities(),rows=odOwned().filter(t=>odPass(t.k));if(!rows.length)return '<p class="odmute">No trains match this filter.</p>';

@@ -572,3 +572,9 @@ Build the **Maintenance depot** in the Trains tab and a loco shed appears west o
 Trains still wear half as fast once the depot is built.
 
 **Platform 1 both ways.** Platform 1 serves trains in both directions. About half its services arrive from the west on the eastbound main, cross over to Platform 1 and leave east. The rest come in from the east as before. Before Interlocking, eastbound P1 trains wait at the left home signal, so look on both sides for the "Tap to let in" bubble. Crossings are interlocked: an eastbound P1 train and a westbound train never use a crossover at the same time. Whichever reaches it first goes, and the other waits at its signal for a moment.
+
+
+## Trips, trains and routes
+
+- **Trains and trips:** each train you own (a rake) runs many **trips** a day, and every trip has its own train number (odd numbers, as on Indian Railways). The Daily timetable says how many trips a day are run by how many trains you own. Tap a train's chip to see only its trips; each row shows "trip n of m".
+- **Real routes:** every city has its own real destinations. Suburban and local trains go to nearby places (for Mysuru: Bengaluru, Mandya, Chamarajanagar, Hassan, Arsikere). Expresses go long-distance (Chennai, Talguppa, Shivamogga, Mangaluru, Tirupati, Varanasi, Ajmer, Dharwad). Most trips start at your station, as at a real terminal; some are through trains.

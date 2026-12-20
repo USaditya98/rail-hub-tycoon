@@ -6,7 +6,7 @@ const STCODE={Mysuru:'MYS',Goa:'MAO',Shimla:'SML',Jaisalmer:'JSM',Shillong:'SHLG
 // 5-digit numbers by service type (locals 6xxxx/5xxxx, mail/express 1xxxx, premium 12xxx/2xxxx, specials 0xxxx)
 const TNB={commuter:66501,local:56301,express:16301,intercity:12601,bullet:12001,sleeper:12431,double:12931,maglev:20601,heritage:52541,royal:4001};
 const trainNo=(ty,sched)=>{if(!ty)return '';{const s=typeof svcAt==='function'&&svcAt(ty,sched);if(s)return s.no}const b=TNB[ty.k]||11001;return String(b+(ty.special?0:((Math.floor(sched||0)*7)%40)*2)).padStart(5,'0')};
-const fromOf=(ty,dest,sched)=>{{const s=typeof svcAt==='function'&&svcAt(ty,sched);if(s)return s.from}if(ty&&ty.from)return ty.from;const here=cityName(S.city),c=THEMES.map(t=>t.name).filter(n=>n!==here&&n!==dest);return c[Math.floor(sched||0)%c.length]};
+const fromOf=(ty,dest,sched)=>{{const s=typeof svcAt==='function'&&svcAt(ty,sched);if(s)return s.from}if(ty&&ty.from)return ty.from;const c=cityRoutes().all.filter(n=>n!==dest);return c[Math.floor(sched||0)%c.length]};
 const digits=n=>String(n).split('').join(' ');
 // coach classes, counted from the engine end
 const CLS={commuter:['GEN','LADIES','GEN','FIRST','GEN','GEN'],local:['GEN','GEN','GEN','GEN','GEN','GEN'],express:['GEN','S1','S2','B1','S3','GEN'],intercity:['D1','D2','C1','D3','D4','D5'],
