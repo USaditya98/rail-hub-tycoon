@@ -48,3 +48,11 @@ function spVeh(v){if(MIN)return false;let n,L,W2;
 function amenityRow(yc){const xs=[],blk=[...(LAY.e||[]),...(typeof FB==='function'?FB():[])];const items=['bench','kiosk_open','clock','water','bench','bins','bench2','kiosk','bench','display'];let j=0;
  for(let x=IL+50;x<IR-40;x+=58){if(blk.some(b=>Math.abs(b-x)<34))continue;const n=items[j++%items.length];if(!spOk(n))continue;const i=SP[n],h=n==='clock'?20:14,w=h*i.naturalWidth/i.naturalHeight;ctx.drawImage(i,x-w/2,yc-h/2,w,h)}}
 {const _fb2=footbridges;footbridges=function(){try{if(!MIN){amenityRow(118);if(S.plat3)amenityRow(-72)}}catch(e){}return _fb2()}}
+// forecourt: bus terminus (shelter + bus at the stand) and parking (bay tiles + parked cars by occupancy)
+{const _dfo=drawFore;drawFore=function(){_dfo();if(MIN)return;try{
+ const bus=FORE.find(o=>o.k==='bus'),pk=FORE.find(o=>o.k==='park');
+ if(bus&&FL('bus')&&spOk('shelter')){const {x,y,w,h}=bus;box(x+3,y+18,w-6,h-21,4,'#cfd5d8');spImg('shelter',x+5,y+40,w-10,false,44);
+  if(spOk('bus_red')){const n=['bus_red','bus_white','bus_green'][Math.floor(NOW()/45)%3];if(Math.floor(NOW()/15)%3!==2)spImg(n,x+18,y+h-24,w-36,false,38)}}
+ if(pk&&FL('park')&&spOk('park_str')){const {x,y,w,h}=pk;box(x+3,y+18,w-6,h-21,4,'#9aa0a6');const tw=w-8,rows=[y+22,y+22+(h-26)/2];let th=0;for(const ry of rows)th=spImg('park_str',x+4,ry+(h-26)/4,tw,false,(h-26)/2);
+  const p=typeof PK==='function'?PK():null,occ=p?Math.min(1,((p.cars.occupied||0)+(p.autos.occupied||0))/Math.max(1,p.cars.slots+p.autos.slots)):.5,bays=8,n=Math.round(occ*bays);
+  for(let i=0;i<n;i++){const r=i<4?0:1,c=i%4,bw=tw/5,cxp=x+4+bw*(c+1),cyp=rows[r]+(h-26)/4,cn=CARS[(i*3+(S.city||0))%CARS.length];if(spOk(cn)){const cw=Math.min(bw*.62,14),ch=cw*1.85;ctx.drawImage(SP[cn],cxp-cw/2,cyp-ch/2,cw,ch)}}}}catch(e){}}}
