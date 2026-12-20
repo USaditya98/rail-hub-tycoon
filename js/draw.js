@@ -170,7 +170,7 @@ function draw(){if(typeof camStep==='function')camStep();
  for(const o of ROOMS)drawRoom(o);
  {const q=LAY.q,ex=q.x+q.dx*(q.n-1),ey=q.y+q.dy*(q.n-1),px=q.dy?11:0,py=q.dx?11:0,len=Math.hypot(ex-q.x,ey-q.y);ctx.strokeStyle='rgba(31,111,120,.35)';ctx.lineWidth=1.2;
   for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(q.x+px*sg,q.y+py*sg);ctx.lineTo(ex+px*sg,ey+py*sg);ctx.stroke();for(let k=0;k<=len;k+=38){const f=len?k/len:0;circ(q.x+(ex-q.x)*f+px*sg,q.y+(ey-q.y)*f+py*sg,2.2,'#7b8f96')}}}
- {const d=LAY.d,up=d.f==='u',nw=windows(),sy=up?d.y+34:d.y-30;box(d.x-24,sy,48,14,4,TH.wall);txt('Tickets',d.x,sy+10,9,'#fff','center');
+ {const d=LAY.d,up=d.f==='u',nw=windows(),sy=up?d.y+34:d.y-30;box(d.x-40,sy,80,14,4,TH.wall);txt('Ticketing / UTS',d.x,sy+10,8.5,'#fff','center');
   const clerks=()=>{for(let i=0;i<nw;i++){const busy=winBusy[i]&&winBusy[i].st==='buy'&&!winBusy[i].path.length;person(winX(i),(up?d.y+20:d.y-4)+(busy?Math.sin(simT*10)*.6:0),TH.wall,'#e0ac69')}};
   if(!up)clerks();box(d.x-42,d.y,84,12,4,TH.wall);box(d.x-42,up?d.y+8:d.y,84,4,2,TH.wallLt);for(let i=0;i<nw;i++)box(winX(i)-5,d.y+3,10,6,1.5,'#cfeefc');if(up)clerks()}
  // entrance
