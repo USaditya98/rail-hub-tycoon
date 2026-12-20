@@ -75,7 +75,7 @@ function trafficTick(dt){if(!S.fore)return;spawnVeh();rightTick(dt);
   else if(v.st==='out'){if(stepTo(v,dt)){if(v.unrev){v.unrev=0;v.rev=0;v.path=outPath(594)}else VEH.splice(i,1)}}}
  for(let i=WALK.length-1;i>=0;i--){const w=WALK[i];if(stepTo(w,dt)){WALK.splice(i,1);if(w.done)w.done()}}
  if(WALK.length>60)WALK.splice(0,WALK.length-60)}
-function drawVeh(v){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.a);
+function drawVeh(v){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.a);if(typeof spVeh==='function'&&spVeh(v)){ctx.restore();return}
  if(v.k==='auto'){box(-10,-6,20,12,4,'rgba(0,0,0,.18)');box(-10,-7,20,13,4,'#1e8f4a');box(-8,-6,13,11,3,v.c);box(4,-5,4,10,1.5,'rgba(30,45,55,.7)');circ(9.5,0,1.3,'#fff6b0')}
  else if(v.k==='bus'){box(-29,-8,58,18,4,'rgba(0,0,0,.18)');box(-29,-9,58,18,4,'#d63031');box(-26,-6,48,12,3,'#e8564a');for(let k=0;k<5;k++)box(-24+k*9.5,-8.5,6,2,1,'#cfeefc'),box(-24+k*9.5,6.5,6,2,1,'#cfeefc');box(23,-7,5,14,1.5,'#cfeefc')}
  else if(v.k==='van'){box(-14,-7,28,15,3,'rgba(0,0,0,.18)');box(-14,-7.5,28,15,3,'#f5f6fa');box(-14,-7.5,18,15,2,'#3498db');box(6,-6,6,12,2,'rgba(30,45,55,.75)');txt(v.job==='ads'?'ADS':'FOOD',-5,3,5.5,'#fff','center',700)}
