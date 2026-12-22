@@ -29,3 +29,6 @@ const RAILN={'Station Tech':'Station','Trains & Rolling Stock':'Trains','Retail 
  'Tracks & Signals':'Signal box','Dispatch & Schedule':'Timetable','Network Heatmap':'Heatmap','Finance & Loans':'Finance','Platform Occupancy':'Occupancy','Performance KPIs':'KPIs','Signal Register':'Register'};
 function railNames(){for(const sp of document.querySelectorAll('#railL button span,#railR button span')){const t=sp.textContent.trim();if(RAILN[t]){sp.parentElement.title=sp.parentElement.title||t;sp.textContent=RAILN[t]}}}
 railNames();setTimeout(railNames,50);setTimeout(railNames,600);
+
+// unbuilt street kiosks are no longer offered: do not draw their placeholders
+{const _dk2=drawKiosk;drawKiosk=function(o){if(!S.rooms[o.k])return;return _dk2(o)}}

@@ -971,3 +971,5 @@ body.desk .glance h3{color:var(--tx3)!important;font-size:11px!important;letter-
 #bHelp{background:transparent!important;border:1px solid var(--ln2)!important;border-radius:5px!important;color:var(--tx2)!important;box-shadow:none!important}
 body.desk .rail button span{font-size:9.5px!important;letter-spacing:0!important}
 #opsDash .od-add,#opsDash button.add,#opsDash [data-act="add"]{background:transparent!important;color:var(--amb)!important;border:1px solid var(--amb)!important}
+/* slim top bar */
+body.opsui #zin,body.opsui #zout,body.opsui #bMus,body.opsui #bSfx,body.opsui #bInst,body.opsui #hubDN,body.opsui #hubNet{display:none!important}

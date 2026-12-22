@@ -16,7 +16,7 @@ function vduSet(on){vduOn=!!on;VDU.hidden=!vduOn;localStorage.setItem('rht-view'
 const VC={bg:'#070b0e',grid:'#0f171c',trk:'#55636c',occ:'#ff4040',rt:'#e8e8e8',plat:'#1a252c',txt:'#9fb0b8',amb:'#ffd23f',grn:'#39d98a',red:'#ff4040',yel:'#ffca28'};
 function vduGeo(W,H){const g=typeof THR==='number'?THR:560,bx=[MXL,IL-g,IL,IR,IR+g,MXR],fx=[.04,.25,.35,.65,.75,.96];
  const X=x=>{x=Math.max(MXL,Math.min(MXR,x));for(let i=0;i<5;i++)if(x<=bx[i+1]){const t=(x-bx[i])/((bx[i+1]-bx[i])||1);return (fx[i]+t*(fx[i+1]-fx[i]))*W}return fx[5]*W};
- const top=64,h=Math.min(330,H*.5),R={D:top+h*.12,C:top+h*.38,B:top+h*.62,A:top+h*.88};return {X,R,g,top,h}}
+ const top=176,h=Math.min(290,H*.4),R={D:top+h*.12,C:top+h*.38,B:top+h*.62,A:top+h*.88};return {X,R,g,top,h}}
 const rowOf=T=>T===TA?'A':T===TB?'B':T===TC?'C':'D';
 const tno=T=>{try{const s=typeof svcOf==='function'?svcOf(T):null;const ty=T.ty||T.nx;return s?s.no:(ty&&T.sched!=null?trainNo(ty,T.sched):'')}catch(e){return ''}};
 function vduOcc(){// occupied extents per row: [x0,x1,label,T,kind]
@@ -31,11 +31,17 @@ function vduOcc(){// occupied extents per row: [x0,x1,label,T,kind]
 function vduDraw(){if(!vduOn)return;const t=performance.now();if(t-vduT<66)return;vduT=t;const st=$('stage'),dpr=Math.min(2,devicePixelRatio||1),W=st.clientWidth,H=st.clientHeight;
  if(VDU.width!==Math.round(W*dpr)||VDU.height!==Math.round(H*dpr)){VDU.width=Math.round(W*dpr);VDU.height=Math.round(H*dpr)}
  const c=VDU.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);VH=[];const G=vduGeo(W,H),X=G.X,R=G.R,blink=Math.floor(t/400)%2;
- c.fillStyle=VC.bg;c.fillRect(0,0,W,H);c.strokeStyle=VC.grid;c.lineWidth=1;for(let x=0;x<W;x+=24){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
- const F=(s,w)=>c.font=(w||500)+' '+s+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',T2=(s,x,y,col,al)=>{c.fillStyle=col;c.textAlign=al||'left';c.fillText(s,x,y)};
- F(13,700);T2((cityName(S.city)+' JN · '+(typeof STCODE!=='undefined'&&STCODE[cityName(S.city)]||'')+' · ROUTE SETTING PANEL').toUpperCase(),18,26,'#cfd8dc');
- F(11);T2((S.interlock?'INTERLOCKED':'MANUAL ROUTE SETTING')+(S.autoPlat?' · AUTO PLATFORMING':'')+' · '+['RELAXED','STANDARD','REALISTIC'][CSET('diff')],18,44,S.interlock?VC.grn:VC.amb);
- F(22,700);T2(hm(((NOW()%1440)+1440)%1440),W-18,30,VC.amb,'right');F(10);T2(['SUN','MON','TUE','WED','THU','FRI','SAT'][dateOf(NOW()).getDay()]+' '+dateOf(NOW()).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase(),W-18,46,VC.txt,'right');
+ c.fillStyle='#090d10';c.fillRect(0,0,W,H);
+ const F=(s,w)=>c.font=(w||500)+' '+s+'px Inter,system-ui,"Segoe UI",Roboto,sans-serif',M=(s,w)=>c.font=(w||500)+' '+s+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',T2=(s,x,y,col,al)=>{c.fillStyle=col;c.textAlign=al||'left';c.fillText(s,x,y)};
+ const card=(x,y,w,h,title)=>{c.fillStyle='#0d1418';c.strokeStyle='#1f2b32';c.lineWidth=1;c.beginPath();c.roundRect(x+.5,y+.5,w,h,8);c.fill();c.stroke();if(title){F(10.5,600);c.letterSpacing='1.2px';T2(title.toUpperCase(),x+14,y+20,'#6b7d86');c.letterSpacing='0px'}};
+ F(17,600);T2(cityName(S.city)+' Junction'+(typeof STCODE!=='undefined'&&STCODE[cityName(S.city)]?' ('+STCODE[cityName(S.city)]+')':''),18,30,'#e8eef1');
+ F(11.5,500);T2('Route setting · '+(S.interlock?'Interlocked':'Manual route setting')+(S.autoPlat?' · Auto platforming':'')+' · '+['Relaxed','Standard','Realistic'][CSET('diff')],18,48,S.interlock?VC.grn:VC.amb);
+ M(24,600);T2(hm(((NOW()%1440)+1440)%1440),W-18,32,'#e8eef1','right');F(11);T2(dateOf(NOW()).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'}),W-18,48,VC.txt,'right');
+ // KPI tiles
+ {let k={n:0,ot:0,dsum:0};try{k=KPI()}catch(e){}const atP=TR.filter(T=>T.st==='stop'||T.st==='closing').length,wt=TR.filter(T=>T.awaitRoute).length;let nx='—';try{const u=(ttUpcoming(NOW(),1)||[])[0];if(u){const m=Math.round(u.dep-(u.ty?u.ty.dwell:8)-NOW()%1440);nx=(m<0?m+1440:m)+' min'}}catch(e){}
+  const tiles=[['On time today',k.n?Math.round(k.ot/k.n*100)+'%':'—',k.n+' departures',k.n&&k.ot/k.n<.8?VC.red:VC.grn],['At platforms',String(atP),'trains standing','#e8eef1'],['Waiting for route',String(wt),S.interlock?'automatic':'needs you',wt?VC.amb:'#e8eef1'],['Next arrival',nx,'scheduled','#e8eef1'],['Delay today',(k.dsum||0)+' min','all departures',(k.dsum||0)>20?VC.red:'#e8eef1']];
+  const tw=(W-36-8*(tiles.length-1))/tiles.length;tiles.forEach(([l,v,sb,col],i)=>{const x=18+i*(tw+8),y=64;card(x,y,tw,60);F(10,600);c.letterSpacing='1px';T2(l.toUpperCase(),x+12,y+18,'#6b7d86');c.letterSpacing='0px';F(20,600);T2(v,x+12,y+44,col);F(10.5);T2(sb,x+tw-12,y+44,'#6b7d86','right')})}
+ card(14,G.top-40,W-28,G.h+74,'Track diagram');
  // platforms
  c.fillStyle=VC.plat;const pIL=X(IL),pIR=X(IR);c.fillRect(pIL,R.D+7,pIR-pIL,R.C-R.D-14);c.fillRect(pIL,R.B+7,pIR-pIL,R.A-R.B-14);
  F(10,700);c.fillStyle='#78909c';c.textAlign='left';
@@ -72,11 +78,11 @@ function vduDraw(){if(!vduOn)return;const t=performance.now();if(t-vduT<66)retur
    T.st==='stop'?'Dispatch '+tno(T)+' (right-click: hold)':'Starter P'+p+' (right-click: hold)')}
  for(const [d,row] of [[1,'C'],[-1,'B']]){const busy=TR.some(U=>opened(U)&&U.dir===d&&U.st==='in'&&!(U.hold>0)&&!U.xov);sig(X(distX(d)),R[row],busy?'grn':'yel','D',row==='C',null)}
  // train describer
- F(11,700);for(const row of ['A','B','C','D'])for(const o of occ[row]){const [a,b,lab,T,kind]=o;if(!lab)continue;const cx=Math.max(30,Math.min(W-30,X((a+b)/2))),y=R[row]+(row==='D'||row==='C'?-26:12);
+ M(11,700);for(const row of ['A','B','C','D'])for(const o of occ[row]){const [a,b,lab,T,kind]=o;if(!lab)continue;const cx=Math.max(30,Math.min(W-30,X((a+b)/2))),y=R[row]+(row==='D'||row==='C'?-26:12);
   const late=T&&T.delay>5,wait=T&&T.awaitRoute;c.fillStyle='#000';c.fillRect(cx-26,y,52,15);c.strokeStyle=wait&&blink?VC.amb:'#2f404a';c.lineWidth=1;c.strokeRect(cx-26,y,52,15);
   T2(lab,cx,y+11,kind==='f'?'#b0bec5':late?VC.red:kind==='d'?'#78909c':VC.amb,'center')}
  // lower boards: route requests and platform status
- const y0=G.top+G.h+34;F(11,700);T2('ROUTE REQUESTS',18,y0,'#78909c');T2('PLATFORMS',W*.36,y0,'#78909c');T2('NEXT ARRIVALS',W*.72,y0,'#78909c');
+ const y0=G.top+G.h+80;card(14,y0-28,W*.34-20,H-y0-20,'Route requests');card(W*.36-10,y0-28,W*.36,H-y0-20,'Platforms');card(W*.72-8,y0-28,W*.28-6,H-y0-20,'Next arrivals');
  const req=TR.filter(T=>T.awaitRoute);F(12,600);
  if(!req.length)T2(S.interlock?'Interlocking sets routes automatically':'No trains waiting',18,y0+22,'#56656e');
  req.forEach((T,i)=>{const y=y0+18+i*30;c.fillStyle='#10181d';c.fillRect(18,y,W*.33-30,24);c.strokeStyle=blink?VC.amb:'#2f404a';c.strokeRect(18,y,W*.33-30,24);
