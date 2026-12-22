@@ -663,3 +663,13 @@ The minimap (bottom right) shows the whole line, the station, depot and every tr
 - **Train Signal Register (R):** every passenger train that departs is recorded with its number, service, route, platform, scheduled and actual arrival, the time its signal was taken off (line clear), scheduled and actual departure, minutes late (RT = right time) and a cause code. Filter to late trains only. Below the table, today's delay minutes are broken down by cause.
 - **Cause codes:** S&T failure (SNT), unusual occurrence (INC), crew not available (CREW), operating: signal not taken off in time (OPTG), traffic: route or platform occupied (TRAF), signal held (SIG), fog (FOG), late running of the incoming rake (LATE), commercial: extended dwell (PAX). The first one recorded, in that priority order, is the cause.
 - **Terminology** (Settings → Gameplay): Standard, or Railway (IR), which uses Indian Railways terms such as take off signal, grant line clear, SM panel, right time and run-through.
+
+## Route setting panel (main screen)
+
+On a desktop the game opens on the route setting panel, a schematic of the station like a real signalling display. Press V (or the PANEL / MAP switch at the top) for the station view.
+
+- **Track:** UP and DN mains, the platform loops for P1 and P4, the islands and the crossovers. A section lights **red** when a train occupies it and **white** when a route is set through it.
+- **Signals:** H = home signal for each platform (on the main where trains arrive), S = starter at the platform exit, D = distant. Red, yellow and green show the real aspect.
+- **Train describer:** every train's number is shown on the track where it is, red when more than 5 minutes late, flashing amber when it is waiting for you.
+- **Controls:** click a home signal to set the route for the waiting train (or to put it to danger and clear it again); click a starter to dispatch the train standing at that platform; right-click a starter to hold the train.
+- **Boards below:** route requests with SET ROUTE, each platform's status with DISPATCH and HOLD, and the next arrivals.
