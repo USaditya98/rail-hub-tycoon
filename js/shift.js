@@ -19,7 +19,7 @@ function shiftReport(r){proWin('shiftWin',()=>{const w=$('shiftWin');if(!w)retur
  <h4 class="kh">Delay minutes by cause</h4><table class="kpt"><thead><tr><th>Code</th><th>Cause</th><th>Minutes</th><th>Responsibility</th></tr></thead><tbody>${cause}</tbody></table>
  <p class="pofoot">Assessment: 60% right-time performance, plus up to 40 points for quick route setting and few operating or traffic delay minutes.</p></div>`})}
 // VDU header: duty strip with START DUTY / HAND OVER
-{const _vd=vduDraw;vduDraw=function(){const t0=vduT;_vd();if(vduT===t0||!vduOn)return;const c=VDU.getContext('2d'),W=VDU.width/Math.min(2,devicePixelRatio||1),x=W*.36,y=16;
+{const _vd=vduDraw;vduDraw=function(){const t0=vduT;_vd();if(vduT===t0||!vduOn||document.body.classList.contains('uiA'))return;const c=VDU.getContext('2d'),W=VDU.width/Math.min(2,devicePixelRatio||1),x=W*.36,y=16;
  c.font='700 11px ui-monospace,SFMono-Regular,Menlo,monospace';c.textAlign='left';
  if(!S.shift){c.fillStyle='#10181d';c.fillRect(x,y,108,22);c.strokeStyle='#ffd23f';c.lineWidth=1;c.strokeRect(x+.5,y+.5,107,21);c.fillStyle='#ffd23f';c.textAlign='center';c.fillText('START DUTY',x+54,y+15);VH.push({x,y,w:108,h:22,fn:shiftStart,tip:'Take an 8-hour shift and get a shift report'});
   const last=(S.shifts||[])[0];if(last){c.textAlign='left';c.fillStyle='#78909c';c.fillText('Last shift: '+last.grade+' · '+last.pp+'% RT',x+118,y+15)}return}
