@@ -111,3 +111,6 @@ function foreAreas(){if(MIN)return;for(const o of FORE){const l=FL(o.k);if(!l||o
    if(on){const [a,b]=ADS[(i+adShift)%4];ctx.fillStyle='#ffd23f';ctx.fillRect(bx-30,by+24,60,2);txt(a,bx,by+13,7,'#f1f5f7','center',700);txt(b,bx,by+21,5.5,'#ffd23f','center')}else txt('TO LET',bx,by+18,6.5,'#90a4ae','center',700)}tag(o.x+5,o.y+5,o.name,l)}}}
 {const _fd4=drawFore;drawFore=function(){const r=_fd4.apply(this,arguments);try{foreAreas()}catch(e){}return r}}
 {const _rg=rangoli;rangoli=function(){if(MIN)return _rg.apply(this,arguments)}}
+// hall amenities: bench sprites instead of blue seat grids, a dark WC sign instead of the white card
+{const _am=drawAmenities;drawAmenities=function(){if(MIN||!spOk('sit1'))return _am();for(const a of amenities()){if(a.kind==='seats'){sp3('sit1',a.x+a.w/2,a.y+a.h*.5,a.w);sp3('sit3',a.x+a.w/2,a.y+a.h,a.w)}
+ else{box(a.x,a.y,a.w,a.h,3,'#2a3238','#1b252b',1.5);box(a.x+a.w/2-12,a.y+a.h/2-7,24,14,2,'rgba(17,22,26,.9)');txt('WC',a.x+a.w/2,a.y+a.h/2+3,7.5,'#ffd23f','center',700)}}}}

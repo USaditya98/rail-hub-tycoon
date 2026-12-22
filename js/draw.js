@@ -122,7 +122,7 @@ function drawTrain(T){if(T.st==='away'||!T.ty)return;const y=T.ty,Y0=T.y0+(T.yo|
 }
 function status(T){if(!opened(T))return 'Platform '+TNUM.get(T)+' closed';return T.st==='away'?(T.nx?T.nx.name+' '+clk(T.sched)+(T.delay?' +'+T.delay:''):'—'):(T.st==='stop'||T.st==='closing')?T.ty.name+' boarding':T.st==='in'?T.ty.name+' arriving':'Departing'}
 
-function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+function resize(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min((typeof S!=='undefined'&&S.set&&S.set.gfx===2)?1:2.5,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  const top=DESK?6:50,avail=h-top,fit=avail/FH,s0=Math.min(w/W0,Math.max(fit,1.15));if(cam.z==null)cam.z=DESK?cl((w/1300)/s0,.6,2.4):w<600?1.3:1;const s=s0*cam.z;view.s0=s0;view.s=s;view.d=d;view.top=top;view.avail=avail;view.w=w;view.h=h;clampCam();
  view.ox=-cam.x*s;view.oy=top-cam.y*s;view.L=cam.x;view.R=cam.x+w/s;view.T=cam.y-top/s;view.B=cam.y+avail/s}
 function clampCam(){const s=view.s,visW=view.w/s,vis=view.avail/s;cam.x=visW>=MXR-MXL?(W0-visW)/2:cam.x==null?(W0-visW)/2:cl(cam.x,MXL,MXR-visW);cam.y=vis>=FH?YMIN-(vis-FH)/2:cl(cam.y,YMIN,YMAX-vis)}
@@ -174,7 +174,7 @@ function draw(){if(typeof camStep==='function')camStep();
  for(const o of ROOMS)drawRoom(o);
  {const q=LAY.q,ex=q.x+q.dx*(q.n-1),ey=q.y+q.dy*(q.n-1),px=q.dy?11:0,py=q.dx?11:0,len=Math.hypot(ex-q.x,ey-q.y);ctx.strokeStyle='rgba(31,111,120,.35)';ctx.lineWidth=1.2;
   for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(q.x+px*sg,q.y+py*sg);ctx.lineTo(ex+px*sg,ey+py*sg);ctx.stroke();for(let k=0;k<=len;k+=38){const f=len?k/len:0;circ(q.x+(ex-q.x)*f+px*sg,q.y+(ey-q.y)*f+py*sg,2.2,'#7b8f96')}}}
- {const d=LAY.d,up=d.f==='u',nw=windows(),sy=up?d.y+34:d.y-30;box(d.x-40,sy,80,14,4,TH.wall);txt('Ticketing / UTS',d.x,sy+10,8.5,'#fff','center');
+ {const d=LAY.d,up=d.f==='u',nw=windows(),sy=up?d.y+34:d.y-30;box(d.x-40,sy,80,14,3,MIN?TH.wall:'rgba(17,22,26,.86)');txt('Ticketing / UTS',d.x,sy+10,8,MIN?'#fff':'#e8eef1','center',700);
   const clerks=()=>{for(let i=0;i<nw;i++){const busy=winBusy[i]&&winBusy[i].st==='buy'&&!winBusy[i].path.length;person(winX(i),(up?d.y+20:d.y-4)+(busy?Math.sin(simT*10)*.6:0),TH.wall,'#e0ac69')}};
   if(!up)clerks();box(d.x-42,d.y,84,12,4,TH.wall);box(d.x-42,up?d.y+8:d.y,84,4,2,TH.wallLt);for(let i=0;i<nw;i++)box(winX(i)-5,d.y+3,10,6,1.5,'#cfeefc');if(up)clerks()}
  // entrance

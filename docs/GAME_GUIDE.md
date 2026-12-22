@@ -634,3 +634,20 @@ Some older sections of this guide still mention those features; they are no long
 - Built forecourt areas get their own details: auto shelter, prepaid taxi booth and cycle rickshaws at the auto bay, food carts at the food plaza, two-wheelers in the parking, and a police jeep by the RPF post.
 - Shops and facilities show their interiors edge to edge with a small name and level tag; the forecourt food plaza, cloak room and hoardings use paved, realistic layouts.
 - Passengers play their walking animation only while they move; anyone queuing or waiting on a platform stands still.
+
+## Settings and controls
+
+Settings (O, or the gear) is a tabbed control centre:
+
+- **Gameplay:** difficulty (Relaxed halves delay refunds and spaces incidents out; Realistic raises refunds by 60% and brings incidents sooner), pause when an incident needs a decision, pause when a train waits for a route, notifications (All, Important only, Off; everything is still written to the event log), incidents and season.
+- **Operations:** service hours, passenger limit, shop hours.
+- **Display:** style (Detailed or Schematic), weather, day and night, tooltips, text size; graphics quality (High, Balanced without smoke and rain splashes, Performance without platform crowds and furniture at standard resolution), minimap and a frame-rate overlay.
+- **Audio:** music, sound effects, spoken announcements.
+- **Controls:** edge panning and its speed, inverted wheel zoom, zoom sensitivity, and the full keyboard list.
+- **Data:** save code export and import, reset.
+
+Command palette: press Ctrl K (Cmd K on a Mac) and type, for example "platform 3", "timetable", "let in" or "depot", then Enter.
+
+Keys: Space pause, 1 2 3 speed, W A S D move, + − zoom, F fit the whole line, T timetable, G signal box, Enter let in the train that has waited longest, I minimap, Z X C V B panel tabs, L board view, M / N music / sound, O settings, Esc close.
+
+The minimap (bottom right) shows the whole line, the station, depot and every train: blue moving, amber at a platform, red waiting for a route. Click or drag it to move the view.
