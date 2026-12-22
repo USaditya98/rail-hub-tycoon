@@ -886,3 +886,13 @@ body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
 .hubWin .fr b.neg{color:#ff6e6e}
 .hubWin small,.hubWin em{color:#8fa1a9}
 .hubWin button:disabled{background:#141c21!important;color:#55656d!important;border-color:#1e2a31!important;cursor:default}
+/* Train Signal Register */
+.tsrw{max-height:46vh;overflow:auto;border:1px solid #22303a;border-radius:6px}
+.kpt.tsr{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.kpt.tsr th{position:sticky;top:0;background:#11181d;font-family:Inter,system-ui,sans-serif}
+.kpt.tsr tr.warn td:nth-child(10){color:#ffca28}.kpt.tsr tr.late td:nth-child(10),.kpt.tsr tr.late td:nth-child(11){color:#ff6e6e}
+.tcl{display:flex;flex-direction:column;gap:6px}
+.tca{display:grid;grid-template-columns:52px 1fr 70px;grid-template-rows:auto auto;column-gap:10px;align-items:center;font:600 12px Inter,system-ui,sans-serif;color:#cfd8dc}
+.tca i{display:block;height:8px;border-radius:4px;background:#c62828;min-width:4px}
+.tca b{text-align:right;color:#e8eef1}.tca em{grid-column:2/4;font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#8fa1a9}
+.mut{color:#78909c}

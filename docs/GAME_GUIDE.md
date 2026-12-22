@@ -657,3 +657,9 @@ The minimap (bottom right) shows the whole line, the station, depot and every tr
 - **Platform occupancy (P):** a graphical working timetable. Each platform is a row; each train is a bar from arrival to departure. Blue bars are on the platform or approaching, grey have departed, red hatching shows a train running late, and a red outline marks a conflict (two trains on one platform less than 2 minutes apart). Use Earlier / Now / Later and the 4, 12 and 24 h ranges; the footer shows today's utilisation of each platform.
 - **Performance KPIs (K):** punctuality today and overall (departures within 5 minutes), average delay, departures run against scheduled, late departures, delay refunds paid, operating result, passenger satisfaction, passengers handled, throughput and automation, plus a table of today's worst delays.
 - The top bar shows the station grade (NSG-6 to NSG-1) and passenger satisfaction. Milestones are written to the event log instead of popping up.
+
+## Train Signal Register and terminology
+
+- **Train Signal Register (R):** every passenger train that departs is recorded with its number, service, route, platform, scheduled and actual arrival, the time its signal was taken off (line clear), scheduled and actual departure, minutes late (RT = right time) and a cause code. Filter to late trains only. Below the table, today's delay minutes are broken down by cause.
+- **Cause codes:** S&T failure (SNT), unusual occurrence (INC), crew not available (CREW), operating: signal not taken off in time (OPTG), traffic: route or platform occupied (TRAF), signal held (SIG), fog (FOG), late running of the incoming rake (LATE), commercial: extended dwell (PAX). The first one recorded, in that priority order, is the cause.
+- **Terminology** (Settings → Gameplay): Standard, or Railway (IR), which uses Indian Railways terms such as take off signal, grant line clear, SM panel, right time and run-through.

@@ -2,7 +2,7 @@
 // Loaded after control.js. Daily KPI log S.kpi {d: day number, n, dsum, late, ot, ref, list:[[no,name,delay,pl]]} is filled by a delayRefund wrapper.
 const KPI=()=>{const d=dayN();if(!S.kpi||S.kpi.d!==d)S.kpi={d,n:0,dsum:0,late:0,ot:0,ref:0,list:[]};return S.kpi};
 {const _dr=delayRefund;delayRefund=function(T){try{const k=KPI(),dl=Math.max(0,T.delay||0);k.n++;k.dsum+=dl;if(dl>5)k.late++;else k.ot++;
- if(dl>0){k.list.push([T.svc&&T.svc.no||'',T.ty?T.ty.name:'',dl,TNUM.get(T)]);k.list.sort((a,b)=>b[2]-a[2]);k.list.length=Math.min(k.list.length,8)}}catch(e){}
+ if(dl>0){const sv=typeof svcOf==='function'?svcOf(T):null;k.list.push([sv?sv.no:'',T.ty?T.ty.name:'',dl,TNUM.get(T)]);k.list.sort((a,b)=>b[2]-a[2]);k.list.length=Math.min(k.list.length,8)}}catch(e){}
  const c0=S.coins,r=_dr(T);try{if(S.coins<c0)KPI().ref+=c0-S.coins}catch(e){}return r}}
 // achievements are logged, not announced
 {const _t=toast;toast=function(m){const s=String(m);if(/^Achievement unlocked/i.test(s)){try{EVLOG.unshift([hm(NOW()),'Milestone: '+s.replace(/^Achievement unlocked:\s*/i,'').replace(/\s*·.*$/,'')]);EVLOG.length=Math.min(EVLOG.length,30)}catch(e){}return}return _t(m)}}
@@ -15,7 +15,7 @@ function proWin(id,render){let w=$(id);if(!w){w=document.createElement('div');w.
 const PO={span:240,off:-60};
 const typeOf=k=>{try{return allTrains().find(t=>t.k===k)}catch(e){return null}};
 function poBars(){const D=dayN(),day0=D*1440,list=(ttList()||[]).filter(s=>{try{return ttRuns(s,D)}catch(e){return true}}),bars=[];
- for(const s of list){const ty=typeOf(s.k),dw=Math.max(2,(ty?ty.dwell:10)*(typeof TF==='number'?TF:1)),pl=String(s.pl),T=TR.find(t=>t.svc===s),done=S.ttDone&&S.ttDone[pl+'@'+(day0+s.dep)];
+ for(const s of list){const ty=typeOf(s.k),dw=Math.max(2,(ty?ty.dwell:10)*(typeof TF==='number'?TF:1)),pl=String(s.pl),T=TR.find(t=>t.svc===pl+'@'+(day0+s.dep)),done=S.ttDone&&S.ttDone[pl+'@'+(day0+s.dep)];
   const late=T&&T.delay?T.delay:0;bars.push({s,pl,a:s.dep-dw,b:s.dep,late,live:!!(T&&T.st!=='away'),done:!!done,name:ty?ty.name:s.k})}
  const by={};for(const x of bars)(by[x.pl]=by[x.pl]||[]).push(x);for(const p in by){const v=by[p].sort((a,b)=>a.a-b.a);for(let i=1;i<v.length;i++)if(v[i].a<v[i-1].b+v[i-1].late+2){v[i].cf=v[i-1].cf=true}}return bars}
 function poRender(a){if(a==='prev')PO.off-=60;else if(a==='next')PO.off+=60;else if(a==='now')PO.off=-60;else if(a&&a.startsWith('span'))PO.span=+a.slice(4);
