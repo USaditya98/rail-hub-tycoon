@@ -677,3 +677,7 @@ On a desktop the game opens on the route setting panel, a schematic of the stati
 ## Side panel
 
 The panel keeps only railway operations: Station (rating, finances, platform extension, fare policy), Trains (dashboard, interlocking, auto platforming, platforms 2–4, depot, timetable, running map, signal box, fleet), Shops (station facilities and forecourt), Staff (train drivers, Station Master, RPF, cleaners) and Goals (station grade, scenarios, station log). Speed and multiplier upgrades, platform tickets, street kiosks, starter missions, relocation and the achievements list have been removed.
+
+## Duty shifts
+
+Press START DUTY at the top of the route setting panel to take an 8-hour shift. The strip shows time left, trains handled and right-time percentage; HAND OVER ends it early. At the end you get a shift report: assessment A–E, trains handled, right-time running, average delay, how quickly you set routes for waiting trains, passengers, operating result and delay minutes by cause, marked as signaller/regulation (operating, traffic) or external. Past shifts are listed in Goals → Duty.

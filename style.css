@@ -924,7 +924,7 @@ body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
 /* VDU route-setting panel */
 #vdu{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:block}
 #vdu[hidden]{display:none}
-#vduSw{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;display:flex;background:#0b1114;border:1px solid #2a3942;border-radius:6px;padding:2px}
+#vduSw{position:absolute;top:14px;right:120px;z-index:6;display:flex;background:#0b1114;border:1px solid #2a3942;border-radius:6px;padding:2px}
 #vduSw button{all:unset;cursor:pointer;padding:5px 14px;border-radius:4px;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#78909c}
 #vduSw button[aria-pressed="true"]{background:#24343e;color:#ffd23f}
 body:not(.desk) #vduSw{display:none}

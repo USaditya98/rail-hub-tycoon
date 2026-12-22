@@ -11,7 +11,7 @@ function drawer(id,v){$(id).classList.toggle('open',v);railSync()}
 function closeDrawers(){drawer('panel',false);drawer('side',false)}
 function openTab2(t){if($('panel').classList.contains('open')&&tab===t){drawer('panel',false);return}document.querySelector('.tabs button[data-t="'+t+'"]').click();drawer('panel',true)}
 for(const b of document.querySelectorAll('#railR button'))b.addEventListener('click',()=>{sfx('click');openTab2(b.dataset.tab)});
-for(const b of document.querySelectorAll('#railL button'))b.addEventListener('click',()=>{sfx('click');drawer('side',!$('side').classList.contains('open'))});
+for(const b of document.querySelectorAll('#railL button:not(.hubL)'))b.addEventListener('click',()=>{sfx('click');drawer('side',!$('side').classList.contains('open'))});
 function railDots(){for(const b of document.querySelectorAll('#railR button')){const tb=document.querySelector('.tabs button[data-t="'+b.dataset.tab+'"]');b.classList.toggle('dot',!!tb&&(tb.classList.contains('dot')||(b.dataset.tab===tab&&!$('panel').classList.contains('open')&&items(tab).some(i=>i.can&&!i.nodot))))}}
 // game speed
 let SPEED=1,lastSpeed=1;
