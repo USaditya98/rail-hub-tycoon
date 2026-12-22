@@ -21,7 +21,7 @@ function shiftReport(r){proWin('shiftWin',()=>{const w=$('shiftWin');if(!w)retur
 // VDU header: duty strip with START DUTY / HAND OVER
 {const _vd=vduDraw;vduDraw=function(){const t0=vduT;_vd();if(vduT===t0||!vduOn)return;const c=VDU.getContext('2d'),W=VDU.width/Math.min(2,devicePixelRatio||1),x=W*.5+120,y=12;
  c.font='700 11px ui-monospace,SFMono-Regular,Menlo,monospace';c.textAlign='left';
- if(!S.shift){c.fillStyle='#ffd23f';c.fillRect(x,y,108,22);c.fillStyle='#11181d';c.textAlign='center';c.fillText('START DUTY',x+54,y+15);VH.push({x,y,w:108,h:22,fn:shiftStart,tip:'Take an 8-hour shift and get a shift report'});
+ if(!S.shift){c.fillStyle='#10181d';c.fillRect(x,y,108,22);c.strokeStyle='#ffd23f';c.lineWidth=1;c.strokeRect(x+.5,y+.5,107,21);c.fillStyle='#ffd23f';c.textAlign='center';c.fillText('START DUTY',x+54,y+15);VH.push({x,y,w:108,h:22,fn:shiftStart,tip:'Take an 8-hour shift and get a shift report'});
   const last=(S.shifts||[])[0];if(last){c.textAlign='left';c.fillStyle='#78909c';c.fillText('Last shift: '+last.grade+' · '+last.pp+'% RT',x+118,y+15)}return}
  const now=NOW(),left=Math.max(0,S.shift.t1-now),rows=(S.tsr||[]).filter(r=>r.ad>=S.shift.t0),rt=rows.filter(r=>r.dl<=5).length,pp=rows.length?Math.round(rt/rows.length*100):100;
  c.fillStyle='#10181d';c.fillRect(x,y,300,22);c.strokeStyle='#39d98a';c.strokeRect(x,y,300,22);c.fillStyle='#39d98a';c.fillText('ON DUTY',x+8,y+15);c.fillStyle='#e8eef1';

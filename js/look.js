@@ -24,3 +24,8 @@ const PHIDE={station:['parking','ptk','flow','desk','gate','walk','offpk','toile
  if(t==='rooms'&&KIOSKS)L=L.filter(i=>!KIOSKS.some(k=>k.k===i.id));
  L=L.filter(i=>!(i.sec&&/^(Boosts|Goals|Next city|Achievements|Upgrades|Street kiosks|Timing)/.test(i.sec)));
  return L.filter((i,k,a)=>!(i.sec&&(k===a.length-1||a[k+1].sec)))}}
+// ---------- unified naming on the rails ----------
+const RAILN={'Station Tech':'Station','Trains & Rolling Stock':'Trains','Retail & Services':'Commercial','Staff & Rosters':'Staff','Goals & Milestones':'Goals','Research & Dev':'R&D',
+ 'Tracks & Signals':'Signal box','Dispatch & Schedule':'Timetable','Network Heatmap':'Heatmap','Finance & Loans':'Finance','Platform Occupancy':'Occupancy','Performance KPIs':'KPIs','Signal Register':'Register'};
+function railNames(){for(const sp of document.querySelectorAll('#railL button span,#railR button span')){const t=sp.textContent.trim();if(RAILN[t]){sp.parentElement.title=sp.parentElement.title||t;sp.textContent=RAILN[t]}}}
+railNames();setTimeout(railNames,50);setTimeout(railNames,600);

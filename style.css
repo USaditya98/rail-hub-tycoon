@@ -928,3 +928,46 @@ body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
 #vduSw button{all:unset;cursor:pointer;padding:5px 14px;border-radius:4px;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#78909c}
 #vduSw button[aria-pressed="true"]{background:#24343e;color:#ffd23f}
 body:not(.desk) #vduSw{display:none}
+/* ================= unified control-room design system ================= */
+:root{--bg0:#080c0f;--bg1:#0d1418;--bg2:#11181d;--bg3:#18232a;--ln:#1f2b32;--ln2:#2b3a43;--tx:#dfe7ea;--tx2:#9fb0b8;--tx3:#6b7d86;--amb:#ffd23f;--grn:#39d98a;--red:#ff5252}
+body.desk{background:var(--bg0)!important}
+#topbar,#hubT{background:var(--bg1)!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important}
+#hubT b,#hubT small{letter-spacing:.02em}
+#zoom button,#hubT button{background:transparent!important;border:1px solid var(--ln2)!important;border-radius:5px!important;color:var(--tx2)!important;box-shadow:none!important}
+#zoom button:hover,#hubT button:hover{background:var(--bg3)!important;color:var(--tx)!important}
+#zoom button.off{opacity:.5}
+#speed button{background:transparent!important;border:1px solid transparent!important;border-radius:5px!important;color:var(--tx2)!important;box-shadow:none!important;font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important}
+#speed button[aria-pressed="true"]{background:var(--bg3)!important;border-color:var(--amb)!important;color:var(--amb)!important}
+/* rails */
+body.desk .rail{background:var(--bg1)!important}
+body.desk #railL{border-right:1px solid var(--ln)!important}body.desk #railR{border-left:1px solid var(--ln)!important}
+body.desk .rail button{background:transparent!important;color:var(--tx3)!important;border-radius:0!important;box-shadow:none!important;border:0!important;font-size:10px!important;letter-spacing:.02em;line-height:1.15!important;position:relative}
+body.desk .rail button span{font-size:10px!important;white-space:nowrap}
+body.desk .rail button:hover{color:var(--tx)!important;background:var(--bg2)!important}
+body.desk .rail button[aria-pressed="true"]{color:var(--amb)!important;background:var(--bg2)!important}
+body.desk #railL button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--amb)!important}
+body.desk #railR button[aria-pressed="true"]{box-shadow:inset -3px 0 0 var(--amb)!important}
+/* drawers */
+body.desk #side,body.desk #panel{background:var(--bg1)!important;border-color:var(--ln)!important}
+#tt,body.desk .glance{background:var(--bg2)!important;border:1px solid var(--ln)!important;border-radius:6px!important;box-shadow:none!important}
+#tt .tth b{color:var(--tx)!important;font-size:13px!important;letter-spacing:.1em;text-transform:uppercase}
+#tt .tsys button,#tt .vb,#tt .ttv button{background:transparent!important;color:var(--tx2)!important;border:1px solid var(--ln2)!important;border-radius:4px!important;box-shadow:none!important;font-size:11px!important;padding:3px 8px!important}
+#tt .vb[aria-pressed="true"]{color:var(--grn)!important;border-color:#24543d!important}
+#tt .ttv button[aria-selected="true"]{color:var(--amb)!important;border-color:var(--amb)!important;background:var(--bg3)!important}
+#ttClock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;color:var(--amb)!important;background:transparent!important}
+#tt table{font-variant-numeric:tabular-nums}#tt td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amb)}
+#tt th{color:var(--tx3)!important;font-size:10.5px!important;letter-spacing:.08em;text-transform:uppercase}
+body.desk .glance h3{color:var(--tx3)!important;font-size:11px!important;letter-spacing:.12em;text-transform:uppercase}
+.tabs{background:var(--bg2)!important;border:1px solid var(--ln)!important;border-radius:6px!important}
+.tabs button{background:transparent!important;color:var(--tx2)!important;border-radius:4px!important}
+.tabs button[aria-selected="true"]{color:var(--amb)!important;background:var(--bg3)!important}
+#mode,#panel #hint,body.desk .bar #hint{display:none!important}
+/* alerts */
+#expBar{background:var(--bg2)!important;border:1px solid var(--ln2)!important;border-left:3px solid var(--red)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+#expBar button{background:transparent!important;color:var(--red)!important;border:1px solid var(--red)!important;border-radius:4px!important;box-shadow:none!important}
+#ann{background:var(--bg2)!important;border:1px solid var(--ln2)!important;border-left:3px solid var(--amb)!important;border-radius:6px!important}
+#toast{background:var(--bg2)!important;border:1px solid var(--ln2)!important;border-radius:5px!important;color:var(--tx)!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+#opsDash button{box-shadow:none!important}
+#bHelp{background:transparent!important;border:1px solid var(--ln2)!important;border-radius:5px!important;color:var(--tx2)!important;box-shadow:none!important}
+body.desk .rail button span{font-size:9.5px!important;letter-spacing:0!important}
+#opsDash .od-add,#opsDash button.add,#opsDash [data-act="add"]{background:transparent!important;color:var(--amb)!important;border:1px solid var(--amb)!important}

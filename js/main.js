@@ -6,7 +6,7 @@ function setDesk(on){DESK=on;document.body.classList.toggle('desk',on);if(!on){$
  if(on)$('tt').hidden=false;else $('tt').hidden=!S.tt;cam.z=null;cam.x=null;sig='';resize();renderTT()}
 DESKQ.addEventListener('change',e=>setDesk(e.matches));
 // drawers and rails
-function railSync(){for(const b of document.querySelectorAll('#railR button'))b.setAttribute('aria-pressed',$('panel').classList.contains('open')&&tab===b.dataset.tab);for(const b of document.querySelectorAll('#railL button'))b.setAttribute('aria-pressed',$('side').classList.contains('open'))}
+function railSync(){for(const b of document.querySelectorAll('#railR button'))b.setAttribute('aria-pressed',$('panel').classList.contains('open')&&tab===b.dataset.tab);for(const b of document.querySelectorAll('#railL button:not(.hubL)'))b.setAttribute('aria-pressed',$('side').classList.contains('open'))}
 function drawer(id,v){$(id).classList.toggle('open',v);railSync()}
 function closeDrawers(){drawer('panel',false);drawer('side',false)}
 function openTab2(t){if($('panel').classList.contains('open')&&tab===t){drawer('panel',false);return}document.querySelector('.tabs button[data-t="'+t+'"]').click();drawer('panel',true)}
@@ -54,7 +54,7 @@ function showTip(){const t=$('tip');if(!tipXY||SET().tips===0){t.style.display='
  cv.style.cursor='pointer';t.replaceChildren();const b=document.createElement('b');b.textContent=inf[0];t.appendChild(b);for(const l of inf.slice(1))if(l){const sp=document.createElement('span');sp.textContent=l;t.appendChild(sp)}
  t.style.display='block';const W=t.offsetWidth,H=t.offsetHeight;t.style.left=Math.min(sx+16,view.w-W-8)+'px';t.style.top=Math.min(sy+16,view.h-H-8)+'px'}
 // at a glance
-function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[['Rating',stars()+' '+Math.round(S.rating??70)+'%'],['Profit',fmtS(v)+'/min'],['Riders in station',riders.length],['Waiting on platforms',platN],['Trains running',inService()+' / '+drivers()+' drivers'],['Cleanliness',Math.round(S.clean??100)+'%'],['Conditions',CEV?CEV.n:period(NOW()).n],['Season',SEA?SEA.n:'—']];
+function renderGlance(){if(!DESK)return;const v=incMin(),isl=S.plat3?2:1,rows=[['Station rating',Math.round(S.rating??70)+'%'],['Profit',fmtS(v)+'/min'],['Passengers in station',riders.length],['Waiting on platforms',platN],['Trains running',inService()+' / '+drivers()+' drivers'],['Cleanliness',Math.round(S.clean??100)+'%'],['Conditions',CEV?CEV.n:period(NOW()).n],['Season',SEA?SEA.n:'—']];
  const g=$('glance');g.replaceChildren();const h=document.createElement('h3');h.textContent='Station at a glance';g.appendChild(h);for(const [a,b] of rows){const s1=document.createElement('span');s1.textContent=a;const b1=document.createElement('b');b1.textContent=b;if(a==='Profit'&&v<0)b1.style.color='#ff8a65';g.append(s1,b1)}}
 // ---------- settings ----------
 function applyScale(){const v=SET().scale||1;for(const id of ['panel','side'])$(id).style.zoom=v===1?'':v;document.querySelector('.hud').style.zoom=v===1?'':v;for(const b of document.querySelectorAll('#sScale button'))b.setAttribute('aria-pressed',+b.dataset.v===v)}
