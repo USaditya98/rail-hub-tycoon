@@ -896,3 +896,28 @@ body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
 .tca i{display:block;height:8px;border-radius:4px;background:#c62828;min-width:4px}
 .tca b{text-align:right;color:#e8eef1}.tca em{grid-column:2/4;font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#8fa1a9}
 .mut{color:#78909c}
+/* ---------- adult visual pass ---------- */
+#cv{filter:saturate(.68) contrast(1.06) brightness(.93)!important}
+#start{background:rgba(6,10,13,.9)!important;backdrop-filter:blur(4px)}
+#start .stcard{background:#0f161a!important;border:1px solid #26333b!important;border-radius:8px!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;width:min(480px,94vw)!important;overflow:hidden;color:#dfe7ea}
+#start .start-art{background:#0b1114!important;border-bottom:1px solid #22303a}
+#start .stlogo img{display:none}
+#start h1{font:700 20px Inter,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#e8eef1!important}
+#start .sttag{color:#8fa1a9!important;font-size:13px}
+#start .stsave{background:#0b1114!important;border:1px solid #22303a!important;color:#cfd8dc!important}
+#start .stbtns button{background:#18232a!important;color:#cfd8dc!important;border:1px solid #2f404a!important;border-radius:6px!important;font:600 13px Inter,system-ui,sans-serif!important;box-shadow:none!important}
+#start .stbtns .stgo{background:#ffd23f!important;color:#11181d!important;border-color:#ffd23f!important;letter-spacing:.08em;text-transform:uppercase}
+#start .sthelp{color:#b0bec5}
+/* side panel cards: flat, dark, no clip-art */
+.card i.art{display:none!important}
+.card{background:#11181d!important;border:1px solid #22303a!important;border-radius:6px!important;box-shadow:none!important;color:#cfd8dc}
+.card .hd b{color:#e8eef1!important;font-weight:600!important;letter-spacing:.01em}
+.card .eff{color:#8fa1a9!important}
+.card .prog{background:#0b1114!important;border-radius:2px!important;height:4px!important}.card .prog i{background:#ffd23f!important;border-radius:2px!important}
+.card>button{background:#18232a!important;color:#ffd23f!important;border:1px solid #2f404a!important;border-radius:5px!important;box-shadow:none!important;text-shadow:none!important}
+.card>button:disabled{color:#55656d!important;border-color:#1e2a31!important}
+.card>button>i{display:none!important}
+#mode{background:#0b1114!important;border:1px solid #2a3942!important;border-radius:6px!important}
+#mode button{background:transparent!important;color:#9fb0b8!important;border-radius:4px!important;box-shadow:none!important}
+#mode button[aria-pressed="true"]{background:#24343e!important;color:#ffd23f!important}
+#panel .tabs button,.tabs button{box-shadow:none!important}
