@@ -14,3 +14,13 @@ lock=function(x,y){if(MIN){ctx.strokeStyle='#bfcbce';return}txt('NOT BUILT',x,y+
 // minimap hides while a side drawer covers the map
 {const _mv=miniVis;miniVis=function(){_mv();const o=['panel','side'].some(i=>$(i)&&$(i).classList.contains('open'));if(o)MM.hidden=true}}
 setInterval(()=>{try{miniVis()}catch(e){}},400);
+// ---------- side panel trimmed to railway operations: no speed/multiplier upgrades, no tycoon extras ----------
+// Hidden cards keep their saved levels (nothing is lost); staff cards move to the Staff tab.
+const PHIDE={station:['parking','ptk','flow','desk','gate','walk','offpk','toilets','bins','lifts','drivers','cleaners','smo','rpf'],train:['fare','cap','freq'],
+ rooms:['icecream','flowers','foodtruck','local'],goals:['move','install','tour']};
+{const _it=items;items=function(t){let L=_it(t);
+ if(t==='staff'){const st=_it('station'),pick=id=>st.find(i=>i.id===id);return [{sec:'Train crew'},pick('drivers'),{sec:'Station staff'},pick('smo'),pick('rpf'),pick('cleaners')].filter(Boolean)}
+ const h=new Set(PHIDE[t]||[]);L=L.filter(i=>!(i.id&&(h.has(i.id)||(t==='goals'&&(/^m\d/.test(i.id)||/^a_/.test(i.id))))));
+ if(t==='rooms'&&KIOSKS)L=L.filter(i=>!KIOSKS.some(k=>k.k===i.id));
+ L=L.filter(i=>!(i.sec&&/^(Boosts|Goals|Next city|Achievements|Upgrades|Street kiosks|Timing)/.test(i.sec)));
+ return L.filter((i,k,a)=>!(i.sec&&(k===a.length-1||a[k+1].sec)))}}

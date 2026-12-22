@@ -673,3 +673,7 @@ On a desktop the game opens on the route setting panel, a schematic of the stati
 - **Train describer:** every train's number is shown on the track where it is, red when more than 5 minutes late, flashing amber when it is waiting for you.
 - **Controls:** click a home signal to set the route for the waiting train (or to put it to danger and clear it again); click a starter to dispatch the train standing at that platform; right-click a starter to hold the train.
 - **Boards below:** route requests with SET ROUTE, each platform's status with DISPATCH and HOLD, and the next arrivals.
+
+## Side panel
+
+The panel keeps only railway operations: Station (rating, finances, platform extension, fare policy), Trains (dashboard, interlocking, auto platforming, platforms 2–4, depot, timetable, running map, signal box, fleet), Shops (station facilities and forecourt), Staff (train drivers, Station Master, RPF, cleaners) and Goals (station grade, scenarios, station log). Speed and multiplier upgrades, platform tickets, street kiosks, starter missions, relocation and the achievements list have been removed.
