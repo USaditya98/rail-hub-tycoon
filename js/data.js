@@ -115,7 +115,7 @@ const STAFF=[
  {k:'cond',n:'Conductor',d:l=>'Train fares +'+(25*l)+'%'}
 ];
 const SCOST=[5,10,20,40,80];
-const EVENTS=[{k:'tour',n:'Tour group',d:'3× riders',dur:15},{k:'spree',n:'Shopping spree',d:'3× shop income',dur:20},{k:'fare',n:'Holiday fares',d:'2× ticket price',dur:20}];
+const EVENTS=[{k:'tour',n:'Group booking',d:'3× passenger arrivals',dur:15},{k:'spree',n:'Retail peak',d:'3× retail income',dur:20},{k:'fare',n:'Festival surge pricing',d:'2× fares',dur:20}];
 const MSL=[[10,1],[25,2],[50,3],[100,5],[150,5],[200,8]];
 const P2COST=15000;
 const F={flow:l=>Math.max(.2,2.2*.955**l),desk:l=>Math.max(.15,1.6*.95**l),gate:l=>Math.max(.12,1.1*.95**l),walk:l=>1+.06*l,fare:l=>1.13**l,cap:l=>8+2*l,freq:l=>Math.max(18,50*.975**l)};

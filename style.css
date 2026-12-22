@@ -854,3 +854,35 @@ body:not(.desk) #zoom.open{background:rgba(16,28,34,.75)}
 #miniMap[hidden]{display:none}
 #fpsBox{position:absolute;left:12px;top:12px;z-index:31;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9be7a5;background:rgba(10,14,17,.8);border:1px solid #23313a;border-radius:5px;padding:4px 8px;pointer-events:none}
 #fpsBox[hidden]{display:none}
+/* ---------- professional tools: occupancy chart, KPI dashboard ---------- */
+.proWin .hw.wide{width:min(940px,95vw)}
+.potb{display:flex;gap:6px;align-items:center;margin:8px 0}
+.potb span{flex:1}
+.potb button,.proWin .potb button{background:#1c2a33;color:#cfd8dc;border:1px solid #2f404a;border-radius:5px;padding:5px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.potb button.on{color:#ffd23f;border-color:#ffd23f}
+.pokey{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 4px;font:500 11.5px Inter,system-ui,sans-serif;color:#9fb0b8}
+.pokey i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pokey i.hatch{background:repeating-linear-gradient(45deg,#c62828 0 3px,#5a1f1f 3px 6px)}
+.pofoot{font:500 12px Inter,system-ui,sans-serif;color:#9fb0b8;margin-top:6px}
+.pofoot .bad,.kpt .bad{color:#ff6e6e}.pofoot .ok{color:#7ee2a8}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kt{background:#0f161a;border:1px solid #22303a;border-radius:7px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kt small{font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#78909c}
+.kt b{font:700 20px Inter,system-ui,sans-serif;color:#e8eef1}
+.kt em{font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#8fa1a9}
+.kt.ok b{color:#7ee2a8}.kt.bad b{color:#ff6e6e}
+.kh{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#78909c;margin:14px 0 6px}
+.kpt{width:100%;border-collapse:collapse;font:500 12.5px Inter,system-ui,sans-serif;color:#cfd8dc}
+.kpt th{text-align:left;color:#78909c;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #22303a;padding:6px 4px}
+.kpt td{padding:6px 4px;border-bottom:1px solid #1a252c}.kpt .mut{color:#78909c}
+@media (max-width:760px){.kg{grid-template-columns:repeat(2,1fr)}}
+/* tool windows share the dark control-room shell */
+.hubWin .hw{background:#11181d;color:#dfe7ea;border:1px solid #26333b;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.hubWin .hw .hh b{color:#e8eef1}
+.hubWin .hw .hh button{background:#1c2a33;color:#cfd8dc;border:1px solid #2f404a}
+.hubWin .hr,.hubWin .fr{border-color:#1e2a31}
+.hubWin .hr button,.hubWin .fb button{background:#1c2a33;color:#ffd23f;border:1px solid #2f404a}
+.hubWin .ch{border-color:#22303a;background:#0f161a}
+.hubWin .fr b.neg{color:#ff6e6e}
+.hubWin small,.hubWin em{color:#8fa1a9}
+.hubWin button:disabled{background:#141c21!important;color:#55656d!important;border-color:#1e2a31!important;cursor:default}

@@ -651,3 +651,9 @@ Command palette: press Ctrl K (Cmd K on a Mac) and type, for example "platform 3
 Keys: Space pause, 1 2 3 speed, W A S D move, + − zoom, F fit the whole line, T timetable, G signal box, Enter let in the train that has waited longest, I minimap, Z X C V B panel tabs, L board view, M / N music / sound, O settings, Esc close.
 
 The minimap (bottom right) shows the whole line, the station, depot and every train: blue moving, amber at a platform, red waiting for a route. Click or drag it to move the view.
+
+## Professional tools
+
+- **Platform occupancy (P):** a graphical working timetable. Each platform is a row; each train is a bar from arrival to departure. Blue bars are on the platform or approaching, grey have departed, red hatching shows a train running late, and a red outline marks a conflict (two trains on one platform less than 2 minutes apart). Use Earlier / Now / Later and the 4, 12 and 24 h ranges; the footer shows today's utilisation of each platform.
+- **Performance KPIs (K):** punctuality today and overall (departures within 5 minutes), average delay, departures run against scheduled, late departures, delay refunds paid, operating result, passenger satisfaction, passengers handled, throughput and automation, plus a table of today's worst delays.
+- The top bar shows the station grade (NSG-6 to NSG-1) and passenger satisfaction. Milestones are written to the event log instead of popping up.
