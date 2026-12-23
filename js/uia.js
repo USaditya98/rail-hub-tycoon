@@ -31,3 +31,10 @@ function aSide(){AS.hidden=!vduOn;if(!vduOn)return;const w=TR.filter(T=>T.awaitR
  <button data-a="duty" class="aDuty">${S.shift?'Hand over shift':'Start duty shift'}</button>`}
 setInterval(()=>{try{aSide()}catch(e){}},700);
 {const _vs=vduSet;vduSet=function(on){_vs(on);try{aSide();aTabSync()}catch(e){}}}
+// money wording: coins/gems → ₹ everywhere (toasts, log, panel cards, windows)
+const aMoney=s=>s.replace(/(\d[\d.,]*\s?[KMBL]?)\s*coins?\b/g,'₹$1').replace(/,?\s*(\+)?\d+\s*gems?\b/g,'').replace(/\bcoins\b/g,'money');
+{const _t=toast;toast=function(m){return _t(typeof m==='string'?aMoney(m):m)}}
+function aWalk(n){const w=document.createTreeWalker(n||document.body,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement&&/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(x.parentElement.tagName)?2:1});let t;
+ while((t=w.nextNode())){const v=t.nodeValue;if(!/coin|gem/i.test(v))continue;const o=aMoney(v);if(o!==v)t.nodeValue=o}}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(m.target.parentElement)aWalk(m.target.parentElement)}else for(const a of m.addedNodes)if(a.nodeType===1)aWalk(a);else if(a.nodeType===3&&a.parentElement)aWalk(a.parentElement)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+aWalk();try{for(const e of EVLOG)e[1]=aMoney(String(e[1]))}catch(e){}

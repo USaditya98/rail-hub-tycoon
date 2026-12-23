@@ -1059,3 +1059,19 @@ body.uiA.desk #aKpi{gap:16px;min-width:0;overflow:hidden;flex:1 1 auto;justify-c
 body.uiA.desk #topbar .grow{display:none}
 #aTabs button{padding:6px 12px}
 body.uiA.desk #incCard{right:356px!important;left:auto!important;top:80px!important;bottom:auto!important;transform:none!important;width:340px!important}
+/* A: signal box rows readable, depot window dark */
+body.uiA #sigbox .sbox{width:min(720px,94vw)!important}
+body.uiA .sigrow{display:grid!important;grid-template-columns:14px minmax(0,1fr) auto!important;gap:12px!important;align-items:center!important;padding:12px 0!important;border-bottom:1px solid #17222b!important}
+body.uiA .sigrow>div:nth-child(2){min-width:0}
+body.uiA .sigrow small{display:block;color:var(--tx2)!important;line-height:1.45}
+body.uiA .sigrow .sbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:330px}
+body.uiA #sigRows button{background:transparent!important;border:1px solid #2c3b47!important;color:var(--tx2)!important;border-radius:7px!important;font-weight:600!important}
+body.uiA #sigRows button:not(:disabled):first-child{background:var(--blu)!important;border-color:var(--blu)!important;color:#fff!important}
+body.uiA #sigRows button.pri.on{background:#2b2412!important;border-color:var(--amb)!important;color:var(--amb)!important}
+body.uiA #depWin{background:rgba(4,8,11,.66)!important}
+body.uiA #depWin .dw{background:var(--bg2)!important;color:var(--tx)!important;border:1px solid var(--ln)!important;border-radius:12px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
+body.uiA #depWin .dw *{color:inherit}
+body.uiA #depWin .dw small,body.uiA #depWin .dw p{color:var(--tx2)!important}
+body.uiA #depWin button{background:transparent!important;border:1px solid #2c3b47!important;color:var(--tx2)!important;border-radius:7px!important;box-shadow:none!important}
+body.uiA #depWin button:not(:disabled):hover{background:var(--bg3)!important;color:var(--tx)!important}
+body.uiA #netSvg,body.uiA #corSvg{filter:invert(.92) hue-rotate(180deg) saturate(.8);border-radius:8px}
