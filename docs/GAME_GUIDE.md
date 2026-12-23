@@ -681,3 +681,7 @@ The panel keeps only railway operations: Station (rating, finances, platform ext
 ## Duty shifts
 
 Press START DUTY at the top of the route setting panel to take an 8-hour shift. The strip shows time left, trains handled and right-time percentage; HAND OVER ends it early. At the end you get a shift report: assessment A–E, trains handled, right-time running, average delay, how quickly you set routes for waiting trains, passengers, operating result and delay minutes by cause, marked as signaller/regulation (operating, traffic) or external. Past shifts are listed in Goals → Duty.
+
+## Main menu and first shift
+
+The game opens on the main menu: Continue (with your station, grade, platforms and budget), New game, How to play, Settings and Credits. New game lets you choose any of the 10 stations (higher-income stations are harder to run) and a difficulty. A new game starts with a short guided first shift on the control screen: set a route for the first train, watch it run in and depart, find the Timetable and Management tabs, and start a duty shift. You can skip the guide at any time.
